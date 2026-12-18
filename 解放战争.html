@@ -1,0 +1,4483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解放战争 1946—1949</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&display=swap">
+<style>
+:root{
+  --bg:#0a1018; --panel:#131d29; --panel2:#1b2838; --panel3:#26384c;
+  --gold:#d4af6a; --gold-l:#f2dc9e; --gold-d:#8a7042;
+  --ink:#e9e1cd; --ink2:#9aa8b6; --ink3:#6d7d8d;
+  --red:#c8402f; --red-l:#e8604a; --red-d:#7c2018;
+  --blue:#4f7ba3; --blue-l:#7ea8cc; --green:#5f9e63;
+  --line:rgba(212,175,106,.26); --line2:rgba(212,175,106,.12);
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-size:13px;
+  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  background:radial-gradient(1200px 700px at 50% -10%,#1c2a3b 0%,#0a1018 65%),#0a1018;
+}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(212,175,106,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,175,106,.022) 1px,transparent 1px);
+  background-size:44px 44px;}
+
+/* ===== 顶栏：文明式资源条 ===== */
+header{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;
+  min-height:66px;padding:8px 22px;
+  background:linear-gradient(180deg,#1d2b3c 0%,#121b27 60%,#0d141e 100%);
+  border-bottom:2px solid var(--gold-d);
+  box-shadow:0 6px 24px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);
+}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.civ-emblem{display:flex;align-items:center;gap:11px;flex:none;}
+.hex-emblem{
+  width:42px;height:48px;display:grid;place-items:center;flex:none;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:linear-gradient(160deg,#e4c785,#a8843f 70%);color:#1a1208;
+  font-family:'Noto Serif SC',serif;font-size:23px;font-weight:900;
+  filter:drop-shadow(0 2px 8px rgba(212,175,106,.35));
+}
+.emblem-text h1{margin:0;font-family:'Noto Serif SC',serif;font-size:20px;font-weight:900;
+  letter-spacing:4px;color:var(--gold-l);text-shadow:0 2px 6px rgba(0,0,0,.6);}
+.emblem-text small{display:block;font-size:10px;letter-spacing:3px;color:var(--ink3);margin-top:2px;}
+.chips{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.chip{
+  display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(0,0,0,.25));
+  border:1px solid var(--line);border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 8px rgba(0,0,0,.35);
+  font-size:11px;color:var(--ink2);white-space:nowrap;
+}
+.res-icon{
+  width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;
+  background:radial-gradient(circle at 35% 28%,#3c5269,#16222f);
+  border:1px solid var(--gold-d);color:var(--gold-l);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.12);
+}
+.chip b{display:block;font-family:ui-monospace,'DIN Alternate','Roboto Mono','SF Mono',Consolas,monospace;
+  font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:.5px;
+  font-variant-numeric:tabular-nums;min-width:1ch;}
+.chip span.rl{font-size:10px;letter-spacing:1px;}
+.chip.morale .res-icon{border-color:var(--red);color:var(--red-l);}
+.chip.research .res-icon{border-color:var(--blue);color:var(--blue-l);}
+.chip.turn .res-icon{border-color:var(--gold);color:var(--gold-l);}
+.ghost{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.2));
+  border:1px solid var(--line);color:var(--ink2);
+  padding:7px 14px;border-radius:3px;font-size:11px;letter-spacing:1px;cursor:pointer;
+  font-family:'Noto Sans SC',sans-serif;transition:.18s;
+}
+.ghost:hover{border-color:var(--gold);color:var(--gold-l);}
+.music-btn.on{color:var(--gold-l);border-color:var(--gold);
+  background:linear-gradient(180deg,rgba(212,175,106,.2),rgba(0,0,0,.2));}
+
+/* ===== 地图区 ===== */
+main{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:16px 18px 48px;}
+.mapsec{
+  position:relative;overflow:hidden;border:1px solid var(--gold-d);border-radius:3px;background:#0e1721;
+  box-shadow:0 0 0 1px rgba(0,0,0,.7),0 14px 40px rgba(0,0,0,.55),inset 0 0 0 3px rgba(212,175,106,.07);
+}
+.mapsec::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  box-shadow:inset 0 0 0 1px rgba(242,220,158,.15);}
+.toolbar{display:flex;align-items:center;gap:16px;padding:8px 14px;flex-wrap:wrap;
+  background:linear-gradient(180deg,#1b2837,#111a25);border-bottom:1px solid var(--line);color:var(--ink2);}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11px;}
+.lg{display:flex;align-items:center;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.3);}
+.dot.red{background:var(--red);} .dot.blue{background:var(--blue);}
+.dot.gold{background:var(--gold-l);} .dot.green{background:var(--green);border-radius:2px;}
+.dot.zoc{background:transparent;border:2px dashed var(--red-l);width:12px;height:10px;border-radius:1px;}
+.dot.village{background:#e0c084;border-radius:2px;width:8px;height:8px;transform:rotate(45deg);}
+.tool-actions{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.zoom-ctrl{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.28);
+  border:1px solid var(--line);border-radius:3px;padding:2px 4px;}
+.zoom-ctrl button{width:24px;height:22px;background:rgba(212,175,106,.1);border:1px solid var(--line2);
+  color:var(--gold-l);border-radius:2px;cursor:pointer;font-size:13px;line-height:1;transition:.15s;}
+.zoom-ctrl button:hover{background:rgba(212,175,106,.28);border-color:var(--gold);}
+.tool-toggle{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.2));
+  border:1px solid var(--line);color:var(--ink2);padding:4px 9px;border-radius:3px;
+  font-size:10.5px;letter-spacing:1px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;transition:.18s;}
+.tool-toggle:hover{border-color:var(--gold);color:var(--gold-l);}
+.tool-toggle.off{color:var(--gold-l);border-color:var(--gold);background:rgba(212,175,106,.18);}
+.zoom-ctrl span{font-size:10px;color:var(--ink2);min-width:38px;text-align:center;
+  font-family:ui-monospace,'DIN Alternate','Roboto Mono',monospace;}
+#hintline{font-size:11px;color:var(--ink3);font-style:italic;}
+#endturn{
+  position:relative;padding:10px 26px;cursor:pointer;
+  font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;letter-spacing:3px;color:#241a0b;
+  background:linear-gradient(180deg,#f0d68f,#d4af6a 45%,#a8843f);
+  border:1px solid var(--gold-l);border-radius:3px;
+  box-shadow:0 3px 0 #6d5223,0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:.15s;
+}
+#endturn:hover{filter:brightness(1.08);}
+#endturn:active{transform:translateY(2px);box-shadow:0 1px 0 #6d5223,0 3px 10px rgba(0,0,0,.5);}
+#endturn:disabled{opacity:.5;cursor:not-allowed;}
+.map-panel{padding:10px;position:relative;overflow-x:auto;background:#0c141d;}
+canvas{display:block;width:100%;height:auto;max-width:1160px;margin:0 auto;cursor:pointer;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(212,175,106,.2),0 6px 24px rgba(0,0,0,.5);}
+
+/* ===== 三栏面板 ===== */
+.panels{display:grid;grid-template-columns:1.02fr .98fr 1.1fr;gap:14px;margin-top:14px;}
+@media(max-width:1050px){.panels{grid-template-columns:1fr 1fr;}}
+@media(max-width:720px){.panels{grid-template-columns:1fr;}}
+.panel{
+  position:relative;padding:0 14px 14px;
+  background:
+    repeating-linear-gradient(0deg,rgba(212,175,106,.025) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(90deg,rgba(212,175,106,.025) 0 1px,transparent 1px 22px),
+    radial-gradient(120% 90% at 20% 0%,rgba(96,72,38,.14),transparent 60%),
+    linear-gradient(180deg,rgba(27,40,55,.97),rgba(13,20,29,.98));
+  border:1px solid var(--line);border-radius:3px;
+  box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.panel::before,.panel::after{content:'';position:absolute;width:8px;height:8px;pointer-events:none;
+  border-color:var(--gold-d);border-style:solid;opacity:.7;}
+.panel::before{left:-1px;top:-1px;border-width:1px 0 0 1px;}
+.panel::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;}
+.ptitle{
+  display:flex;align-items:center;gap:9px;margin:0 -14px 12px;padding:10px 14px;
+  font-family:'Noto Serif SC',serif;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--gold-l);
+  background:linear-gradient(90deg,rgba(212,175,106,.14),rgba(212,175,106,.02) 70%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.ptitle::before{content:'◆';font-size:8px;color:var(--red-l);filter:drop-shadow(0 0 4px rgba(232,96,74,.6));}
+.ptitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+
+/* 战略目标 */
+.obj{display:flex;align-items:center;gap:9px;padding:7px 9px;margin-bottom:5px;
+  background:linear-gradient(90deg,rgba(79,123,163,.14),rgba(255,255,255,.015));
+  border:1px solid rgba(79,123,163,.2);border-left:3px solid var(--blue);
+  border-radius:2px;font-size:12px;transition:.18s;}
+.obj:hover{transform:translateX(2px);border-color:var(--line);}
+.obj.done{border-left-color:var(--red);background:linear-gradient(90deg,rgba(200,64,47,.18),rgba(255,255,255,.015));
+  border-color:rgba(200,64,47,.28);}
+.obj-idx{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-size:10px;font-family:'Noto Serif SC',serif;
+  background:#223244;border:1px solid var(--gold-d);color:var(--gold-l);}
+.obj.done .obj-idx{background:linear-gradient(180deg,var(--red-l),var(--red-d));border-color:var(--gold-l);color:#fff;}
+.obj-name{flex:1;font-weight:600;color:var(--ink);letter-spacing:.5px;}
+.obj-state{font-size:10px;color:var(--ink3);}
+.obj.done .obj-state{color:var(--red-l);}
+
+/* 民心 */
+.bar{height:7px;background:rgba(0,0,0,.45);border-radius:4px;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.5);}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red-d),var(--red-l) 55%,var(--gold-l));
+  border-radius:4px;box-shadow:0 0 8px rgba(232,96,74,.4);transition:width .3s;}
+.morale-row{display:flex;align-items:center;gap:10px;margin:2px 0 6px;}
+.morale-val{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:900;color:var(--red-l);
+  min-width:42px;text-shadow:0 0 12px rgba(232,96,74,.4);}
+.hp-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink2);margin-bottom:6px;}
+.hp-row .bar{flex:1;}
+.muted{font-size:11px;color:var(--ink3);line-height:1.65;}
+
+/* 科技树：节点 + 连线 */
+.tech{position:relative;display:flex;align-items:center;gap:11px;padding:8px;margin-bottom:9px;cursor:pointer;
+  background:rgba(255,255,255,.025);border:1px solid rgba(212,175,106,.12);border-radius:3px;transition:.18s;}
+.tech:not(:last-child)::after{content:'';position:absolute;left:27px;top:54px;height:14px;width:1px;
+  background:linear-gradient(180deg,var(--gold-d),transparent);}
+.tech:hover{background:rgba(212,175,106,.07);border-color:var(--line);transform:translateX(2px);}
+.tech.active{background:linear-gradient(90deg,rgba(200,64,47,.16),rgba(255,255,255,.02));border-color:rgba(200,64,47,.5);}
+.tech.active::after{background:linear-gradient(180deg,var(--red),transparent);}
+.tech.done{opacity:.62;cursor:default;}
+.tech.done::after{background:linear-gradient(180deg,var(--gold),transparent);}
+.tech-orb{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-family:'Noto Serif SC',serif;font-size:16px;
+  background:radial-gradient(circle at 35% 28%,#344a61,#131e2a);
+  border:2px solid var(--gold-d);color:var(--gold-l);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.4);}
+.tech.active .tech-orb{border-color:var(--red-l);color:#fff;
+  box-shadow:0 0 14px rgba(200,64,47,.55),inset 0 2px 4px rgba(255,255,255,.1);animation:civPulse 2.2s infinite;}
+.tech.done .tech-orb{border-color:var(--gold);background:radial-gradient(circle at 35% 28%,#8c7444,#40331c);color:#fff5d8;}
+@keyframes civPulse{0%,100%{box-shadow:0 0 8px rgba(200,64,47,.4)}50%{box-shadow:0 0 18px rgba(200,64,47,.7)}}
+.tech-info{flex:1;min-width:0;}
+.tech-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--ink);
+  font-family:'Noto Serif SC',serif;}
+.tech-cost{font-size:10px;color:var(--gold-l);font-weight:600;white-space:nowrap;
+  text-shadow:0 0 6px rgba(242,220,158,.25);}
+.tech-desc{font-size:10.5px;color:var(--ink3);line-height:1.5;margin:2px 0 5px;}
+.tech .bar{height:4px;}
+
+/* 政纲 */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.doc{position:relative;padding:9px 10px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(0,0,0,.18));
+  border:1px solid rgba(212,175,106,.16);border-radius:2px;transition:.18s;}
+.doc b{display:block;font-family:'Noto Serif SC',serif;font-size:12px;color:var(--ink);letter-spacing:1px;}
+.doc span{font-size:10px;color:var(--ink3);line-height:1.5;display:block;margin-top:3px;}
+.doc:hover{transform:translateY(-2px);border-color:var(--gold-d);}
+.doc.on{border-color:var(--red);background:linear-gradient(180deg,rgba(200,64,47,.22),rgba(200,64,47,.06));
+  box-shadow:inset 0 0 14px rgba(200,64,47,.12);}
+.doc.on b{color:var(--gold-l);}
+/* 时代国策卡 */
+.era-card{position:relative;margin-bottom:8px;padding:9px 10px 8px;border:1px solid rgba(212,175,106,.38);
+  background:linear-gradient(180deg,rgba(212,175,106,.14),rgba(0,0,0,.28));border-radius:2px;}
+.era-card .era-year{font-size:9px;letter-spacing:2px;color:var(--gold-d);}
+.era-card b{display:block;font-family:'Noto Serif SC',serif;font-size:12px;color:var(--gold-l);letter-spacing:1px;margin:2px 0 3px;}
+.era-card .era-name{font-size:9px;color:var(--ink2);letter-spacing:1px;}
+.era-card p{margin:4px 0 0;font-size:10px;line-height:1.55;color:var(--ink3);}
+/* 名将录 */
+#generals{padding:9px 10px 12px;}
+#generals .gen:last-child{margin-bottom:0;}
+.gen{display:flex;gap:7px;align-items:flex-start;padding:5px 7px;margin-bottom:5px;border:1px solid var(--line);
+  background:rgba(0,0,0,.24);border-radius:2px;}
+.gen .gen-orb{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif SC',serif;font-size:11px;font-weight:700;color:#fff3d6;
+  background:radial-gradient(circle at 35% 30%,#c0503c,#6d1d16);border:1px solid rgba(240,214,143,.65);}
+.gen .gen-body{flex:1;min-width:0;}
+.gen .gen-name{font-family:'Noto Serif SC',serif;font-size:11.5px;color:var(--gold-l);letter-spacing:1px;}
+.gen .gen-name em{font-style:normal;font-size:9px;color:var(--ink3);margin-left:4px;letter-spacing:0;}
+.gen .gen-eff{font-size:9.5px;color:var(--ink3);line-height:1.5;margin-top:2px;}
+.gen.locked{opacity:.52;}
+.gen.locked .gen-orb{background:radial-gradient(circle at 35% 30%,#5c5850,#2c2a26);color:#9a948a;border-color:rgba(160,150,130,.4);}
+.gen .gen-ctrl{display:flex;gap:5px;margin-top:5px;}
+.gen select,.gen .gen-btn{flex:1;min-width:0;font-family:inherit;font-size:9.5px;padding:3px 4px;
+  color:var(--gold-l);background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:2px;}
+.gen .gen-btn{cursor:pointer;text-align:center;}
+.gen .gen-btn:hover{background:rgba(212,175,106,.2);border-color:var(--gold);}
+.gen .gen-btn:disabled{opacity:.45;cursor:not-allowed;}
+.gen .gen-assigned{font-size:9.5px;color:#9fe08a;margin-top:3px;}
+/* 派系徽记 */
+.fac{display:inline-block;font-size:9px;padding:1px 5px;border-radius:2px;letter-spacing:1px;
+  border:1px solid currentColor;line-height:1.5;vertical-align:1px;}
+.fac.central{color:#9ec5e0;}
+.fac.gui{color:#a8c48f;}
+.fac.jin{color:#d8b878;}
+.fac.misc{color:#b8b0a2;}
+/* 策反 / 渡江 按钮 */
+.act-row{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;}
+.act-btn{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;cursor:pointer;
+  font-size:10.5px;color:var(--gold-l);background:linear-gradient(180deg,rgba(95,158,99,.2),rgba(95,158,99,.06));
+  border:1px solid rgba(120,170,120,.5);border-radius:2px;letter-spacing:1px;font-family:inherit;}
+.act-btn:hover{background:rgba(120,170,120,.26);border-color:var(--gold);transform:translateY(-1px);}
+.act-btn.purge{background:linear-gradient(180deg,rgba(200,64,47,.2),rgba(200,64,47,.05));border-color:rgba(200,64,47,.55);}
+.act-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.act-btn .ac{font-size:9.5px;color:var(--ink2);letter-spacing:0;}
+
+/* 选中详情 */
+.card-head{display:flex;align-items:center;gap:9px;font-family:'Noto Serif SC',serif;font-size:14px;
+  color:var(--gold-l);margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid var(--line2);}
+.side-dot{width:10px;height:10px;border-radius:2px;box-shadow:0 0 8px currentColor;}
+.side-dot.red{background:var(--red-l);color:var(--red-l);} .side-dot.blue{background:var(--blue);color:var(--blue);}
+.tag{margin-left:auto;font-size:10px;color:var(--ink2);background:rgba(0,0,0,.35);
+  border:1px solid var(--line2);padding:2px 7px;border-radius:10px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0;}
+.unit-summary{display:flex;align-items:center;gap:12px;margin-bottom:9px;}
+.unit-portrait{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-family:'Noto Serif SC',serif;font-size:24px;font-weight:700;
+  background:radial-gradient(circle at 35% 28%,#8e2f26,#4a1512);
+  border:2px solid var(--gold);color:#ffe9c4;
+  box-shadow:0 0 14px rgba(200,64,47,.35),inset 0 2px 6px rgba(255,255,255,.14);}
+.unit-portrait.blue{background:radial-gradient(circle at 35% 28%,#41658a,#1a2c40);
+  box-shadow:0 0 14px rgba(79,123,163,.35),inset 0 2px 6px rgba(255,255,255,.12);}
+.unit-info{flex:1;min-width:0;}
+.unit-name{font-family:'Noto Serif SC',serif;font-size:15px;color:var(--ink);font-weight:700;}
+.unit-hp{font-size:10px;color:var(--gold-l);margin-left:6px;}
+.unit-stats{display:flex;gap:10px;font-size:10.5px;color:var(--ink3);margin-top:5px;}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px;}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.2));
+  border:1px solid var(--line2);border-radius:2px;padding:6px 8px;}
+.stat em{display:block;font-style:normal;font-size:10px;color:var(--ink3);letter-spacing:1px;}
+.stat b{font-family:'Noto Serif SC',serif;font-size:17px;color:var(--gold-l);}
+.build-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;}
+.build{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;
+  font-size:11.5px;cursor:pointer;text-align:left;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(0,0,0,.2));
+  border:1px solid var(--line2);border-radius:2px;transition:.16s;
+  font-family:'Noto Sans SC',sans-serif;}
+.build:hover:not(:disabled){border-color:var(--gold);background:rgba(212,175,106,.12);transform:translateY(-1px);}
+.build:disabled{opacity:.38;cursor:not-allowed;}
+.build .bc{font-size:10px;color:var(--gold-d);}
+.queue{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--ink2);
+  margin:9px 0;background:rgba(0,0,0,.22);padding:7px 9px;border-left:2px solid var(--gold-d);}
+.linkbtn{background:none;border:none;color:var(--red-l);font-size:11px;cursor:pointer;text-decoration:underline;padding:0;}
+
+/* 战报 */
+#log{max-height:240px;overflow:auto;font-size:11px;line-height:1.6;padding-right:4px;}
+#log::-webkit-scrollbar{width:5px;}
+#log::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px;}
+.log-item{padding:5px 8px;margin-bottom:4px;background:rgba(0,0,0,.2);
+  border-left:2px solid var(--gold-d);color:var(--ink2);border-radius:0 2px 2px 0;}
+.log-item.good{border-left-color:var(--green);color:#b7d8b5;}
+.log-item.bad{border-left-color:var(--red);color:#eeb0a6;}
+.log-item.combat{border-left-color:var(--blue);color:#b3cadb;}
+.empty{padding:12px;background:rgba(0,0,0,.2);border:1px dashed var(--line2);
+  border-radius:2px;color:var(--ink3);font-size:11.5px;line-height:1.8;}
+.legend-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;margin:2px 3px 2px 0;
+  border:1px solid var(--line2);border-radius:3px;background:rgba(0,0,0,.28);
+  font-size:10.5px;color:var(--ink2);white-space:nowrap;}
+.legend-tag i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none;}
+.legend-tag.green i{background:#5f9e63;box-shadow:0 0 5px rgba(95,158,99,.6);}
+.legend-tag.red i{background:#c8402f;box-shadow:0 0 5px rgba(200,64,47,.6);}
+.legend-tag.reddash i{background:transparent;border:2px dashed #e8604a;width:11px;height:9px;border-radius:1px;}
+.legend-tag.gold i{background:var(--gold-l);border-radius:50%;}
+
+/* 悬浮提示 / 吐司 */
+#tip{position:fixed;z-index:60;pointer-events:none;max-width:250px;display:none;
+  background:linear-gradient(180deg,#1d2a3a,#0d141d);color:var(--ink);
+  border:1px solid var(--gold-d);border-radius:3px;padding:9px 11px;font-size:11px;line-height:1.7;
+  box-shadow:0 10px 28px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(10px);
+  background:linear-gradient(180deg,#1d2a3a,#0d141d);color:var(--gold-l);
+  padding:9px 20px;border-radius:3px;font-size:13px;border:1px solid var(--gold-d);
+  opacity:0;transition:.25s;pointer-events:none;z-index:70;
+  font-family:'Noto Serif SC',serif;letter-spacing:2px;box-shadow:0 8px 26px rgba(0,0,0,.6);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* 弹窗 */
+.overlay{position:fixed;inset:0;background:rgba(5,8,12,.82);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;z-index:80;padding:20px;}
+.overlay.hidden{display:none;}
+.modal-card{position:relative;width:min(600px,94vw);max-height:86vh;overflow:auto;
+  background:linear-gradient(180deg,#1c2a3a,#0e1620);
+  border:1px solid var(--gold-d);border-top:4px solid var(--red);border-radius:3px;
+  box-shadow:0 24px 70px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);padding:24px 28px;}
+.modal-card::before{content:'◆';position:absolute;right:20px;top:14px;color:var(--gold-d);font-size:12px;opacity:.5;}
+.modal-kicker{font-size:10px;letter-spacing:6px;color:var(--gold-d);margin-bottom:6px;font-weight:700;}
+.event-kicker{display:inline-block;font-size:11px;letter-spacing:3px;color:var(--gold-l);
+  border-left:3px solid var(--red);padding-left:9px;margin:0 0 8px;font-family:'Noto Serif SC',serif;font-weight:700;}
+.modal-card h2{margin:0 0 12px;font-family:'Noto Serif SC',serif;font-weight:900;font-size:25px;
+  color:var(--gold-l);letter-spacing:3px;text-shadow:0 2px 10px rgba(0,0,0,.6);}
+.modal-card p{font-size:13px;line-height:1.9;color:var(--ink2);margin:9px 0;}
+.modal-card p b{color:var(--red-l);}
+.modal-list{margin:12px 0 0;padding-left:20px;font-size:12px;line-height:2;color:var(--ink2);}
+.modal-list li::marker{color:var(--gold);}
+.end-desc{font-family:'Noto Serif SC',serif;font-size:14px;line-height:2.15;color:var(--ink);
+  text-indent:2em;margin:14px 0 18px;letter-spacing:.5px;}
+.end-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;
+  border-top:1px solid var(--line2);padding-top:14px;}
+.end-stats>div{text-align:center;padding:8px 4px;background:rgba(212,175,106,.06);
+  border:1px solid rgba(212,175,106,.16);border-radius:2px;}
+.end-stats span{display:block;font-size:10px;color:var(--gold-d);letter-spacing:2px;margin-bottom:4px;}
+.end-stats b{font-family:'Noto Serif SC',serif;font-size:16px;color:var(--gold-l);}
+#modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;}
+.btn{padding:10px 22px;border-radius:2px;cursor:pointer;font-size:12px;letter-spacing:2px;
+  font-family:'Noto Serif SC',serif;font-weight:700;color:var(--gold-l);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.25));
+  border:1px solid var(--gold-d);transition:.18s;}
+.btn:hover{background:rgba(212,175,106,.16);transform:translateY(-1px);}
+.btn.primary{background:linear-gradient(180deg,#d4503f,#8a241e);border-color:var(--gold-l);color:#fff4dd;
+  box-shadow:0 3px 0 #5c1612,0 6px 16px rgba(0,0,0,.5);}
+.btn.primary:hover{box-shadow:0 4px 0 #5c1612,0 8px 20px rgba(0,0,0,.6);}
+
+@media(max-width:720px){
+  header{gap:10px;padding:8px 12px;}
+  .emblem-text h1{font-size:16px;letter-spacing:2px;}
+  .chips{width:100%;margin-left:0;order:3;}
+  .chip{padding:4px 8px 4px 4px;font-size:10px;}
+  .res-icon{width:24px;height:24px;font-size:12px;}
+  canvas{min-width:760px;}
+  .map-panel{overflow-x:auto;}
+  .modal-card::before{display:none;}
+}
+
+/* ===== 文明6式 HUD 浮层：地图铺满，信息浮在边缘 ===== */
+main.civ-shell{max-width:1500px;padding:12px 14px 20px;}
+.toolbar{padding:6px 12px;}
+.toolbar .legend{font-size:10.5px;gap:11px;}
+/* 舞台：从图例栏下方开始，所有浮层相对地图定位，不再压住顶部图例 */
+.stage{position:relative;}
+.hud{
+  position:absolute;z-index:12;
+  background:
+    repeating-linear-gradient(0deg,rgba(212,175,106,.028) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(90deg,rgba(212,175,106,.028) 0 1px,transparent 1px 22px),
+    radial-gradient(120% 90% at 20% 0%,rgba(96,72,38,.16),transparent 60%),
+    linear-gradient(180deg,rgba(26,39,54,.97),rgba(11,17,25,.98));
+  border:1px solid var(--gold-d);
+  box-shadow:0 10px 30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(4px);
+  overflow:auto;
+}
+.hud::-webkit-scrollbar{width:5px;}
+.hud::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px;}
+/* 一键收起全部浮层，露出完整战局 */
+.hud{transition:opacity .2s ease,transform .2s ease;}
+.stage.hud-off .hud{opacity:0;transform:translateY(6px);pointer-events:none;}
+.hud-tl{top:10px;left:10px;width:226px;max-height:52%;}
+.hud-bl{bottom:10px;left:10px;width:246px;max-height:46%;}
+.hud-r{top:10px;right:10px;width:216px;max-height:32%;}
+.hud-br{bottom:10px;right:104px;width:282px;max-height:46%;}
+.hud-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;cursor:pointer;user-select:none;
+  font-family:'Noto Serif SC',serif;font-size:11.5px;font-weight:700;letter-spacing:2px;color:var(--gold-l);
+  background:linear-gradient(90deg,rgba(212,175,106,.2),transparent);
+  border-bottom:1px solid var(--line2);
+}
+.hud-title:hover{background:linear-gradient(90deg,rgba(212,175,106,.3),transparent);}
+.hud-toggle{font-size:10px;color:var(--ink3);transition:transform .2s;}
+.hud-title.closed .hud-toggle{transform:rotate(180deg);}
+.hud .hud-body{padding:7px 9px;}
+.hud .hidden-sec{display:none;}
+.hud .ptitle{display:none;}
+.hud .muted{font-size:10px;line-height:1.55;}
+#minimap{display:block;width:100%;height:auto;border:1px solid var(--line2);background:#0c141d;}
+
+/* 紧凑科技节点 */
+.hud .tech{padding:5px 7px;margin-bottom:5px;gap:8px;}
+.hud .tech:not(:last-child)::after{left:21px;top:37px;height:9px;}
+.hud .tech-orb{width:28px;height:28px;font-size:13px;border-width:1.5px;}
+.hud .tech-top{font-size:11px;}
+.hud .tech-desc{display:none;}
+.hud .tech .bar{height:3px;}
+.hud .tech-cost{font-size:9px;}
+/* 紧凑目标 */
+.hud .obj{padding:4px 7px;margin-bottom:3px;font-size:11px;}
+.hud .obj-idx{width:17px;height:17px;font-size:9px;}
+.hud .obj-name{font-size:11px;}
+/* 紧凑政纲 */
+.hud .doc{padding:6px 7px;}
+.hud .doc b{font-size:11px;}
+.hud .doc span{font-size:9px;}
+/* 右下标签切换 */
+.br-tabs{display:flex;border-bottom:1px solid var(--line2);position:sticky;top:0;z-index:2;
+  background:linear-gradient(180deg,rgba(20,28,38,.98),rgba(16,23,32,.95));}
+.br-tab{flex:1;padding:8px 6px;background:none;border:none;cursor:pointer;
+  font-family:'Noto Serif SC',serif;font-size:11.5px;font-weight:700;letter-spacing:3px;
+  color:var(--ink3);border-bottom:2px solid transparent;transition:.18s;}
+.br-tab:hover{color:var(--gold-l);}
+.br-tab.active{color:var(--gold-l);border-bottom-color:var(--gold);}
+/* 选中卡 */
+#selection{padding:9px 11px;}
+#selection > *{animation:hudIn .26s ease-out;}
+@keyframes hudIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#selection:empty::before{content:'点击部队或城市查看详情';font-size:10.5px;color:var(--ink3);}
+#selection .card-head{font-size:12.5px;margin-bottom:7px;padding-bottom:6px;}
+#selection .unit-portrait{width:42px;height:42px;font-size:19px;}
+#selection .unit-name{font-size:13px;}
+#selection .stat-grid{gap:5px;margin-bottom:7px;}
+#selection .stat{padding:4px 6px;}
+#selection .stat b{font-size:14px;}
+#selection .build{padding:6px 8px;font-size:10.5px;}
+#selection .build-list{gap:5px;}
+#selection .empty{padding:8px;font-size:10.5px;}
+/* 战报 */
+#log{max-height:none;font-size:10.5px;}
+#log .log-item{padding:4px 6px;margin-bottom:3px;}
+
+/* 右下角大圆按钮：结束回合 */
+#endturn{
+  position:absolute;right:12px;bottom:12px;z-index:14;
+  width:82px;height:82px;padding:0;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:'Noto Sans SC',sans-serif;letter-spacing:0;color:#241a0b;
+  background:radial-gradient(circle at 35% 28%,#f6e3ab,#d4af6a 48%,#a8843f);
+  border:3px solid #f2dc9e;
+  box-shadow:0 5px 0 #6d5223,0 12px 28px rgba(0,0,0,.65),inset 0 2px 5px rgba(255,255,255,.55);
+  transition:.15s;
+}
+#endturn .play{font-size:23px;line-height:1;}
+#endturn small{font-size:10px;font-weight:700;letter-spacing:1px;}
+#endturn:hover{filter:brightness(1.08);}
+#endturn:active{transform:translateY(3px);box-shadow:0 2px 0 #6d5223,0 6px 16px rgba(0,0,0,.6);}
+#endturn:disabled{opacity:.5;cursor:not-allowed;}
+/* 呼吸灯：缓慢脉动 */
+#endturn{animation:endturn-breathe 2.6s ease-in-out infinite;}
+@keyframes endturn-breathe{
+  0%,100%{box-shadow:0 5px 0 #6d5223,0 12px 28px rgba(0,0,0,.65),0 0 10px rgba(242,220,158,.25),inset 0 2px 5px rgba(255,255,255,.55);}
+  50%    {box-shadow:0 5px 0 #6d5223,0 12px 28px rgba(0,0,0,.65),0 0 26px rgba(242,220,158,.7),inset 0 2px 5px rgba(255,255,255,.55);}
+}
+/* 全员无行动力：急促闪烁+轻震提示 */
+#endturn.urgent{animation:endturn-urgent .9s ease-in-out infinite;}
+@keyframes endturn-urgent{
+  0%,100%{transform:translateX(0);box-shadow:0 5px 0 #6d5223,0 12px 28px rgba(0,0,0,.65),0 0 12px rgba(232,96,74,.55),inset 0 2px 5px rgba(255,255,255,.55);}
+  25%{transform:translateX(-2px);box-shadow:0 5px 0 #6d5223,0 12px 28px rgba(0,0,0,.65),0 0 30px rgba(232,96,74,.95),inset 0 2px 5px rgba(255,255,255,.55);}
+  75%{transform:translateX(2px);box-shadow:0 5px 0 #6d5223,0 12px 28px rgba(0,0,0,.65),0 0 30px rgba(232,96,74,.95),inset 0 2px 5px rgba(255,255,255,.55);}
+}
+
+@media(max-width:1180px){
+  .hud-tl{width:200px;max-height:48%;}
+  .hud-bl{width:214px;max-height:42%;}
+  .hud-r{width:190px;max-height:26%;}
+  .hud-br{right:96px;width:250px;max-height:42%;}
+  #endturn{width:72px;height:72px;}
+}
+@media(max-width:820px){
+  .hud{position:static;width:auto;max-height:none;margin-top:8px;}
+  #endturn{position:static;width:100%;height:44px;border-radius:3px;flex-direction:row;gap:8px;margin-top:8px;}
+}
+
+/* ===== 桌面端：地图铺满视口，浮层叠在图上 ===== */
+@media(min-width:901px){
+  html,body{height:100%;}
+  body{display:flex;flex-direction:column;overflow:hidden;}
+  main.civ-shell{flex:1;min-height:0;display:flex;max-width:none;margin:0;padding:8px 10px 10px;}
+  .mapsec{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .stage{flex:1;min-height:0;overflow:hidden;}
+  .map-panel{position:absolute;inset:0;padding:0;overflow:hidden;}
+  canvas{width:100%;height:100%;max-width:none;margin:0;border-radius:0;box-shadow:none;}
+  canvas:active{cursor:grabbing;}
+}
+/* 矮屏（笔记本 1366×768 等）：压缩浮层高度，左右两栏不重叠 */
+@media(min-width:901px) and (max-height:820px){
+  .hud-tl{max-height:44%;}
+  .hud-bl{max-height:52%;}
+  .hud-br{max-height:44%;}
+  .hud .tech{padding:4px 6px;margin-bottom:4px;}
+  .hud .tech-orb{width:25px;height:25px;font-size:12px;}
+  .hud .tech:not(:last-child)::after{top:33px;height:7px;}
+  /* 矮屏优先露出政纲选择 */
+  #moraleSec .muted{display:none;}
+  .era-card p{font-size:9px;line-height:1.45;max-height:2.9em;overflow:hidden;}
+  .era-card{margin-bottom:6px;padding:7px 9px 6px;}
+  .doc{padding:7px 8px;}
+  .doc span{font-size:9.5px;line-height:1.4;}
+}
+/* 隐藏作弊码面板：按 · 打开 */
+#cheatbox{position:fixed;right:18px;top:66px;z-index:130;width:262px;padding:11px 12px 12px;
+  background:linear-gradient(180deg,rgba(20,29,40,.98),rgba(9,14,20,.98));
+  border:1px solid rgba(212,175,106,.55);border-radius:3px;
+  box-shadow:0 14px 40px rgba(0,0,0,.75),inset 0 0 24px rgba(212,175,106,.05);
+  color:var(--ink);font-size:11px;}
+#cheatbox.hidden{display:none;}
+#cheatbox .ch-title{font-family:'Noto Serif SC',serif;font-size:13px;letter-spacing:3px;
+  color:var(--gold-l);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+#cheatbox .ch-title small{font-size:9px;letter-spacing:0;color:var(--ink3);}
+#cheatbox .ch-row{display:flex;gap:6px;margin-bottom:9px;}
+#cheatbox input{flex:1;min-width:0;padding:5px 7px;border-radius:2px;font-family:inherit;
+  background:rgba(0,0,0,.5);border:1px solid var(--line);color:var(--gold-l);
+  font-size:14px;letter-spacing:2px;}
+#cheatbox input:focus{outline:none;border-color:var(--gold);}
+#cheatbox .ch-go{padding:5px 9px;border:1px solid var(--gold-d);border-radius:2px;
+  background:rgba(212,175,106,.14);color:var(--gold-l);cursor:pointer;font-size:11px;}
+#cheatbox .ch-go:hover{background:rgba(212,175,106,.3);}
+#cheatbox .ch-list{border-top:1px solid rgba(212,175,106,.18);padding-top:7px;}
+#cheatbox .ch-item{display:flex;justify-content:space-between;gap:8px;padding:3px 0;
+  color:var(--ink2);line-height:1.4;}
+#cheatbox .ch-item b{font-family:'Noto Serif SC',serif;color:var(--gold-l);letter-spacing:1px;}
+#cheatbox .ch-item span{color:var(--ink3);}
+#cheatbox .ch-item.on span{color:#8fd0a0;}
+#cheatbox .ch-msg{min-height:15px;margin-top:7px;color:#8fd0a0;font-size:10.5px;}
+
+/* ===== 开场标题页 ===== */
+#titleScreen{position:fixed;inset:0;z-index:75;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(900px 620px at 50% 40%,rgba(34,48,66,.72),rgba(5,8,12,.95) 72%),rgba(5,8,12,.92);
+  backdrop-filter:blur(3px);transition:opacity .45s ease;}
+#titleScreen.hidden{display:none;}
+#titleScreen .ts-inner{text-align:center;transform:translateY(-3vh);padding:0 24px;}
+.ts-eyebrow{font-family:'Noto Serif SC',serif;font-size:11px;letter-spacing:7px;color:var(--gold-d);margin-bottom:26px;}
+.ts-name{font-family:'Ma Shan Zheng','STXingkai','STKaiti','KaiTi',serif;font-weight:400;
+  font-size:clamp(56px,10vw,96px);line-height:1;letter-spacing:12px;margin:0 0 24px;
+  background:linear-gradient(180deg,#f8ebc4,#d4af6a 58%,#8a7042);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 26px rgba(212,175,106,.22));}
+.ts-line{font-family:'Ma Shan Zheng','STXingkai','STKaiti','KaiTi',serif;
+  font-size:clamp(20px,3.2vw,29px);letter-spacing:6px;color:var(--ink);margin:0 0 46px;opacity:.9;}
+.ts-start{position:relative;padding:14px 46px;background:linear-gradient(180deg,rgba(200,64,47,.94),rgba(124,32,24,.94));
+  border:1px solid rgba(242,220,158,.45);border-radius:2px;cursor:pointer;color:#fbeed0;
+  font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;letter-spacing:9px;
+  box-shadow:0 10px 30px rgba(124,32,24,.42),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .2s,box-shadow .2s,filter .2s;}
+.ts-start:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 14px 36px rgba(124,32,24,.55),inset 0 1px 0 rgba(255,255,255,.22);}
+.ts-start:active{transform:translateY(0);}
+.ts-meta{margin-top:30px;font-size:10.5px;letter-spacing:3.5px;color:var(--ink3);}
+/* 右侧 TIPS 抽屉 */
+.ts-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:77;
+  writing-mode:vertical-rl;padding:26px 12px;cursor:pointer;color:var(--gold);
+  background:linear-gradient(90deg,rgba(19,29,41,.82),rgba(35,52,72,.92));
+  border:1px solid var(--line);border-right:none;border-radius:4px 0 0 4px;
+  font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:7px;
+  transition:opacity .25s,color .25s,background .25s;}
+.ts-tab:hover{color:var(--gold-l);background:linear-gradient(90deg,rgba(27,40,56,.95),rgba(45,66,92,.95));}
+
+#tipsPanel{position:fixed;right:0;top:0;bottom:0;width:min(430px,92vw);z-index:78;
+  display:flex;flex-direction:column;transform:translateX(102%);transition:transform .34s cubic-bezier(.4,0,.2,1);
+  background:linear-gradient(180deg,rgba(19,29,41,.985),rgba(8,13,20,.985));
+  border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(0,0,0,.55);}
+#tipsPanel.open{transform:none;}
+.ts-tips-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+  border-bottom:1px solid var(--line2);font-family:'Noto Serif SC',serif;letter-spacing:5px;
+  color:var(--gold-l);font-size:12.5px;}
+.ts-x{background:none;border:1px solid var(--line);border-radius:2px;color:var(--ink2);
+  width:26px;height:26px;line-height:1;cursor:pointer;font-size:15px;}
+.ts-x:hover{color:var(--gold-l);border-color:var(--gold-d);}
+.ts-tips-body{overflow:auto;padding:16px 20px 44px;font-size:12px;line-height:2.02;color:var(--ink2);}
+.ts-tips-body h4{margin:18px 0 8px;font-family:'Noto Serif SC',serif;font-size:12px;letter-spacing:3px;color:var(--gold);}
+.ts-tips-body h4:first-child{margin-top:0;}
+.ts-tips-body ul{margin:0;padding-left:18px;}
+.ts-tips-body li{margin-bottom:7px;}
+.ts-tips-body b{color:var(--ink);font-weight:600;}
+.ts-scrim{position:fixed;inset:0;background:rgba(4,7,11,.55);z-index:74;opacity:0;pointer-events:none;
+  transition:opacity .3s;}
+.ts-scrim.on{opacity:1;pointer-events:auto;}
+</style>
+</head>
+<body>
+<header>
+  <div class="civ-emblem">
+    <div class="hex-emblem">★</div>
+    <div class="emblem-text"><h1>解放战争</h1><small>1946—1949</small></div>
+  </div>
+  <div class="chips">
+    <div class="chip time"><span class="res-icon">◷</span><div><span class="rl">时间</span><b id="chip-date">1946年6月</b></div></div>
+    <div class="chip turn"><span class="res-icon">⟳</span><div><span class="rl">回合</span><b id="chip-round">1 / 40</b></div></div>
+    <div class="chip morale"><span class="res-icon">✦</span><div><span class="rl">民心</span><b id="chip-morale">50</b></div></div>
+    <div class="chip research"><span class="res-icon">⚗</span><div><span class="rl">研究</span><b id="chip-research">+8</b></div></div>
+    <div class="chip"><span class="res-icon">▣</span><div><span class="rl">城市</span><b id="chip-cities">4 / 23</b></div></div>
+    <div class="chip obj"><span class="res-icon">◎</span><div><span class="rl">目标</span><b id="chip-obj">0 / 5</b></div></div>
+    <button class="ghost music-btn on" id="musicBtn" onclick="toggleMusic()">♫ 音乐</button>
+    <button class="ghost" id="nextBtn" onclick="nextMusic()" title="下一首配乐" style="display:none">⏭</button>
+    <button class="ghost" onclick="restart()">重开</button>
+  </div>
+</header>
+
+<main class="civ-shell">
+  <section class="mapsec">
+    <div class="toolbar">
+      <div class="legend">
+        <span class="lg"><i class="dot red"></i>解放军</span>
+        <span class="lg"><i class="dot blue"></i>国民党军</span>
+        <span class="lg"><i class="dot gold"></i>战略目标</span>
+        <span class="lg"><i class="dot green"></i>可移动</span>
+        <span class="lg">红晕＝可攻击</span>
+        <span class="lg"><i class="dot zoc"></i>敌方ZOC</span>
+        <span class="lg"><i class="dot village"></i>村庄</span>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-toggle" id="hudToggle" onclick="toggleHud()" title="隐藏 / 显示侧边面板（Tab）">▤ 面板</button>
+        <div class="zoom-ctrl">
+          <button onclick="zoomBy(1.2)" title="放大">＋</button>
+          <span id="zoom-label">100%</span>
+          <button onclick="zoomBy(1/1.2)" title="缩小">－</button>
+          <button onclick="resetView()" title="复位地图">⤢</button>
+        </div>
+        <span id="hintline">点击我军部队选中 · 滚轮缩放 / 拖拽平移</span>
+      </div>
+    </div>
+
+    <div class="stage">
+    <div class="map-panel"><canvas id="map"></canvas></div>
+
+    <!-- 左上：军事研究 -->
+    <aside class="hud hud-tl">
+      <div class="hud-title" onclick="toggleSection('techs',this)"><span>军事研究</span><span class="hud-toggle">⌃</span></div>
+      <div id="techs" class="hud-body"></div>
+    </aside>
+
+    <!-- 左下：民心 + 政纲 -->
+    <aside class="hud hud-bl">
+      <div class="hud-title" onclick="toggleSection('moraleSec',this)"><span>民心士气</span><span class="hud-toggle">⌃</span></div>
+      <div id="moraleSec" class="hud-body">
+        <div class="morale-row"><span class="morale-val" id="morale-num">50</span><div class="bar big" style="flex:1"><i id="morale-bar" style="width:50%"></i></div></div>
+        <div class="muted">民心影响我军攻击力；解放城市与土改提振，失城挫伤。</div>
+      </div>
+      <div class="hud-title" onclick="toggleSection('doctrines',this)"><span>时代国策 · 政纲</span><span class="hud-toggle">⌃</span></div>
+      <div id="doctrines" class="hud-body"></div>
+    </aside>
+
+    <!-- 右下：选中详情 / 战报 / 名将（标签切换） -->
+    <aside class="hud hud-br">
+      <div class="br-tabs">
+        <button class="br-tab active" id="tabSel" onclick="switchTab('sel')">详情</button>
+        <button class="br-tab" id="tabLog" onclick="switchTab('log')">战报</button>
+        <button class="br-tab" id="tabGen" onclick="switchTab('gen')">名将</button>
+      </div>
+      <div id="selection" class="br-pane"></div>
+      <div id="log" class="br-pane hidden-sec"></div>
+      <div id="generals" class="br-pane hidden-sec"><div id="general-list"></div></div>
+    </aside>
+
+    <button id="endturn" onclick="endTurn()"><span class="play">▶</span><small>结束回合</small></button>
+    </div><!-- /stage -->
+  </section>
+</main>
+
+<div id="tip"></div>
+<div id="toast"></div>
+
+<!-- ===== 开场标题页 ===== -->
+<div id="titleScreen">
+  <div class="ts-inner">
+    <div class="ts-eyebrow">1946 — 1949</div>
+    <h1 class="ts-name">解放战争</h1>
+    <p class="ts-line">家国存亡　在你一念之间</p>
+    <button class="ts-start" onclick="startGame()">开始游戏</button>
+  </div>
+  <button class="ts-tab" id="tipsTab" onclick="toggleTips()" title="作战手册">TIPS</button>
+  <div class="ts-scrim" id="tipsScrim" onclick="toggleTips(false)"></div>
+  <aside id="tipsPanel">
+    <div class="ts-tips-head"><span>作 战 手 册</span><button class="ts-x" onclick="toggleTips()">×</button></div>
+    <div class="ts-tips-body">
+      <h4>胜负</h4>
+      <ul>
+        <li>你是人民解放军最高指挥。1946 年 6 月内战爆发，一回合＝一个月，共 <b>40</b> 个回合。</li>
+        <li>主目标：在 <b>1949 年 10 月</b> 前解放 <b>沈阳、北平、武汉、南京、上海</b> 五座重镇。</li>
+        <li>民心跌破 <b>10</b>，或根据地尽失，即告失败。</li>
+      </ul>
+      <h4>操作</h4>
+      <ul>
+        <li>点击我军部队 → <b>绿格移动</b>、<b>红晕攻击</b>；点击我方城市 → <b>生产部队</b>。</li>
+        <li><b>空格</b> 跳到下一支待命部队，<b>回车</b> 结束回合，<b>滚轮</b> 缩放、拖拽平移。</li>
+      </ul>
+      <h4>战斗</h4>
+      <ul>
+        <li><b>兵种克制</b>：骑兵冲炮兵 +30%，炮兵打步兵 +25%，步兵据守林地/丘陵/城市时受骑兵冲击 −40%。</li>
+        <li>敌军周围一格是 <b>ZOC 区域控制</b>（红色虚线格）：进入多耗 2 点移动力，且进入后无法脱离。</li>
+        <li><b>合围歼灭</b>：敌军周围 4 格以上被我军或山地封死，每回合损失 15% 兵力且无法休整。</li>
+        <li>选中部队可用 <b>突击 / 炮火覆盖 / 战壕 / 破袭</b>；补给线被切断会断粮掉血，杂牌军可能起义。</li>
+      </ul>
+      <h4>民心与敌城</h4>
+      <ul>
+        <li>民心直接影响我军战力（50 为基准，越高打得越狠，越低越乏力）。</li>
+        <li>敌城有独立 <b>忠诚度</b>（城下金/红条）。用 3 支部队贴城（或 2 支 + 地形）形成围城，忠诚逐回合下降。</li>
+        <li>忠诚归零后 <b>还要把城防打到 35% 以下</b> 才会起义；围而不打是拿不下坚城的。累计和平解放 10 城 → 「兵不血刃」。</li>
+        <li><b>政治攻势</b>（20 民心 / 30 兵力）可策反相邻国军，城防已破的低忠诚敌城可直接逼降。</li>
+      </ul>
+      <h4>其他</h4>
+      <ul>
+        <li><b>名将</b>：右下角点「委任」→ 点我方部队 → 确认；每将每回合只能委任一次，阵亡即永久失去。</li>
+        <li><b>村庄</b>：一次性补给点，我军踏入 +40 兵力；国军占据则村庄消失、民心 +1。</li>
+        <li><b>铁路</b>：沿铁路行军更快、补给更远；可在城市开工修筑。</li>
+        <li><b>历史战役</b>会在关键时刻送来主力与国策，按节奏推进即可。</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+<div id="modal" class="overlay hidden">
+  <div class="modal-card">
+    <div class="modal-kicker" id="modal-kicker">1946—1949</div>
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div id="modal-actions"></div>
+  </div>
+</div>
+
+<div id="cheatbox" class="hidden">
+  <div class="ch-title">作 战 密 令 <small>按 · 开关</small></div>
+  <div class="ch-row">
+    <input id="cheat-input" type="text" inputmode="numeric" maxlength="12" placeholder="输入密令…" autocomplete="off">
+    <button class="ch-go" onclick="submitCheat()">执行</button>
+  </div>
+  <div class="ch-list" id="cheat-list"></div>
+  <div class="ch-msg" id="cheat-msg"></div>
+</div>
+
+<script>
+/* ============================================================
+   解放战争 · 回合制战略  （参考文明六的核心循环）
+   ============================================================ */
+
+/* ---------- 常量 ---------- */
+const ROWS = 18, COLS = 28, HEX = 30, PAD = 44;
+const SQRT3 = Math.sqrt(3);
+const MAP_W = PAD * 2 + HEX * SQRT3 * (COLS + 0.5);
+const MAP_H = PAD * 2 + HEX * 1.5 * (ROWS - 1) + HEX * 2;
+const canvas = document.getElementById('map');
+const ctx = canvas.getContext('2d');
+/* 画布逻辑尺寸（CSS 像素）与像素比：绘制全部按 CSS 像素计算，DPR 只影响清晰度 */
+let CW = Math.ceil(MAP_W), CH = Math.ceil(MAP_H), DPR = 1;
+let FIT = 1;          // 全图刚好装进视口的缩放比 = 最小缩放
+let MAX_SCALE = 2.6;  // 最大缩放
+
+const TERRAIN = {
+  p: { name: '平原', def: 0.00, cost: 1, color: '#d6d2a0' },
+  g: { name: '草原', def: 0.05, cost: 1, color: '#c2c98a' },
+  d: { name: '荒漠', def: 0.00, cost: 2, color: '#c9b478' },
+  f: { name: '林地', def: 0.15, cost: 2, color: '#8fae72' },
+  h: { name: '丘陵', def: 0.20, cost: 2, color: '#c0ab7e' },
+  m: { name: '山地', def: 0.35, cost: 3, color: '#a89a80' },
+  w: { name: '江河', def: 0.00, cost: 3, color: '#7fb9c9' },
+  s: { name: '海域', def: 0.00, cost: 99, color: '#5488a3' }
+};
+
+const UNIT_TYPES = {
+  militia:  { name: '民兵', sym: '民', cost: 16, atk: 10, def: 9,  move: 3, hp: 100, ranged: 0, desc: '地方武装，廉价，守土有余、攻坚不足' },
+  infantry: { name: '步兵', sym: '步', cost: 26, atk: 18, def: 15, move: 4, hp: 100, ranged: 0, desc: '主力部队，攻守均衡' },
+  cavalry:  { name: '骑兵', sym: '骑', cost: 32, atk: 21, def: 11, move: 6, hp: 100, ranged: 0, desc: '机动突击，适合迂回包抄' },
+  artillery:{ name: '炮兵', sym: '炮', cost: 46, atk: 23, def: 8,  move: 3, hp: 90,  ranged: 2, desc: '隔格火力，攻击不受反击' },
+  column:   { name: '纵队', sym: '纵', cost: 52, atk: 26, def: 20, move: 4, hp: 120, ranged: 0, tech: 'bigunit', desc: '大兵团主力，需研究“大兵团作战”' }
+};
+
+const ENEMY_TYPES = {
+  garrison: { name: '守备团', sym: '守', cost: 19, atk: 15, def: 16, move: 3, hp: 110, ranged: 0, hold: true },
+  division: { name: '整编师', sym: '师', cost: 33, atk: 26, def: 21, move: 4, hp: 125, ranged: 0 },
+  brigade:  { name: '机械化旅', sym: '机', cost: 44, atk: 30, def: 20, move: 5, hp: 130, ranged: 0 },
+  // 台湾守军：只出现在「海岛奇兵」阶段，攻防远超大陆国军
+  twGarrison: { name: '台湾守备旅', sym: '台', cost: 26, atk: 34, def: 32, move: 3, hp: 160, ranged: 0, hold: true },
+  twArmor:    { name: '装甲旅',   sym: '甲', cost: 38, atk: 42, def: 30, move: 4, hp: 175, ranged: 0 }
+};
+// 国军整体战力加成（难度上调；台湾守军另有额外加成，见 attackPower/defensePower）
+const ENEMY_ATK_MUL = 1.20, ENEMY_DEF_MUL = 1.14;
+
+
+const TECHS = [
+  { id: 'land',      name: '土地改革', cost: 42, desc: '民心每回合 +1，解放城市额外 +2 民心' },
+  { id: 'industry',  name: '军工生产', cost: 52, desc: '所有解放区城市生产力 +1' },
+  { id: 'artillery', name: '炮兵战术', cost: 58, desc: '炮兵攻击力 +50%' },
+  { id: 'support',   name: '群众支前', cost: 48, desc: '部队移动力 +1，民兵造价 -25%' },
+  { id: 'politics',  name: '政治攻势', cost: 64, desc: '敌军防御 -15%，敌城城防恢复减半，忠诚度每回合 -2' },
+  { id: 'bigunit',   name: '大兵团作战', cost: 82, desc: '解锁“纵队”，步兵攻击 +20%' }
+];
+
+const DOCTRINES = [
+  { id: 'land',    name: '土地改革', desc: '每回合民心 +1' },
+  { id: 'arms',    name: '精兵简政', desc: '部队造价 -15%' },
+  { id: 'support', name: '支前运动', desc: '部队每回合恢复 18 兵力' },
+  { id: 'attack',  name: '政治攻势', desc: '敌城不修城防，忠诚度变化加倍' }
+];
+
+/* ---------- 兵种克制 ---------- */
+/* 骑兵冲炮兵、炮兵压步兵、步兵据险反制骑兵，构成三角关系 */
+const COUNTER = {
+  cavalry:   { artillery: 1.30, militia: 1.10 },
+  artillery: { infantry: 1.25, militia: 1.20, garrison: 1.15 },
+  infantry:  {}
+};
+/* 步兵在林地 / 丘陵 / 城市中遭骑兵冲击：伤害 -40% */
+function counterAtkMul(u, target, tc, tr) {
+  if (!u || !target) return 1;
+  let mul = 1;
+  const row = COUNTER[u.type];
+  if (row && row[target.type]) mul *= row[target.type];
+  if (u.type === 'cavalry' && target.type === 'infantry') {
+    const cell = (tc != null) ? MAP[tr][tc] : null;
+    if (cell && (cell.terrain === 'f' || cell.terrain === 'h' || !!cityAt(tc, tr))) mul *= 0.60;
+  }
+  return mul;
+}
+function counterHint(u) {
+  if (u.type === 'cavalry') return '克制：冲击炮兵 +30%；冲击林地 / 丘陵 / 城中的步兵 -40%';
+  if (u.type === 'artillery') return '克制：炮击步兵 +25%；被骑兵冲击时受到额外伤害';
+  if (u.type === 'infantry') return '据守林地、丘陵、城市时，受骑兵冲击伤害 -40%';
+  return '民兵：廉价守土，无兵种克制';
+}
+
+/* ---------- 国民党派系：不是铁板一块 ---------- */
+const FACTIONS = {
+  central: { name: '中央军', cls: 'central', hp: 1.15, loy: 0.7,  revolt: 0,    desc: '装备精良，死战不退，忠诚下降更慢' },
+  gui:     { name: '桂系',   cls: 'gui',     hp: 1.00, loy: 1.0,  revolt: 0.20, desc: '保存实力，忠诚低于 50 时有概率起义' },
+  jin:     { name: '晋绥军', cls: 'jin',     hp: 1.08, loy: 1.05, revolt: 0.16, desc: '地方实力派，守土自保，动摇时易倒戈' },
+  misc:    { name: '杂牌军', cls: 'misc',    hp: 0.92, loy: 1.35, revolt: 0.10, desc: '士气涣散，忠诚下降最快，一触即溃' }
+};
+const CITY_FACTION = {
+  '南京': 'central', '上海': 'central', '沈阳': 'central', '北平': 'central', '天津': 'central',
+  '徐州': 'central', '青岛': 'central', '郑州': 'central', '锦州': 'central',
+  '武汉': 'gui', '长沙': 'gui', '南昌': 'gui', '杭州': 'misc',
+  '太原': 'jin', '西安': 'jin', '洛阳': 'jin', '济南': 'misc', '合肥': 'misc',
+  '长春': 'misc', '张家口': 'misc'
+};
+
+/* ---------- 名将录 ---------- */
+const GENERALS = [
+  { id: 'peng', name: '彭德怀', army: '西北野战军', glyph: '彭',
+    unlock: { city: '延安' }, eff: '委任部队：山地、丘陵攻击 +25%；山地移动 +1' },
+  { id: 'su', name: '粟裕', army: '华东野战军', glyph: '粟',
+    unlock: { city: '济南' }, eff: '委任部队：平原移动 +1、攻击 +15%；攻击后可再移动' },
+  { id: 'lin', name: '林彪', army: '东北野战军', glyph: '林',
+    unlock: { tech: 'bigunit' }, eff: '委任部队：攻城伤害 +30%、全攻击 +8%；阵亡则永久失去' }
+];
+
+/* ---------- 结局文本 ---------- */
+const ENDINGS = {
+  military: { win: true, title: '全 国 解 放', kicker: '军事胜利 · 1949',
+    desc: '“钟山风雨起苍黄，百万雄师过大江。”三大战役秋风扫落叶，敌之精锐尽数灰飞烟灭。从松花江畔到天涯海角，鲜艳的红旗插遍神州大地。这是武装的胜利，更是人民的胜利！黑暗的时代已宣告终结，一个崭新的人民共和国屹立于世界东方。' },
+  peace: { win: true, title: '兵 不 血 刃', kicker: '统战胜利 · 1949',
+    desc: '“不战而屈人之兵，善之善者也。”强大的军事威慑与政治攻势，让无数敌军阵前倒戈。北平方式、绥远方式接连上演，一座座千年古城免遭战火涂炭。百姓箪食壶浆，各界人士通电起义，统战的光辉在此刻照耀中华。' },
+  hearts: { win: true, title: '众 望 所 归', kicker: '民心胜利 · 1949',
+    desc: '“得民心者得天下。”土地改革让亿万农民翻身做主人，支前的小推车汇成了人民战争的汪洋大海。国民党反动派已彻底沦为孤家寡人，失去了一切统治的合法性。新政权的基石，已牢牢扎根于最广大的人民群众之中。' },
+  founding: { win: true, title: '开 国 大 典', kicker: '历史胜利 · 1949',
+    desc: '“中华人民共和国，中央人民政府，今天，成立了！”历经三年浴血奋战，终于迎来了这开天辟地的伟大时刻。天安门城楼上的庄严宣告响彻寰宇，五星红旗迎风飘扬。虽然残敌尚未肃清，但历史的新纪元已正式开启。' },
+  // 隐藏结局：胜利后继续进军台湾（必须 10 回合内武力攻台）
+  taiwan: { win: true, title: '两 岸 统 一', kicker: '海岛奇兵 · 1949',
+    desc: '“渡海登岛，一鼓而下。”木帆船顶着风浪横渡海峡，炮火掩护下突击队抢占滩头，红旗插上宝岛。台湾回到祖国怀抱，两岸复归一统。海峡不再是天堑，而是血脉相连的桥梁；祖国山河，至此完璧。' },
+  taiwanFail: { win: false, title: '隔 海 相 望', kicker: '海岛奇兵 · 未竟',
+    desc: '十日之期已过，海峡风高浪急，登陆部队始终未能突入纵深。宝岛仍在敌手，两岸隔海相望。统一大业未竟，此志不渝——他日必将再举渡海之师。' },
+  lostAll: { win: false, title: '星 火 不 灭', kicker: '战略转移 · 战局失利',
+    desc: '面对敌人的重兵围剿与疯狂反扑，各解放区相继失守。我们被迫放弃城市，转入地下与广袤的农村。但革命的火种从未熄灭，哪怕只剩一点星火，也终将在黑夜中燃起燎原之势。' },
+  lostHeart: { win: false, title: '大 势 已 去', kicker: '失去民心 · 战局失利',
+    desc: '脱离了人民群众，部队便成了无源之水、无本之木。在敌人的封锁与内部的困境中，民心彻底离散。没有人民的支持，再宏大的理想也只能化为泡影，革命事业陷入了前所未有的黑暗。' },
+  unfinished: { win: false, title: '任 重 道 远', kicker: '僵持不下 · 1949',
+    desc: '1949年10月，新中国宣告成立，但反动派仍盘踞在大量城市中负隅顽抗。全国解放的伟业尚未完成，大片的国土仍待黎明。同志们仍需努力，将革命进行到底，绝不可半途而废！' }
+};
+
+/* ---------- 时代国策卡 ---------- */
+const ERAS = [
+  { year: 1946, name: '战略防御', card: '让开大路，占领两厢',
+    desc: '失城民心惩罚减半；部队在自家城市周边防御 +10%' },
+  { year: 1947, name: '战略反攻', card: '千里跃进大别山',
+    desc: '我军攻击 +8%；部队在敌占区移动力 +1' },
+  { year: 1948, name: '战略决战', card: '大兵团作战',
+    desc: '攻城伤害 +15%；纵队造价 -20%' },
+  { year: 1949, name: '向全国进军', card: '渡江战役',
+    desc: '全军渡江无惩罚；水域移动消耗降为 1' }
+];
+/* 铁路工程所需生产点 */
+const RAIL_COST = 24;
+
+
+const OBJECTIVES = ['沈阳', '北平', '武汉', '南京', '上海'];
+const MAX_TURNS = 40;
+
+/* ZOC：敌军相邻格形成控制区。进入额外耗费移动力；离开 ZOC 后停止前进。 */
+const ZOC_EXTRA_COST = 2;
+
+/* 敌城初始忠诚度：重镇、首都更顽固，外围据点较易动摇 */
+const LOYALTY_INIT = {
+  '南京': 90, '上海': 84, '沈阳': 78, '北平': 74, '武汉': 76,
+  '天津': 68, '徐州': 66, '济南': 64, '青岛': 62, '郑州': 58,
+  '太原': 60, '西安': 58, '洛阳': 54, '锦州': 50, '长春': 48,
+  '合肥': 52, '杭州': 56, '南昌': 52, '长沙': 50
+};
+const LOYALTY_DEFAULT = 60;
+
+/* ---------- 地图数据（按真实地理相对位置近似） ----------
+   网格 24 列 × 18 行，西→东列递增，北→南行递增。
+   东北在右上、华北在中上、西北在左、华东在右、华中在下。 */
+const CITY_DEFS = [
+  // 东北
+  ['哈尔滨', 20, 1, 7, 'red'], ['长春', 20, 3, 4, 'blue'], ['沈阳', 19, 4, 6, 'blue'], ['锦州', 17, 5, 2, 'blue'],
+  // 华北
+  ['北平', 15, 5, 5, 'blue'], ['天津', 17, 6, 4, 'blue'], ['张家口', 12, 4, 4, 'red'], ['太原', 12, 7, 3, 'blue'],
+  // 西北
+  ['延安', 7, 7, 5, 'red'], ['西安', 8, 10, 3, 'blue'],
+  // 中原
+  ['洛阳', 11, 10, 2, 'blue'], ['郑州', 13, 9, 3, 'blue'], ['济南', 16, 8, 3, 'blue'], ['青岛', 19, 8, 3, 'blue'], ['临沂', 16, 10, 5, 'red'],
+  // 华东
+  ['徐州', 17, 11, 4, 'blue'], ['合肥', 17, 13, 2, 'blue'], ['南京', 19, 12, 5, 'blue'], ['上海', 21, 13, 6, 'blue'],
+  // 华中 / 华南
+  ['武汉', 14, 14, 4, 'blue'], ['杭州', 20, 14, 2, 'blue'], ['南昌', 17, 15, 2, 'blue'], ['长沙', 14, 16, 2, 'blue']
+];
+
+// 海岸线：每行第一个海域格列号（东侧临海，渤海湾、杭州湾内凹；东侧留出东海与台湾海峡）
+const COAST = [24,24,24,24,23,22,22,21,21,21,21,21,22,22,22,22,23,23];
+
+/* ---------- 隐藏结局「海岛奇兵」：台湾岛 ----------
+   主战役期间这里只是海面；任意胜利结算后选择「继续游戏」才会升起岛屿，
+   台湾守军战力极高、忠诚锁死且拒绝一切政治攻势，只能渡海强攻。 */
+const TAIWAN_CELLS = [
+  [25, 11, 'p'], [26, 11, 'h'],
+  [24, 12, 'h'], [25, 12, 'p'], [26, 12, 'h'],
+  [23, 13, 'h'], [24, 13, 'p'], [25, 13, 'p'], [26, 13, 'h'],
+  [23, 14, 'h'], [24, 14, 'm'], [25, 14, 'p'], [26, 14, 'h'],
+  [25, 15, 'h']
+];
+const TAIWAN_CITY = { name: '台湾', c: 25, r: 13, prod: 7 };
+const TAIWAN_LIMIT = 10;            // 10 个回合内必须拿下
+const STRAIT = { c0: 21, c1: 26, r0: 10, r1: 17 };
+function isStrait(c, r) { return c >= STRAIT.c0 && c <= STRAIT.c1 && r >= STRAIT.r0 && r <= STRAIT.r1; }
+function isTaiwanCell(c, r) { return TAIWAN_CELLS.some(p => p[0] === c && p[1] === r); }
+/** 台湾战役剩余回合：开启当回合算第 0 回合，之后还有 TAIWAN_LIMIT 个我方回合 */
+function taiwanLeft() {
+  if (!state || !state.taiwanActive) return 0;
+  return Math.max(0, Math.min(TAIWAN_LIMIT, TAIWAN_LIMIT + 1 - (state.turn - (state.taiwanStartTurn || 0))));
+}
+
+// 山脉：大兴安岭(右上)、太行山(华北)、秦岭(中西)、雪峰山(中南)
+const MOUNTAINS = [[18,0],[19,0],[18,1],[19,1],[18,2],[19,2],[18,3],
+  [10,3],[10,4],[11,4],[10,5],[11,5],[11,6],[11,7],[11,8],
+  [6,7],[7,7],[6,8],[7,8],[6,9],[7,9],[6,10],[7,10],[8,10],
+  [12,14],[13,14],[12,15],[13,15]];
+// 林地：东北林区、西南林区、东南丘陵林区
+const FORESTS = [[20,0],[21,0],[22,0],[20,1],[21,1],[22,1],[21,2],[22,2],
+  [3,11],[4,11],[3,12],[4,12],[3,13],[4,13],[5,13],
+  [19,14],[20,15],[19,15],[20,16],[21,16],[18,16]];
+// 丘陵
+const HILLS = [[13,5],[14,5],[14,6],[15,7],[9,6],[9,7],[8,8],[9,8],
+  [15,10],[16,11],[15,11],[17,12],[16,12],[18,13],[19,13],
+  [16,14],[16,15],[15,16],[16,16],[13,17]];
+// 河流：黄河（几字形自西向东）、长江（西向东）、珠江（南）
+const RIVERS = [[2,6],[3,6],[4,6],[5,6],[5,7],[6,7],[7,7],[8,7],[9,7],[10,7],[10,8],[11,8],[12,8],[13,8],[14,8],[15,8],[16,8],[17,8],[18,8],
+  [2,12],[3,12],[4,12],[5,12],[6,12],[7,12],[8,12],[9,12],[10,12],[11,12],[12,12],[13,12],[14,12],[15,12],[16,12],[17,12],[18,12],[19,12],[20,12],
+  [14,16],[15,16],[16,16],[17,16],[18,16]];
+// 铁路：京哈(哈尔滨-沈阳-北平)、京沪(北平-济南-南京-上海)、京广(北平-郑州-武汉)、陇海(连云港-郑州-西安)
+const RAILS = [
+  [20,1],[20,2],[20,3],[19,4],[18,4],[17,5],[16,5],[15,5],
+  [15,5],[15,6],[16,7],[16,8],[17,9],[17,10],[17,11],[18,11],[18,12],[19,12],[20,13],[21,13],
+  [15,5],[14,6],[13,7],[13,8],[13,9],[13,10],[13,11],[13,12],[13,13],[14,14],[14,15],[14,16],
+  [21,12],[20,12],[19,12],[18,12],[17,12],[16,12],[15,12],[14,12],[13,12],[12,12],[11,12],[10,12],[9,12],[8,12]
+];
+
+const START_UNITS = [
+  // 陕北根据地
+  { t:'militia', c:6, r:6 }, { t:'militia', c:7, r:8 }, { t:'infantry', c:8, r:8 }, { t:'militia', c:6, r:8 },
+  // 东北（哈尔滨周边）
+  { t:'infantry', c:21, r:2 }, { t:'cavalry', c:20, r:2 }, { t:'militia', c:22, r:2 },
+  // 华北（张家口周边）
+  { t:'infantry', c:11, r:3 }, { t:'militia', c:12, r:3 },
+  // 华东（临沂周边，新四军）
+  { t:'infantry', c:15, r:10 }, { t:'militia', c:16, r:11 }
+];
+
+const START_ENEMY = [
+  // 东北守军
+  { t:'garrison', c:19, r:4 }, { t:'garrison', c:20, r:3 }, { t:'garrison', c:17, r:5 },
+  // 华北守军
+  { t:'garrison', c:15, r:5 }, { t:'garrison', c:17, r:6 },
+  // 华东守军
+  { t:'garrison', c:19, r:12 }, { t:'garrison', c:21, r:13 }, { t:'garrison', c:14, r:14 },
+  { t:'garrison', c:17, r:11 }, { t:'garrison', c:16, r:8 }, { t:'garrison', c:8, r:10 }, { t:'garrison', c:12, r:7 }, { t:'garrison', c:19, r:8 },
+  // 机动师
+  { t:'division', c:14, r:7 }, { t:'division', c:7, r:9 }, { t:'division', c:12, r:5 }
+];
+
+/* 历史事件：按回合（1 回合 = 1 个月，从 1946 年 6 月起）触发
+   支持效果：morale 民心 / loyalty 指定城市忠诚度 / spawn 空降部队 /
+            capture 和平解放城市 / tech 研究进度加速 */
+const EVENTS = {
+  /* ===== 1946 年：战略防御 ===== */
+  2:  { title: '苏中战役·七战七捷', year: '1946年7—8月',
+        body: '1946年7月至8月，粟裕指挥华中野战军3万余人，在江苏中部七战七捷，歼敌5万余人。这是全面内战爆发后解放军的首次重大胜利，创造了以少胜多的经典战例。',
+        spawn: [{ t:'infantry', side:'red', c:16, r:12 }, { t:'militia', side:'red', c:17, r:12 }], morale: 4,
+        eff: '华中战场增加两支我军部队，民心 +4。' },
+  3:  { title: '定陶战役', year: '1946年9月',
+        body: '1946年9月，晋冀鲁豫野战军在山东定陶地区歼灭国民党军整编第3师，粉碎了敌人的钳形攻势，稳定了中原战场。',
+        morale: 3,
+        eff: '中原敌军受挫，民心 +3。' },
+  5:  { title: '张家口失守', year: '1946年10月',
+        body: '1946年10月，傅作义部袭占张家口。我军主动撤离，保存有生力量。毛泽东指出：“存人失地，人地皆存；存地失人，人地皆失。”',
+        morale: -3,
+        eff: '民心 -3，但主力得以保存。' },
+
+  /* ===== 1947 年：战略进攻序幕 ===== */
+  9:  { title: '转战陕北', year: '1947年3月',
+        body: '1947年3月，胡宗南率25万大军进攻延安。中共中央主动撤离延安，毛泽东、周恩来留在陕北指挥全国作战；彭德怀率西北野战军2万余人迎敌。',
+        spawn: [{ t:'division', side:'blue', c:6, r:6 }, { t:'division', side:'blue', c:6, r:8 }], morale: -2,
+        eff: '延安方向出现两支敌军整编师，民心 -2。' },
+  11: { title: '孟良崮战役', year: '1947年5月',
+        body: '1947年5月，华东野战军在山东孟良崮全歼国民党军精锐整编第74师3万余人，击毙师长张灵甫。此役粉碎了国民党军对山东的重点进攻。',
+        spawn: [{ t:'infantry', side:'red', c:14, r:8 }, { t:'cavalry', side:'red', c:13, r:8 }], morale: 6,
+        loyalty: { '济南': -10, '青岛': -8, '临沂': -6 },
+        eff: '山东战场增加步兵与骑兵，民心 +6；山东敌城军心动摇。' },
+  13: { title: '千里跃进大别山', year: '1947年7月',
+        body: '1947年7月，刘伯承、邓小平率晋冀鲁豫野战军千里跃进大别山，把战争引向国民党统治区，揭开战略进攻的序幕。',
+        spawn: [{ t:'infantry', side:'red', c:12, r:12 }, { t:'infantry', side:'red', c:13, r:13 }], morale: 5,
+        eff: '中原出现两支我军步兵，民心 +5。' },
+  16: { title: '《中国土地法大纲》', year: '1947年10月',
+        body: '1947年10月，中共中央颁布《中国土地法大纲》，明确规定“废除封建性及半封建性剥削的土地制度，实行耕者有其田”。各解放区掀起土地改革热潮。',
+        morale: 8, tech: 12,
+        eff: '民心 +8；研究成果 +12。' },
+  18: { title: '土地改革全面展开', year: '1947年12月',
+        body: '解放区土地改革基本完成，亿万农民分得土地，参军支前热情高涨。民心大振，兵源充足，“小车推出来的胜利”由此而来。',
+        morale: 10, eff: '民心 +10。' },
+
+  /* ===== 1948 年：战略决战 ===== */
+  26: { title: '济南战役', year: '1948年9月',
+        body: '1948年9月，华东野战军攻克济南，活捉国民党军第二绥靖区司令王耀武。这是解放军首次攻克大城市，打开了山东战场局面。',
+        spawn: [{ t:'column', side:'red', c:15, r:8 }], morale: 4,
+        loyalty: { '济南': -30, '青岛': -12, '徐州': -10 },
+        eff: '济南附近出现一支纵队，民心 +4；山东敌城守军信心动摇。' },
+  27: { title: '辽沈战役', year: '1948年9—11月',
+        body: '1948年9月，东北野战军发起辽沈战役，先打锦州，“关门打狗”，歼灭廖耀湘兵团，解放东北全境。',
+        spawn: [{ t:'column', side:'red', c:16, r:4 }, { t:'column', side:'red', c:16, r:3 }, { t:'artillery', side:'red', c:15, r:4 }], morale: 3,
+        loyalty: { '锦州': -22, '长春': -16, '沈阳': -12 },
+        eff: '锦州附近出现两支纵队与一支炮兵，民心 +3；东北各城守军军心动摇。' },
+  28: { title: '长春和平解放', year: '1948年10月',
+        body: '1948年10月，国民党军第60军军长曾泽生率部起义，长春和平解放。这座被围困的城市未经巷战即回到人民手中。',
+        capture: ['长春'], morale: 4,
+        eff: '长春和平解放（北平方式的预演），民心 +4。' },
+  29: { title: '淮海战役', year: '1948年11月—1949年1月',
+        body: '1948年11月，中原、华东野战军发起淮海战役，以60万对80万，围歼徐州集团。人民群众用小推车保障了前线供应。',
+        spawn: [{ t:'column', side:'red', c:15, r:11 }, { t:'column', side:'red', c:15, r:12 }, { t:'artillery', side:'red', c:14, r:11 }, { t:'infantry', side:'red', c:16, r:12 }], morale: 3,
+        loyalty: { '徐州': -24, '南京': -10 },
+        eff: '徐州以西出现两支纵队、一支炮兵与一支步兵，民心 +3；徐州守军信心动摇。' },
+  31: { title: '平津战役', year: '1948年11月—1949年1月',
+        body: '1948年11月，东北、华北野战军发起平津战役，分割包围北平、天津。1949年1月，傅作义接受和平改编，北平古城免于战火。',
+        spawn: [{ t:'column', side:'red', c:13, r:4 }, { t:'column', side:'red', c:12, r:5 }, { t:'artillery', side:'red', c:13, r:3 }], morale: 3,
+        loyalty: { '北平': -34, '天津': -18 },
+        eff: '北平以西出现两支纵队与一支炮兵，民心 +3；北平忠诚度大幅下降，和平解放在望。' },
+
+  /* ===== 1949 年：向全国进军 ===== */
+  34: { title: '渡江战役', year: '1949年4月',
+        body: '1949年4月，百万雄师突破长江防线，4月23日解放南京，宣告国民党在大陆的统治覆灭。毛泽东写下《七律·人民解放军占领南京》。',
+        spawn: [{ t:'column', side:'red', c:17, r:12 }, { t:'column', side:'red', c:17, r:13 }, { t:'infantry', side:'red', c:18, r:12 }, { t:'artillery', side:'red', c:18, r:13 }], morale: 8,
+        loyalty: { '南京': -26, '上海': -18, '杭州': -12 },
+        eff: '长江北岸出现两支纵队、一支步兵与一支炮兵，民心 +8；江南守军望风而降。' },
+  35: { title: '上海解放', year: '1949年5月',
+        body: '1949年5月，第三野战军发起上海战役。解放军进城后露宿街头、不扰市民，赢得了上海人民的衷心拥护。',
+        spawn: [{ t:'column', side:'red', c:19, r:13 }, { t:'infantry', side:'red', c:20, r:12 }], morale: 6,
+        loyalty: { '上海': -35, '杭州': -15 },
+        eff: '上海外围出现我军主力，民心 +6；上海守军军心涣散。' },
+  36: { title: '武汉解放', year: '1949年5月',
+        body: '1949年5月，第四野战军解放武汉三镇，长江中游重镇回到人民手中，为进军华南奠定基础。',
+        spawn: [{ t:'column', side:'red', c:13, r:14 }], morale: 5,
+        loyalty: { '武汉': -32 },
+        eff: '武汉附近出现我军纵队，民心 +5；武汉守军动摇。' },
+  38: { title: '长沙和平解放', year: '1949年8月',
+        body: '1949年8月，国民党湖南省主席程潜、第一兵团司令陈明仁率部起义，长沙和平解放，湖南得以和平过渡。',
+        loyalty: { '长沙': -45, '南昌': -12 }, morale: 4,
+        eff: '长沙守军起义在即，民心 +4。' }
+};
+
+/* ---------- 全局状态 ---------- */
+let MAP = [];
+let railSet = new Set();
+let villageSet = new Set();   // 村庄（一次性资源点）
+let state = null;
+let uid = 0;
+
+/* ---------- 六角几何 ---------- */
+function key(c, r) { return c + ',' + r; }
+function inBounds(c, r) { return c >= 0 && c < COLS && r >= 0 && r < ROWS; }
+function axial(c, r) { return { q: c - ((r - (r & 1)) / 2), r: r }; }
+function toOffset(q, r) { return { c: q + ((r - (r & 1)) / 2), r: r }; }
+const DIRS = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+function neighbors(c, r) {
+  const a = axial(c, r), out = [];
+  for (const [dq, dr] of DIRS) {
+    const o = toOffset(a.q + dq, a.r + dr);
+    if (inBounds(o.c, o.r)) out.push(o);
+  }
+  return out;
+}
+function hexDist(c1, r1, c2, r2) {
+  const a1 = axial(c1, r1), a2 = axial(c2, r2);
+  const dq = a1.q - a2.q, dr = a1.r - a2.r;
+  return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2;
+}
+/* ---------- 视图变换：缩放 + 平移 ---------- */
+const VIEW = { scale: 1, x: 0, y: 0 };
+// 世界坐标 → 屏幕坐标
+function toScreen(wx, wy) {
+  return { x: (wx + VIEW.x) * VIEW.scale, y: (wy + VIEW.y) * VIEW.scale };
+}
+// 屏幕坐标 → 世界坐标
+function toWorld(sx, sy) {
+  return { x: sx / VIEW.scale - VIEW.x, y: sy / VIEW.scale - VIEW.y };
+}
+// 测量视口：按 CSS 像素记录逻辑尺寸，内部像素按 DPR 放大以保证清晰
+function measureViewport() {
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(280, Math.round(rect.width || MAP_W));
+  const h = Math.max(220, Math.round(rect.height || MAP_H));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+  if (w === CW && h === CH && canvas.width === pw && canvas.height === ph) return false;
+  CW = w; CH = h; DPR = dpr;
+  canvas.width = pw; canvas.height = ph;
+  return true;
+}
+// 最小缩放＝整幅地图恰好装进视口；最大缩放随屏幕大小微调
+function computeFit() {
+  FIT = Math.min(CW / MAP_W, CH / MAP_H);
+  MAX_SCALE = Math.max(2.2, FIT * 2.8);
+}
+// 缩放/平移边界：比视口小就居中，比视口大则限制在地图范围内
+function clampView() {
+  VIEW.scale = Math.max(FIT, Math.min(MAX_SCALE, VIEW.scale));
+  const wv = CW / VIEW.scale, hv = CH / VIEW.scale;
+  VIEW.x = MAP_W <= wv ? (wv - MAP_W) / 2 : Math.min(0, Math.max(wv - MAP_W, VIEW.x));
+  VIEW.y = MAP_H <= hv ? (hv - MAP_H) / 2 : Math.min(0, Math.max(hv - MAP_H, VIEW.y));
+}
+
+function center(c, r) {
+  return { x: PAD + HEX * SQRT3 * (c + 0.5 * (r & 1)), y: PAD + HEX * 1.5 * r };
+}
+function pickHex(x, y) {
+  const w = toWorld(x, y);
+  x = w.x; y = w.y;
+  const px = x - PAD, py = y - PAD;
+  const q = (SQRT3 / 3 * px - py / 3) / HEX;
+  const r = (2 / 3 * py) / HEX;
+  let rq = Math.round(q), rr = Math.round(r), rs = Math.round(-q - r);
+  const dq = Math.abs(rq - q), dr = Math.abs(rr - r), ds = Math.abs(rs + q + r);
+  if (dq > dr && dq > ds) rq = -rr - rs;
+  else if (dr > ds) rr = -rq - rs;
+  const cc = rq + ((rr - (rr & 1)) / 2);
+  return { c: cc, r: rr };
+}
+
+/* ---------- 绘图基础 ---------- */
+function hexPath(x, y, size) {
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const ang = Math.PI / 180 * (60 * i - 30);
+    const px = x + size * Math.cos(ang), py = y + size * Math.sin(ang);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+}
+function tri(x1, y1, x2, y2, x3, y3) {
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); ctx.fill();
+}
+function wave(x, y, len, amp) {
+  ctx.beginPath(); ctx.moveTo(x, y);
+  ctx.quadraticCurveTo(x + len / 4, y + amp, x + len / 2, y);
+  ctx.quadraticCurveTo(x + len * 3 / 4, y - amp, x + len, y);
+  ctx.stroke();
+}
+function roundRectPath(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+/* ---------- 地图构建 ---------- */
+function buildMap() {
+  MAP = [];
+  for (let r = 0; r < ROWS; r++) {
+    const row = [];
+    for (let c = 0; c < COLS; c++) row.push({ terrain: 'p', rail: false });
+    MAP.push(row);
+  }
+  const carve = (c, r, type) => {
+    if (inBounds(c, r) && MAP[r][c].terrain !== 's') MAP[r][c].terrain = type;
+  };
+  for (let r = 0; r < ROWS; r++) for (let c = COAST[r]; c < COLS; c++) MAP[r][c].terrain = 's';
+  // 西北荒漠与草原带（西部内陆）
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < 7; c++) {
+    if (inBounds(c, r) && MAP[r][c].terrain === 'p') {
+      MAP[r][c].terrain = (r <= 8 && c < 4) ? 'd' : 'g';
+    }
+  }
+  for (const [c, r] of FORESTS) carve(c, r, 'f');
+  for (const [c, r] of HILLS) if (inBounds(c, r) && MAP[r][c].terrain === 'p') carve(c, r, 'h');
+  for (const [c, r] of MOUNTAINS) carve(c, r, 'm');
+  for (const [c, r] of RIVERS) carve(c, r, 'w');
+  railSet = new Set();
+  for (const [c, r] of RAILS) {
+    if (inBounds(c, r) && MAP[r][c].terrain !== 's') {
+      MAP[r][c].rail = true;
+      railSet.add(key(c, r));
+    }
+  }
+  for (const d of CITY_DEFS) {
+    const c = d[1], r = d[2];
+    if (inBounds(c, r)) MAP[r][c].terrain = 'p';
+  }
+  // 村庄：按固定种子散布在陆地空地，避开城市与战场起始单位
+  villageSet = new Set();
+  let seed = 20260606;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const cand = [];
+  for (let r = 1; r < ROWS - 1; r++) {
+    for (let c = 1; c < COLS - 1; c++) {
+      if (!['p', 'g', 'd', 'f', 'h'].includes(MAP[r][c].terrain)) continue;
+      if (CITY_DEFS.some(d => d[1] === c && d[2] === r)) continue;
+      if (rnd() < 0.055) cand.push({ c, r });
+    }
+  }
+  for (let i = cand.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const t = cand[i]; cand[i] = cand[j]; cand[j] = t;
+  }
+  for (const p of cand.slice(0, 20)) villageSet.add(key(p.c, p.r));
+}
+
+/* ---------- 单位/城市辅助 ---------- */
+function unitDef(u) { return u.side === 'red' ? UNIT_TYPES[u.type] : ENEMY_TYPES[u.type]; }
+function unitAt(c, r) { return state.units.find(u => u.c === c && u.r === r); }
+function cityAt(c, r) { return state.cityMap[key(c, r)] || null; }
+function cityByName(n) { return state.cities.find(c => c.name === n); }
+function redCities() { return state.cities.filter(c => c.owner === 'red'); }
+function enemyCount() { return state.units.filter(u => u.side === 'blue').length; }
+function hasTech(id) { return state.tech.has(id); }
+function sideName(u) { return u.side === 'red' ? '我军' : '国军'; }
+function hasGeneral(id) { return !!state && state.generals.has(id); }
+/** 名将是否已委任到这支部队 */
+function genOn(u, id) { return !!u && u.side === 'red' && u.general === id && state.generals.has(id); }
+/** 当前回合该单位是否处于战壕死守 */
+function isFortified(u) { return !!u && u.fortify === state.turn; }
+/** 炮火覆盖减益是否仍生效 */
+function isDebuffed(u) { return !!u && state.turn <= (u.debuffUntil ?? -1); }
+
+/* ---------- 隐藏作弊码：按 · 打开密令面板 ---------- */
+const CHEATS = [
+  { code: '350234', key: 'cheatTroops',     name: '无限兵力', desc: '城市招募瞬间完成' },
+  { code: '350235', key: 'cheatMove',       name: '无限行动力', desc: '我军行动力不限' },
+  { code: '114514', key: null,              name: '研究点 = 100', desc: '当前研究进度拉满' },
+  { code: '0721',   key: 'cheatInvincible', name: '兵种无敌', desc: '我军部队不受伤害' }
+];
+/** 统一扣血入口：无敌开启时我军不掉血 */
+function applyDamage(u, dmg) {
+  if (!u) return 0;
+  if (state && state.cheatInvincible && u.side === 'red') return 0;
+  u.hp -= dmg;
+  return dmg;
+}
+function toggleCheatBox(force) {
+  const box = document.getElementById('cheatbox');
+  if (!box) return;
+  const show = (force === undefined || force === null) ? box.classList.contains('hidden') : !!force;
+  box.classList.toggle('hidden', !show);
+  if (show) {
+    renderCheatList();
+    const inp = document.getElementById('cheat-input');
+    if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 0); }
+  }
+}
+function renderCheatList() {
+  const el = document.getElementById('cheat-list');
+  if (!el || !state) return;
+  el.innerHTML = CHEATS.map(c => {
+    const on = c.key ? !!state[c.key] : (state.techProgress[state.researchTech] || 0) >= 100;
+    return `<div class="ch-item ${on ? 'on' : ''}"><b>${c.code}</b><span>${c.name} · ${c.desc}${on ? ' ✓' : ''}</span></div>`;
+  }).join('');
+}
+function submitCheat() {
+  const inp = document.getElementById('cheat-input');
+  const code = (inp ? inp.value : '').replace(/\D/g, '');
+  const hit = CHEATS.find(c => c.code === code);
+  const msg = document.getElementById('cheat-msg');
+  if (!hit) {
+    if (msg) msg.textContent = '密令无效';
+    if (inp) inp.value = '';
+    return;
+  }
+  if (!state) return;
+  if (hit.key) {
+    state[hit.key] = !state[hit.key];
+    const on = state[hit.key];
+    if (msg) msg.textContent = `${hit.name}：${on ? '已开启' : '已关闭'}`;
+    addLog(`${hit.name}${on ? '（密令）' : '已取消'}`, on ? 'good' : '');
+    if (hit.key === 'cheatMove') {
+      for (const u of state.units) if (u.side === 'red') u.moveLeft = maxMove(u);
+    }
+    if (hit.key === 'cheatTroops' && on) {
+      for (const city of state.cities) {
+        if (city.owner !== 'red' || !city.queue) continue;
+        finishQueue(city);
+      }
+    }
+  } else {
+    if (!state.researchTech) {
+      if (msg) msg.textContent = '当前没有可研究项目';
+      return;
+    }
+    state.techProgress[state.researchTech] = 100;
+    if (msg) msg.textContent = '研究点 = 100';
+    addLog('密令：研究点已置为 100', 'good');
+  }
+  if (inp) inp.value = '';
+  refresh();
+  renderCheatList();
+  draw();
+}
+/** 当前年代与国策卡 */
+function currentEra() {
+  const y = 1946 + Math.floor((5 + state.turn) / 12);
+  return ERAS[Math.max(0, Math.min(ERAS.length - 1, y - 1946))];
+}
+function eraAtLeast(year) { return (1946 + Math.floor((5 + state.turn) / 12)) >= year; }
+/** 防御方所处地形是否利于步兵（克制骑兵冲击） */
+function roughTerrain(c, r) {
+  const t = MAP[r][c].terrain;
+  return t === 'f' || t === 'h' || t === 'm' || !!cityAt(c, r);
+}
+/** 合围：相邻 6 格中，我方部队或不可通行地形（山地 / 海域）≥4 */
+function encircleCount(c, r) {
+  let n = 0;
+  for (const nb of neighbors(c, r)) {
+    const t = MAP[nb.r][nb.c].terrain;
+    if (t === 'm' || t === 's') { n++; continue; }
+    const v = unitAt(nb.c, nb.r);
+    if (v && v.side === 'red') n++;
+  }
+  return n;
+}
+function isEncircled(u) {
+  return !!u && u.side === 'blue' && encircleCount(u.c, u.r) >= 4;
+}
+/** 攻击后仍可移动：粟裕在平原的“打带跑” */
+function canStillMove(u) {
+  if (!u) return false;
+  if (u.moveLeft <= 0) return false;
+  if (state && state.cheatMove && u.side === 'red') return true;
+  if (!u.attacked) return true;
+  return genOn(u, 'su') && (MAP[u.r][u.c].terrain === 'p' || MAP[u.r][u.c].terrain === 'g');
+}
+
+/* ---------- 生成 ---------- */
+function spawn(typeId, side, c, r) {
+  const def = side === 'red' ? UNIT_TYPES[typeId] : ENEMY_TYPES[typeId];
+  if (!def) return null;
+  // 驻军不压在村庄上，留给部队行经时拾取
+  if (villageSet.has(key(c, r))) {
+    const spot = freeSpot(c, r);
+    if (spot) { c = spot.c; r = spot.r; }
+  }
+  let faction = null;
+  if (side === 'blue') {
+    let nd = Infinity;
+    for (const city of state.cities) {
+      if (city.owner !== 'blue') continue;
+      const d = hexDist(c, r, city.c, city.r);
+      if (d < nd) { nd = d; faction = city.faction; }
+    }
+    faction = faction || 'misc';
+  }
+  const u = { id: ++uid, type: typeId, side, c, r, hp: def.hp, maxhp: def.hp,
+    moveLeft: def.move, attacked: false, wasAttacked: false, hold: !!def.hold,
+    moved: false, hitAt: 0, crossReady: 0,
+    faction, general: null, noSupply: false,
+    buffAtk: 1, buffDef: 1, fortify: -1, fortifyHeal: -1, skillUsed: false,
+    debuffMove: 0, debuffDef: 1, debuffAtk: 0, debuffUntil: -1 };
+  state.units.push(u);
+  return u;
+}
+function removeUnit(u) {
+  const i = state.units.indexOf(u);
+  if (i >= 0) state.units.splice(i, 1);
+  // 名将与部队同归于尽：委任加成永久消失
+  if (u && u.general) {
+    state.generals.delete(u.general);
+    state.lostGenerals.add(u.general);
+    addLog(`名将 ${GENERALS.find(g => g.id === u.general)?.name || u.general} 阵亡，所部覆没，再无继任`, 'bad');
+  }
+}
+function canPlace(c, r) {
+  if (!inBounds(c, r) || MAP[r][c].terrain === 's') return false;
+  if (unitAt(c, r)) return false;
+  if (cityAt(c, r)) return false;
+  if (villageSet.has(key(c, r))) return false;   // 村庄留给行军拾取，不在其上驻军
+  return true;
+}
+function freeSpot(c, r) {
+  for (let rad = 1; rad <= 4; rad++) {
+    for (let rr = Math.max(0, r - rad); rr <= Math.min(ROWS - 1, r + rad); rr++) {
+      for (let cc = Math.max(0, c - rad); cc <= Math.min(COLS - 1, c + rad); cc++) {
+        if (hexDist(c, r, cc, rr) === rad && canPlace(cc, rr)) return { c: cc, r: rr };
+      }
+    }
+  }
+  return null;
+}
+function spawnAtCity(city, typeId, side) {
+  let spot = unitAt(city.c, city.r) ? freeSpot(city.c, city.r) : { c: city.c, r: city.r };
+  if (!spot) return;
+  spawn(typeId, side, spot.c, spot.r);
+  if (side === 'red') addLog(`${city.name} 组建 ${UNIT_TYPES[typeId].name}`, '');
+}
+
+/** 踏入村庄：我军休整补兵，敌军占领则村庄消失、民心 +1 */
+const VILLAGE_HEAL = 40;
+function checkVillage(u) {
+  if (!u || !villageSet.size) return;
+  const k = key(u.c, u.r);
+  if (!villageSet.has(k)) return;
+  villageSet.delete(k);
+  if (u.side === 'red') {
+    const before = u.hp;
+    u.hp = Math.min(u.maxhp, u.hp + VILLAGE_HEAL);
+    const got = Math.round(u.hp - before);
+    if (got > 0) {
+      addFloater(u.c, u.r, '+' + got, '#8fd0a0');
+      addLog(`${sideName(u)}${unitDef(u).name}在村庄休整，兵力 +${got}`, 'good');
+      toast(`村庄休整 +${got} 兵力`);
+    } else {
+      addFloater(u.c, u.r, '满员', '#e8c174');
+      addLog(`${sideName(u)}${unitDef(u).name}经过村庄（兵力已满）`, '');
+    }
+  } else {
+    state.morale = Math.min(100, state.morale + 1);
+    addFloater(u.c, u.r, '民心 +1', '#e8c174');
+    addLog(`国军占据村庄，群众更加向往解放，民心 +1`, '');
+  }
+  draw();
+}
+
+/* ---------- ZOC 区域控制 ---------- */
+function enemyOf(side) { return side === 'red' ? 'blue' : 'red'; }
+
+/** 某方全部单位形成的 ZOC 格集合（单位自身所在格不计入） */
+function zocSet(side) {
+  const s = new Set();
+  for (const u of state.units) {
+    if (u.side !== side) continue;
+    for (const n of neighbors(u.c, u.r)) {
+      if (MAP[n.r][n.c].terrain !== 's') s.add(key(n.c, n.r));
+    }
+  }
+  return s;
+}
+
+/** 格子是否处于指定阵营的 ZOC 之内（海面不算 ZOC，渡海部队不被困在海上） */
+function inZOC(c, r, side) {
+  if (!inBounds(c, r) || MAP[r][c].terrain === 's') return false;
+  for (const u of state.units) {
+    if (u.side !== side) continue;
+    if (hexDist(u.c, u.r, c, r) === 1) return true;
+  }
+  return false;
+}
+
+/** 单步移动力消耗：地形 + 敌方 ZOC 附加 */
+function stepCost(u, c, r) {
+  let base = moveCost(c, r);
+  if (base >= 99) {
+    if (!canSail(u, c, r)) return base;
+    base = 1;                     // 渡海船只：跨一格海峡消耗 1 点行动力
+  }
+  const t = MAP[r][c].terrain;
+  // 渡江准备 / 1949 渡江战役：水域消耗降为 1
+  if (t === 'w' && (crossReadyNow(u) || eraAtLeast(1949))) base = 1;
+  // 彭德怀：山地行军消耗 -1
+  if ((t === 'm' || t === 'h') && genOn(u, 'peng')) base = Math.max(1, base - 1);
+  return base + (inZOC(c, r, enemyOf(u.side)) ? ZOC_EXTRA_COST : 0);
+}
+/** 渡江准备是否已生效（准备当回合不行，次回合起有效） */
+function crossReadyNow(u) {
+  return !!u.crossReady && state.turn >= u.crossReady;
+}
+
+/** 离开敌方 ZOC 时即停止：只能继续留在 ZOC 内，或进入城市 */
+function zocAllows(u, fc, fr, tc, tr) {
+  const foe = enemyOf(u.side);
+  if (!inZOC(fc, fr, foe)) return true;
+  if (inZOC(tc, tr, foe)) return true;
+  return !!cityAt(tc, tr);
+}
+
+/* ---------- 移动与射程 ---------- */
+function moveCost(c, r) {
+  const cell = MAP[r][c];
+  if (cell.terrain === 's') return 99;
+  if (cell.rail && (cell.terrain === 'p' || cell.terrain === 'f' || cell.terrain === 'h')) return 1;
+  return TERRAIN[cell.terrain].cost;
+}
+function maxMove(u) {
+  // 密令 350235：我军无限行动力
+  if (state && state.cheatMove && u.side === 'red') return 999;
+  let m = unitDef(u).move;
+  if (u.side === 'red' && hasTech('support')) m += 1;
+  // 粟裕（委任）：平原机动 +1
+  if (genOn(u, 'su') && (MAP[u.r][u.c].terrain === 'p' || MAP[u.r][u.c].terrain === 'g')) m += 1;
+  // 彭德怀（委任）：山地移动消耗 -1（等效 +1 行动力）
+  if (genOn(u, 'peng') && MAP[u.r][u.c].terrain === 'h') m += 1;
+  // 1947 千里跃进：逼近敌城的部队 +1
+  if (u.side === 'red' && eraAtLeast(1947)) {
+    const near = state.cities.some(c => c.owner === 'blue' && hexDist(u.c, u.r, c.c, c.r) <= 2);
+    if (near) m += 1;
+  }
+  // 炮火覆盖：下回合移动力 -2
+  if (isDebuffed(u)) m -= u.debuffMove || 0;
+  return Math.max(1, m);
+}
+function canSail(u, c, r) {
+  return !!state && !!state.taiwanActive && !!u && u.side === 'red' &&
+    inBounds(c, r) && MAP[r][c].terrain === 's' && isStrait(c, r);
+}
+function canEnter(u, c, r) {
+  if (!inBounds(c, r)) return false;
+  if (MAP[r][c].terrain === 's' && !canSail(u, c, r)) return false;
+  if (unitAt(c, r)) return false;
+  const city = cityAt(c, r);
+  if (city && city.owner !== u.side) return false;
+  return true;
+}
+function reachable(u) {
+  const res = new Map();
+  const dist = {};
+  const start = key(u.c, u.r);
+  dist[start] = 0;
+  const pq = [[0, u.c, u.r]];
+  while (pq.length) {
+    pq.sort((a, b) => a[0] - b[0]);
+    const [d, c, r] = pq.shift();
+    if (d > (dist[key(c, r)] ?? Infinity)) continue;
+    for (const n of neighbors(c, r)) {
+      if (!canEnter(u, n.c, n.r)) continue;
+      if (!zocAllows(u, c, r, n.c, n.r)) continue;
+      const nd = d + stepCost(u, n.c, n.r);
+      const k = key(n.c, n.r);
+      if (nd <= u.moveLeft && nd < (dist[k] ?? Infinity)) {
+        dist[k] = nd;
+        res.set(k, nd);
+        pq.push([nd, n.c, n.r]);
+      }
+    }
+  }
+  return res;
+}
+
+/* ---------- 战斗 ---------- */
+function attackPower(u, target, tc, tr) {
+  let a = unitDef(u).atk;
+  if (u.side === 'red') {
+    a *= 1 + (state.morale - 50) / 180;
+    if (hasTech('artillery') && u.type === 'artillery') a *= 1.5;
+    if (hasTech('bigunit') && u.type === 'infantry') a *= 1.2;
+    // 名将委任加成（只作用于所率部队）
+    if (genOn(u, 'lin')) a *= 1.08;
+    const here = MAP[u.r][u.c].terrain;
+    if (genOn(u, 'peng') && (here === 'h' || here === 'm')) a *= 1.25;
+    if (genOn(u, 'su') && (here === 'p' || here === 'g')) a *= 1.15;
+    // 主动技能：骑兵突击
+    if (u.buffAtk) a *= u.buffAtk;
+    // 时代国策：1947 战略反攻
+    if (eraAtLeast(1947)) a *= 1.08;
+  }
+  // 主动技能：炮兵压制后的目标攻击下降
+  if (isDebuffed(u) && u.debuffAtk) a *= u.debuffAtk;
+  // 国军战力上调；台湾守军再叠加一档
+  if (u.side === 'blue') {
+    a *= ENEMY_ATK_MUL;
+    if (u.type === 'twGarrison' || u.type === 'twArmor') a *= 1.15;
+  }
+  // 兵种克制
+  if (target) a *= counterAtkMul(u, target, tc, tr);
+  return Math.max(3, a);
+}
+function defensePower(u, terrainDef, cityBonus) {
+  let d = unitDef(u).def * (1 + terrainDef) * (1 + cityBonus);
+  if (u.side === 'blue') {
+    d *= ENEMY_DEF_MUL;
+    if (u.type === 'twGarrison' || u.type === 'twArmor') d *= 1.15;
+  }
+  if (u.side === 'blue' && hasTech('politics')) d *= 0.85;
+  // 1946 国策：依托自家城市的防御 +10%
+  if (u.side === 'red' && nearOwnCity(u)) d *= 1.10;
+  // 主动技能：骑兵突击后防御 -50%；步兵战壕 -40% 受伤
+  if (u.buffDef) d *= u.buffDef;
+  if (isFortified(u)) d *= 0.6;
+  // 炮火覆盖：目标防御 -20%
+  if (isDebuffed(u) && u.debuffDef) d *= u.debuffDef;
+  return d;
+}
+function canAttack(u, c, r) {
+  if (!u || u.attacked) return false;
+  const target = unitAt(c, r);
+  if (target && target.side === u.side) return false;
+  const city = cityAt(c, r);
+  if (city && city.owner === u.side) return false;
+  if (!target && !(city && city.owner !== u.side)) return false;
+  const d = hexDist(u.c, u.r, c, r);
+  const range = unitDef(u).ranged;
+  if (range > 0) return d >= 1 && d <= range;
+  return d === 1;
+}
+
+function doAttack(u, tc, tr) {
+  const target = unitAt(tc, tr);
+  const city = cityAt(tc, tr);
+  const melee = unitDef(u).ranged === 0;
+
+  if (target && target.side !== u.side) {
+    const terr = TERRAIN[MAP[tr][tc].terrain].def;
+    const cityBonus = (city && city.owner === target.side) ? 0.25 : 0;
+    const A = attackPower(u, target, tc, tr);
+    const D = defensePower(target, terr, cityBonus);
+    const ratio = A / (A + D);
+    const dmgDef = Math.round((14 + 52 * ratio) * (0.9 + Math.random() * 0.2));
+    let dmgAtt = 0;
+    if (melee) dmgAtt = Math.round((100 - dmgDef) * (0.32 + Math.random() * 0.1));
+    const dealt = applyDamage(target, dmgDef);
+    target.wasAttacked = true;
+    target.hitAt = performance.now();
+    addFloater(tc, tr, dealt ? '-' + dealt : '∞', dealt ? (target.side === 'blue' ? '#ffd38a' : '#ff7d66') : '#8fd0a0');
+    if (city && city.owner === target.side) {
+      city.loyalty = Math.max(0, city.loyalty - Math.round(dmgDef * 0.12));
+      city.wasAttacked = true;
+    }
+    dmgAtt = applyDamage(u, dmgAtt);
+    u.wasAttacked = true;
+    if (dmgAtt) {
+      u.hitAt = performance.now();
+      addFloater(u.c, u.r, '-' + dmgAtt, '#ff7d66');
+    }
+    addLog(`${sideName(u)}${unitDef(u).name}攻击${sideName(target)}${unitDef(target).name}：敌 -${dealt}${dmgAtt ? `，我 -${dmgAtt}` : ''}`, 'combat');
+    // 克制提示
+    const cm = counterAtkMul(u, target, tc, tr);
+    if (cm > 1.05) addLog(`　${unitDef(u).name}克制${unitDef(target).name}，伤害 +${Math.round((cm - 1) * 100)}%`, 'good');
+    else if (cm < 0.95) addLog(`　${unitDef(target).name}据${terrainWord(tc, tr)}而守，骑兵冲击受挫`, '');
+
+    if (target.hp <= 0) {
+      removeUnit(target);
+      state.kills++;
+      addLog(`歼灭${sideName(target)}${unitDef(target).name}`, 'good');
+      if (melee && !u.hold) {
+        if (city && city.owner !== u.side) {
+          if (city.hp <= 0 && !unitAt(tc, tr)) { u.c = tc; u.r = tr; checkVillage(u); captureCity(city, u.side); }
+        } else if (!unitAt(tc, tr)) {
+          u.c = tc; u.r = tr; checkVillage(u);
+        }
+      }
+    }
+    if (u.hp <= 0) {
+      removeUnit(u);
+      if (state.selected === u) state.selected = null;
+      addLog(`${sideName(u)}${unitDef(u).name}在反击中损失`, 'bad');
+      refresh();
+      return;
+    }
+  } else if (city && city.owner !== u.side) {
+    if (city.hp <= 0) {
+      if (melee && !unitAt(tc, tr)) {
+        u.c = tc; u.r = tr; checkVillage(u);
+        captureCity(city, u.side);
+      }
+    } else {
+      let A = attackPower(u);
+      if (genOn(u, 'lin')) A *= 1.3;   // 林彪委任：攻城伤害 +30%
+      // 台湾：环岛要塞，城防系数额外 +55
+      const D = city.owner === 'blue' ? (36 + (city.capital ? 12 : 0) + (city.taiwan ? 45 : 0)) : 32;
+      const ratio = A / (A + D);
+      let dmg = Math.round((7 + 34 * ratio) * (0.9 + Math.random() * 0.2));
+      if (eraAtLeast(1948)) dmg = Math.round(dmg * 1.15);
+      city.hp -= dmg;
+      if (!city.taiwan) city.loyalty = Math.max(0, city.loyalty - Math.round(dmg * 0.25));
+      city.wasAttacked = true;
+      city.hitAt = performance.now();
+      addFloater(tc, tr, '-' + dmg, '#ffd38a');
+      let counter = 0;
+      if (melee) counter = Math.round((4 + 12 * (1 - ratio)) * (0.8 + Math.random() * 0.4));
+      counter = applyDamage(u, counter);
+      u.wasAttacked = true;
+      if (counter) { u.hitAt = performance.now(); addFloater(u.c, u.r, '-' + counter, '#ff7d66'); }
+      addLog(`${sideName(u)}${unitDef(u).name}攻打${city.name}：城防 -${dmg}${counter ? `，${sideName(u)} -${counter}` : ''}`, 'combat');
+      if (city.hp <= 0) {
+        addLog(`${city.name} 城防崩溃`, 'good');
+        if (melee && !unitAt(tc, tr)) {
+          u.c = tc; u.r = tr; checkVillage(u);
+          captureCity(city, u.side);
+        }
+      }
+      if (u.hp <= 0) {
+        removeUnit(u);
+        if (state.selected === u) state.selected = null;
+        addLog(`${sideName(u)}${unitDef(u).name}在攻城时损失`, 'bad');
+        refresh();
+        return;
+      }
+    }
+  } else {
+    return;
+  }
+  u.attacked = true;
+  // 粟裕“打带跑”：平原上攻击后仍保留 1 点移动力
+  if (genOn(u, 'su') && melee &&
+      (MAP[u.r][u.c].terrain === 'p' || MAP[u.r][u.c].terrain === 'g')) {
+    u.moveLeft = Math.max(1, Math.min(u.moveLeft, 2));
+  } else if (state.cheatMove && u.side === 'red') {
+    // 密令 350235：攻击后行动力照旧
+    u.moveLeft = maxMove(u);
+  } else {
+    u.moveLeft = 0;
+  }
+  if (state.selected === u) state.reach = canStillMove(u) ? reachable(u) : new Map();
+  refresh();
+}
+
+function captureCity(city, side) {
+  city.owner = side;
+  city.hp = Math.round(city.maxhp * 0.4);
+  city.queue = null;
+  city.progress = 0;
+  if (side === 'red') {
+    state.morale = Math.min(100, state.morale + 5 + (hasTech('land') ? 2 : 0));
+    addLog(`解放 ${city.name}！`, 'good');
+    toast(`解放 ${city.name}`);
+    notifyCityLiberated();
+  } else {
+    // 1946 国策「让开大路，占领两厢」只在 1946 年生效；1947 起恢复全额惩罚（原来 eraAtLeast(1946) 恒真，等于永久减半）
+    state.morale = Math.max(0, state.morale - (currentEra().year === 1946 ? 3 : 6));
+    city.hitAt = performance.now();
+    addLog(`${city.name} 失守！民心 -${currentEra().year === 1946 ? 3 : 6}`, 'bad');
+    toast(`⚠ ${city.name} 失守`);
+    // 国军占城后留一支守备团驻防（无处落脚或兵力已满则作罢），避免"夺完就走、下回合被顺手收复"
+    const guards = state.units.filter(u => u.side === 'blue' && u.hold && u.type === 'garrison').length;
+    if (!city.taiwan && guards < 5 && enemyCount() < 26) {
+      const spot = neighbors(city.c, city.r).find(n => canPlace(n.c, n.r));
+      if (spot) {
+        spawn('garrison', 'blue', spot.c, spot.r);
+        addLog(`国军以守备团据守${city.name}`, 'bad');
+      }
+    }
+  }
+  checkGenerals();
+  checkStatus();
+}
+
+/* ---------- 围城与城市忠诚度 ---------- */
+/** 是否与其它敌城保持陆路联系：我军部队堵住所有通路即为断援 */
+function cityHasLink(city) {
+  const seen = new Set([key(city.c, city.r)]);
+  const q = neighbors(city.c, city.r).slice();
+  while (q.length) {
+    const n = q.shift();
+    const k = key(n.c, n.r);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    if (MAP[n.r][n.c].terrain === 's') continue;
+    const u = unitAt(n.c, n.r);
+    if (u && u.side === 'red') continue;
+    const c2 = cityAt(n.c, n.r);
+    if (c2 && c2.owner === 'blue' && c2 !== city) return true;
+    for (const nn of neighbors(n.c, n.r)) if (!seen.has(key(nn.c, nn.r))) q.push(nn);
+  }
+  return false;
+}
+
+/** 被围：相邻格有我军部队 */
+function isBesieged(city) {
+  if (city.owner !== 'blue') return false;
+  // 围城需要真实兵力：3 支部队贴城，或 2 支部队 + 地形（山地/海）把城封死；
+  // 单支过路部队不再拖垮守军忠诚（否则大军扫过，整片城市会自动起义）
+  const adjRed = neighbors(city.c, city.r).filter(n => {
+    const u = unitAt(n.c, n.r);
+    return u && u.side === 'red';
+  }).length;
+  if (adjRed >= 3) return true;
+  return adjRed >= 2 && encircleCount(city.c, city.r) >= 4;
+}
+
+/** 断援：与其它敌城的陆路联系已被切断 */
+function isIsolated(city) {
+  return city.owner === 'blue' && !cityHasLink(city);
+}
+
+/** 每回合忠诚度变化：围困、断援、合围、城防破损使其下降；无战事时缓慢恢复 */
+function loyaltyDelta(city) {
+  if (city.owner !== 'blue') return 0;
+  if (city.taiwan) return 0;          // 台湾：忠诚锁死，民心攻势无效
+  const besieged = isBesieged(city);
+  const isolated = isIsolated(city);
+  let d = 0;
+  if (besieged) d -= 13;   // 围城 -3 + 断粮 -10
+  if (isolated) d -= 4;
+  if (city.hp < city.maxhp * 0.5) d -= 2;
+  if (!besieged && !isolated) d += 2;
+  if (hasTech('politics')) d -= 2;
+  if (state.doctrine === 'attack') d *= 2;
+  // 派系：中央军死硬、杂牌军涣散
+  const fac = FACTIONS[city.faction] || FACTIONS.misc;
+  d *= fac.loy;
+  // 地形合围：相邻 4 格以上被我军或险要封死，额外 -10
+  city.encircled = encircleCount(city.c, city.r) >= 4;
+  if (city.encircled) d -= 10;
+  return Math.round(d);
+}
+
+/** 回合结算：刷新围城状态，更新全部敌城忠诚度，归零者起义 */
+function updateLoyalty() {
+  let changed = 0;
+  for (const city of state.cities) {
+    if (city.owner !== 'blue') continue;
+    if (city.taiwan) { city.loyalty = 100; city.lastLoyaltyDelta = 0; continue; }
+    city.besieged = isBesieged(city);
+    city.isolated = isIsolated(city);
+    const d = loyaltyDelta(city);
+    city.lastLoyaltyDelta = d;
+    city.loyalty = Math.max(0, Math.min(100, city.loyalty + d));
+    if (d < -2) changed++;
+    if (city.loyalty <= 0) {
+      // 光围不打不行：守军失去战意但据城死守，城防必须打到 35% 以下才会起义
+      if (city.hp <= city.maxhp * 0.35) { peaceLiberate(city); continue; }
+      city.loyalty = 0;
+      continue;
+    }
+    // 派系起义：桂系、晋绥军等地方实力派在动摇时可能阵前倒戈
+    const fac = FACTIONS[city.faction] || FACTIONS.misc;
+    if (fac.revolt && city.loyalty < 50 && Math.random() < fac.revolt) {
+      addLog(`${city.name} 的${fac.name}守军阵前倒戈…`, 'good');
+      peaceLiberate(city);
+    }
+  }
+  if (changed) addLog(`${changed} 座敌城民心动摇，城防内部出现瓦解迹象`, 'good');
+}
+
+/** 合围歼灭：被围国军每回合损失 15% 兵力，且无法休整 */
+function applyEncirclement() {
+  for (const u of state.units.slice()) {
+    if (u.side !== 'blue') continue;
+    u.encircled = isEncircled(u);
+    if (!u.encircled) continue;
+    const loss = Math.max(5, Math.round(u.maxhp * 0.15));
+    u.hp -= loss;
+    u.hitAt = performance.now();
+    addFloater(u.c, u.r, '-' + loss, '#ff7d66');
+    addLog(`国军${unitDef(u).name}陷入合围，兵力 -${loss}`, 'good');
+    if (u.hp <= 0) {
+      addLog('被围国军全军覆没', 'good');
+      removeUnit(u);
+      state.kills++;
+    }
+  }
+}
+
+/** 北平方式：守军起义，兵不血刃 */
+function peaceLiberate(city) {
+  if (city.owner !== 'blue') return;
+  // 台湾守军拒不投降：只能渡海强攻，民心与策反一律无效
+  if (city.taiwan) {
+    addLog('台湾守军拒绝一切谈判，唯有一战。', 'bad');
+    toast('台湾守军拒不投降');
+    return;
+  }
+  state.peaceCount = (state.peaceCount || 0) + 1;
+  city.owner = 'red';
+  city.loyalty = 100;
+  city.lastLoyaltyDelta = 0;
+  city.besieged = false;
+  city.isolated = false;
+  city.hp = Math.round(city.maxhp * 0.55);
+  city.queue = null;
+  city.progress = 0;
+  state.morale = Math.min(100, state.morale + 8);
+  for (const u of state.units.slice()) {
+    if (u.side === 'blue' && u.c === city.c && u.r === city.r) removeUnit(u);
+  }
+  addLog(`${city.name} 和平解放！守军起义，兵不血刃。`, 'good');
+  toast(`${city.name} 和平解放`);
+  notifyCityLiberated();
+  checkGenerals();
+  checkStatus();
+}
+
+/* ---------- 名将录 ---------- */
+function checkGenerals() {
+  if (!state) return;
+  for (const g of GENERALS) {
+    if (state.generals.has(g.id) || state.lostGenerals.has(g.id)) continue;
+    let ok = false;
+    if (g.unlock.city) ok = cityByName(g.unlock.city).owner === 'red';
+    if (g.unlock.tech) ok = hasTech(g.unlock.tech);
+    if (ok) {
+      state.generals.add(g.id);
+      addLog(`名将归心：${g.name} · ${g.army}`, 'good');
+      toast(`名将 ${g.name} 加入`);
+    }
+  }
+  renderGenerals();
+}
+function terrainWord(c, r) {
+  if (cityAt(c, r)) return '城郭';
+  const t = MAP[r][c].terrain;
+  return t === 'f' ? '林地' : t === 'h' ? '丘陵' : t === 'm' ? '山地' : t === 'w' ? '江河' : TERRAIN[t].name;
+}
+
+/* ---------- 伤害飘字 / 打击抖动 ---------- */
+let floaters = [], animOn = false;
+function addFloater(c, r, text, color) {
+  const p = center(c, r);
+  floaters.push({ x: p.x + (Math.random() * 12 - 6), y: p.y - 8, text, color, life: 1 });
+  if (floaters.length > 40) floaters.shift();
+  startAnim();
+}
+function startAnim() {
+  if (animOn) return;
+  animOn = true;
+  requestAnimationFrame(stepAnim);
+}
+function stepAnim() {
+  const now = performance.now();
+  for (const f of floaters) { f.life -= 0.022; f.y -= 0.55; }
+  floaters = floaters.filter(f => f.life > 0);
+  const shaking = !!state && state.units.some(u => u.hitAt && now - u.hitAt < 320);
+  if (state) draw();
+  if (floaters.length || shaking) requestAnimationFrame(stepAnim);
+  else animOn = false;
+}
+
+/* ---------- 镜头与操作 ---------- */
+function focusOn(c, r) {
+  const p = center(c, r);
+  VIEW.x = CW / (2 * VIEW.scale) - p.x;
+  VIEW.y = CH / (2 * VIEW.scale) - p.y;
+  clampView();
+  updateZoomLabel();
+}
+function idleUnits() {
+  return state.units.filter(u => u.side === 'red' && u.moveLeft > 0 && !u.attacked);
+}
+function nextIdleUnit() {
+  if (!state || state.busy || state.gameOver) return;
+  const list = idleUnits();
+  if (!list.length) { toast('所有部队本回合均已行动'); return; }
+  state.idleIdx = ((state.idleIdx == null ? -1 : state.idleIdx) + 1) % list.length;
+  const u = list[state.idleIdx];
+  focusOn(u.c, u.r);
+  selectUnit(u);
+  toast(`${unitDef(u).name} 待命 · 剩余 ${u.moveLeft} 点移动力`);
+}
+function adjacentFoe(u) {
+  for (const n of neighbors(u.c, u.r)) {
+    const v = unitAt(n.c, n.r);
+    if (v && v.side !== u.side) return v;
+  }
+  return null;
+}
+
+/* ---------- 主动技能：消耗行动力的战术微操 ---------- */
+function skillReady(u) {
+  return !!u && u.side === 'red' && !state.busy && !state.gameOver && !u.attacked && !u.skillUsed && u.moveLeft > 0;
+}
+function finishSkill(u, text, color) {
+  u.skillUsed = true;
+  u.moveLeft = 0;
+  u.attacked = true;
+  addFloater(u.c, u.r, text, color || '#9fe08a');
+  state.reach = new Map();
+  refresh();
+}
+function cavalryCharge() {
+  const u = state.selected;
+  if (!skillReady(u) || u.type !== 'cavalry') return;
+  u.buffAtk = 1.5;
+  u.buffDef = 0.5;
+  addLog(`${sideName(u)}骑兵发起突击：本回合攻击 +50%、防御 -50%`, 'good');
+  toast('突击！攻击 +50% / 防御 -50%');
+  finishSkill(u, '突击！');
+}
+function artilleryBarrage() {
+  const u = state.selected;
+  if (!skillReady(u) || u.type !== 'artillery') return;
+  const range = unitDef(u).ranged || 1;
+  let target = null;
+  const hv = state.hover && unitAt(state.hover.c, state.hover.r);
+  if (hv && hv.side === 'blue' && hexDist(u.c, u.r, hv.c, hv.r) <= range) target = hv;
+  if (!target) {
+    let bd = Infinity;
+    for (const v of state.units) {
+      if (v.side !== 'blue') continue;
+      const d = hexDist(u.c, u.r, v.c, v.r);
+      if (d <= range && d < bd) { bd = d; target = v; }
+    }
+  }
+  if (!target) { toast('射程内没有可压制的国军'); return; }
+  let n = 0;
+  for (const v of state.units) {
+    if (v.side !== 'blue' || hexDist(v.c, v.r, target.c, target.r) > 1) continue;
+    v.debuffMove = 2;
+    v.debuffDef = 0.8;
+    v.debuffAtk = 0.8;
+    v.debuffUntil = state.turn + 1;
+    n++;
+  }
+  addLog(`炮火覆盖 ${target.c},${target.r} 周边：${n} 支国军下回合移动 -2、防御 -20%`, 'good');
+  toast(`炮火覆盖：压制 ${n} 支敌军`);
+  finishSkill(u, '覆盖！', '#ffd38a');
+}
+function infantryEntrench() {
+  const u = state.selected;
+  if (!skillReady(u) || u.type !== 'infantry') return;
+  u.fortify = state.turn;
+  u.fortifyHeal = state.turn + 1;
+  addLog(`${sideName(u)}步兵挖设战壕：本回合受伤 -40%，下回合休整 +15`, 'good');
+  toast('战壕死守：受伤 -40%');
+  finishSkill(u, '死守！');
+}
+function adjacentRailCell(u) {
+  const spots = [{ c: u.c, r: u.r }, ...neighbors(u.c, u.r)];
+  return spots.find(p => inBounds(p.c, p.r) && MAP[p.r][p.c].rail) || null;
+}
+function adjacentEnemyCity(u) {
+  return neighbors(u.c, u.r).map(n => cityAt(n.c, n.r)).find(c => c && c.owner === 'blue') || null;
+}
+function militiaSabotage(mode) {
+  const u = state.selected;
+  if (!skillReady(u) || u.type !== 'militia') return;
+  if (mode === 'rail') {
+    const p = adjacentRailCell(u);
+    if (!p) { toast('相邻格没有铁路可破袭'); return; }
+    MAP[p.r][p.c].rail = false;
+    railSet.delete(key(p.c, p.r));
+    addLog(`民兵破袭铁路：${p.c},${p.r} 路段被毁`, 'good');
+    toast('铁路已破坏');
+    finishSkill(u, '破袭！');
+  } else {
+    const city = adjacentEnemyCity(u);
+    if (!city) { toast('相邻格没有敌城可拆防'); return; }
+    city.hp = Math.max(0, city.hp - 10);
+    city.loyalty = Math.max(0, city.loyalty - 3);
+    city.wasAttacked = true;
+    addFloater(city.c, city.r, '城防 -10', '#ffd38a');
+    addLog(`民兵夜袭 ${city.name}：城防 -10，忠诚度 -3`, 'good');
+    toast(`${city.name} 城防 -10`);
+    finishSkill(u, '破袭！');
+  }
+}
+/** 回合开始清除临时战斗增益 */
+function resetUnitBuffs() {
+  for (const u of state.units) {
+    u.buffAtk = 1;
+    u.buffDef = 1;
+    u.skillUsed = false;
+    if (u.debuffUntil < state.turn) {
+      u.debuffMove = 0;
+      u.debuffDef = 1;
+      u.debuffAtk = 0;
+    }
+  }
+}
+
+/* ---------- 政治攻势：主动瓦解敌军 ---------- */
+/** 成功率 = (100 - 所在敌城忠诚度) × 派系起义率；科技与断粮提高成功率 */
+function purgeChance(foe) {
+  if (!foe) return 0;
+  let city = null, nd = 999;
+  for (const c of state.cities) {
+    if (c.owner !== 'blue') continue;
+    const d = hexDist(foe.c, foe.r, c.c, c.r);
+    if (d < nd) { nd = d; city = c; }
+  }
+  const loyalty = city ? city.loyalty : 100;
+  const fac = city ? (FACTIONS[city.faction] || FACTIONS.misc) : FACTIONS.misc;
+  const rate = fac.revolt || (foe.noSupply ? 0.3 : 0.12);
+  let p = (100 - loyalty) * rate / 100;
+  if (hasTech('politics')) p += 0.1;
+  if (foe.noSupply) p += 0.2;
+  return Math.max(0.05, Math.min(0.9, p));
+}
+function adjacentLowLoyaltyCity(u) {
+  return neighbors(u.c, u.r).map(n => cityAt(n.c, n.r))
+    .find(c => c && c.owner === 'blue' && !c.taiwan && c.loyalty < 20 && c.hp <= c.maxhp * 0.5) || null;
+}
+function politicalOffensive(mode) {
+  const u = state.selected;
+  if (!u || u.side !== 'red' || state.gameOver || state.busy) return;
+  mode = mode || 'morale';
+  if (mode === 'morale' && state.morale < 20) { toast('民心不足，政治攻势需 20 民心'); return; }
+  if (mode === 'hp' && u.hp <= 30) { toast('兵力不足，政治攻势需 30 兵力'); return; }
+
+  // 低忠诚敌城：直接和平解放
+  const city = adjacentLowLoyaltyCity(u);
+  if (city) {
+    if (mode === 'morale') state.morale -= 20; else u.hp -= 30;
+    addFloater(city.c, city.r, '起义！', '#9fe08a');
+    addLog(`对 ${city.name} 发动政治攻势，守军阵前起义`, 'good');
+    peaceLiberate(city);
+    refresh();
+    return;
+  }
+
+  const foe = adjacentFoe(u);
+  if (!foe) { toast('附近没有可策反的国军'); return; }
+  if (isTaiwanCell(foe.c, foe.r)) { toast('台湾守军拒不接受策反'); return; }
+  if (mode === 'morale') state.morale -= 20; else u.hp -= 30;
+  const p = purgeChance(foe);
+  const c = foe.c, r = foe.r;
+  if (Math.random() < p) {
+    const hp = Math.max(20, Math.round(foe.hp / 2));
+    removeUnit(foe);
+    const spot = (unitAt(c, r) || cityAt(c, r)) ? freeSpot(c, r) : { c, r };
+    if (spot) {
+      const nu = spawn('militia', 'red', spot.c, spot.r);
+      if (nu) { nu.hp = Math.min(nu.maxhp, hp); nu.moveLeft = 0; nu.attacked = true; }
+    }
+    state.morale = Math.min(100, state.morale + 4);
+    addFloater(c, r, '起义！', '#9fe08a');
+    addLog(`国军${unitDef(foe).name}被策反，改编为解放战士`, 'good');
+    toast('策反成功 · 解放战士');
+  } else {
+    addFloater(c, r, '策反失败', '#d8b878');
+    addLog('政治攻势未能奏效，敌军仍然顽抗', 'bad');
+  }
+  refresh();
+}
+
+/* ---------- 渡江准备 ---------- */
+function nearWater(u) {
+  return neighbors(u.c, u.r).some(n => MAP[n.r][n.c].terrain === 'w');
+}
+function prepareCrossing() {
+  const u = state.selected;
+  if (!u || u.side !== 'red' || state.busy || state.gameOver) return;
+  if (!nearWater(u)) { toast('需在江河岸边才能做渡江准备'); return; }
+  if (u.moved) { toast('本回合已移动，无法做渡江准备'); return; }
+  if (crossReadyNow(u)) { toast('渡江准备已完成，可直接渡江'); return; }
+  u.crossReady = state.turn + 1;
+  u.moveLeft = 0;
+  u.attacked = true;
+  addLog(`${unitDef(u).name}在岸边搜集船只，完成渡江准备`, '');
+  toast('渡江准备完成，次回合可无惩罚渡江');
+  state.reach = new Map();
+  refresh();
+}
+
+/* ---------- 铁路工程 ---------- */
+function buildRailNear(city) {
+  const cand = [{ c: city.c, r: city.r }, ...neighbors(city.c, city.r)]
+    .filter(p => inBounds(p.c, p.r) && ['p', 'g', 'd', 'f', 'h'].includes(MAP[p.r][p.c].terrain) && !MAP[p.r][p.c].rail);
+  if (!cand.length) { addLog(`${city.name} 周边铁路已成网`, ''); return; }
+  let best = null, bs = -1;
+  for (const p of cand) {
+    let n = 0;
+    for (const q of neighbors(p.c, p.r)) if (MAP[q.r][q.c].rail) n++;
+    const sc = n * 10 + (cityAt(p.c, p.r) ? 0 : 1);
+    if (sc > bs) { bs = sc; best = p; }
+  }
+  MAP[best.r][best.c].rail = true;
+  railSet.add(key(best.c, best.r));
+  addLog(`${city.name} 铁路工程推进：${TERRAIN[MAP[best.r][best.c].terrain].name}段铺轨完成`, 'good');
+  toast('铁路铺轨完成');
+  draw();
+}
+
+/* ---------- 回合经济 ---------- */
+function unitCost(city, id) {
+  const def = UNIT_TYPES[id];
+  let cost = def.cost;
+  if (state.doctrine === 'arms') cost *= 0.85;
+  if (id === 'militia' && hasTech('support')) cost *= 0.75;
+  // 1948 战略决战：纵队造价 -20%
+  if (id === 'column' && eraAtLeast(1948)) cost *= 0.8;
+  return Math.round(cost);
+}
+
+/** 完成城市当前生产项目（正常结算与密令即时完成共用） */
+function finishQueue(city) {
+  const q = city.queue;
+  if (!q) return;
+  if (q === 'repair') {
+    city.hp = Math.min(city.maxhp, city.hp + 40);
+    addLog(`${city.name} 城防修复`, '');
+  } else if (q === 'rail') {
+    buildRailNear(city);
+  } else {
+    spawnAtCity(city, q, 'red');
+  }
+  city.queue = null;
+  city.progress = 0;
+}
+
+function tickCity(city) {
+  if (city.hp < city.maxhp && !city.wasAttacked) {
+    let regen = 5;
+    if (city.owner === 'red') regen = 6;
+    else if (city.taiwan) regen = 8;
+    else if (state.doctrine === 'attack') regen = 0;
+    else if (hasTech('politics')) regen = 2;
+    city.hp = Math.min(city.maxhp, city.hp + regen);
+  }
+  city.wasAttacked = false;
+
+  if (city.owner === 'red') {
+    if (!city.queue) return;
+    // 密令 350234：队列瞬间完成
+    if (state.cheatTroops) { finishQueue(city); return; }
+    let prod = city.prod + (hasTech('industry') ? 1 : 0);
+    city.progress += prod;
+    if (city.queue === 'repair') {
+      if (city.progress >= 18) finishQueue(city);
+      return;
+    }
+    if (city.queue === 'rail') {
+      if (city.progress >= RAIL_COST) finishQueue(city);
+      return;
+    }
+    const cost = unitCost(city, city.queue);
+    if (city.progress >= cost) finishQueue(city);
+  } else {
+    if (enemyCount() >= 26) { city.queue = null; city.progress = 0; return; }
+    if (!city.queue) {
+      if (city.taiwan) {
+        // 岛上守军不超过 4 支，避免滩头被彻底堵死
+        const onIsland = state.units.filter(u => u.side === 'blue' && isTaiwanCell(u.c, u.r)).length;
+        if (onIsland >= 4) { city.queue = null; city.progress = 0; return; }
+        city.queue = Math.random() < 0.55 ? 'twArmor' : 'twGarrison';
+      }
+      else city.queue = (city.prod >= 3 && Math.random() < 0.85) ? 'division' : 'garrison';
+      city.progress = 0;
+    }
+    const eDef = ENEMY_TYPES[city.queue];
+    // 国军动员效率上调：征兵速度由 0.6 提到 1.0
+    city.progress += Math.max(1, Math.round(city.prod * 1.0));
+    if (city.progress >= eDef.cost) {
+      spawnAtCity(city, city.queue, 'blue');
+      city.queue = null; city.progress = 0;
+    }
+  }
+}
+
+function applyEvent(ev) {
+  if (ev.morale) state.morale = Math.max(0, Math.min(100, state.morale + ev.morale));
+  if (ev.loyalty) {
+    for (const name in ev.loyalty) {
+      const c = cityByName(name);
+      if (c && c.owner === 'blue') c.loyalty = Math.max(0, c.loyalty + ev.loyalty[name]);
+    }
+  }
+  if (ev.spawn) {
+    for (const s of ev.spawn) {
+      const spot = freeSpot(s.c, s.r);
+      if (spot) spawn(s.t, s.side, spot.c, spot.r);
+    }
+  }
+  if (ev.tech && state.researchTech && !hasTech(state.researchTech)) {
+    state.techProgress[state.researchTech] = (state.techProgress[state.researchTech] || 0) + ev.tech;
+    const tech = TECHS.find(t => t.id === state.researchTech);
+    if (tech && state.techProgress[state.researchTech] >= tech.cost) {
+      state.tech.add(tech.id);
+      addLog(`研究完成：${tech.name}`, 'good');
+      const next = TECHS.find(t => !state.tech.has(t.id));
+      state.researchTech = next ? next.id : null;
+    }
+  }
+  if (ev.capture) {
+    for (const name of ev.capture) {
+      const c = cityByName(name);
+      if (c && c.owner === 'blue') {
+        captureCity(c, 'red');
+        c.hp = Math.round(c.maxhp * 0.6);
+        addLog(`${name} 守军起义，和平解放（历史事件）`, 'good');
+      }
+    }
+  }
+}
+
+function newTurn() {
+  state.turn++;
+  resetUnitBuffs();
+  for (const city of state.cities) tickCity(city);
+
+  if (state.researchTech && !hasTech(state.researchTech)) {
+    const tech = TECHS.find(t => t.id === state.researchTech);
+    state.techProgress[tech.id] = (state.techProgress[tech.id] || 0) + redCities().length * 2;
+    if (state.techProgress[tech.id] >= tech.cost) {
+      state.tech.add(tech.id);
+      addLog(`研究完成：${tech.name}`, 'good');
+      toast(`研究完成：${tech.name}`);
+      const next = TECHS.find(t => !state.tech.has(t.id));
+      state.researchTech = next ? next.id : null;
+    }
+  }
+
+  let gain = 0;
+  if (hasTech('land')) gain += 1;
+  if (state.doctrine === 'land') gain += 1;
+  state.morale = Math.max(0, Math.min(100, state.morale + gain));
+
+  // 合围歼灭：被围国军每回合损失 15% 兵力
+  applyEncirclement();
+  // 补给线：断粮掉血、敌方杂牌军可能起义
+  updateSupply();
+
+  for (const u of state.units) {
+    if (u.side === 'red') {
+      // 战壕死守：次回合初始恢复 15 兵力
+      if (u.fortifyHeal === state.turn && u.hp > 0) {
+        const before = u.hp;
+        u.hp = Math.min(u.maxhp, u.hp + 15);
+        if (u.hp > before) addFloater(u.c, u.r, '+' + (u.hp - before), '#9fe08a');
+        u.fortifyHeal = -1;
+      }
+      if (!u.wasAttacked && !u.encircled && !u.noSupply && nearOwnCity(u)) {
+        const heal = state.doctrine === 'support' ? 18 : 10;
+        const before = u.hp;
+        u.hp = Math.min(u.maxhp, u.hp + heal);
+        if (u.hp > before) addFloater(u.c, u.r, '+' + (u.hp - before), '#9fe08a');
+      }
+    }
+    u.wasAttacked = false;
+    u.attacked = false;
+    u.moved = false;
+    u.moveLeft = maxMove(u);
+  }
+
+  // 台湾战役阶段不再触发大陆的历史事件
+  const ev = state.taiwanActive ? null : EVENTS[state.turn];
+  if (ev) {
+    applyEvent(ev);
+    showEventModal(ev);
+  }
+
+  if (state.taiwanActive) {
+    const left = taiwanLeft();
+    if (left > 0) toast(`台湾战役 · 剩 ${left} 回合`);
+    else addLog('台湾战役期限已到，未能登岛…', 'bad');
+  }
+
+  updateLoyalty();
+  checkGenerals();
+  checkStatus();
+  refresh();
+}
+
+function nearOwnCity(u) {
+  for (const city of state.cities) {
+    if (city.owner === u.side && hexDist(u.c, u.r, city.c, city.r) <= 1) return true;
+  }
+  return false;
+}
+
+/* ---------- 补给线：铁路 / 大路连回己方城市即为有补给 ---------- */
+/** 从单位出发寻路到己方城市：敌军、敌方 ZOC、山河阻断；铁路算半步 */
+function unitSupplied(u) {
+  if (!u || !state) return true;
+  const foeZOC = zocSet(enemyOf(u.side));
+  const start = key(u.c, u.r);
+  const dist = { [start]: 0 };
+  const pq = [[0, u.c, u.r]];
+  while (pq.length) {
+    pq.sort((a, b) => a[0] - b[0]);
+    const [d, c, r] = pq.shift();
+    if (d > (dist[key(c, r)] ?? Infinity)) continue;
+    if (d > 8) continue;
+    const here = cityAt(c, r);
+    if (here && here.owner === u.side && key(c, r) !== start) return true;
+    if (here && here.owner === u.side && key(c, r) === start) return true;
+    for (const n of neighbors(c, r)) {
+      const nk = key(n.c, n.r);
+      const t = MAP[n.r][n.c].terrain;
+      if (t === 'w' || t === 'm') continue;
+      if (t === 's' && !canSail(u, n.c, n.r)) continue;   // 渡海阶段：海峡可作补给通道
+      const v = unitAt(n.c, n.r);
+      if (v && v.side !== u.side) continue;
+      const nc = cityAt(n.c, n.r);
+      const ownCity = nc && nc.owner === u.side;
+      if (foeZOC.has(nk) && !ownCity) continue;
+      const nd = d + (MAP[n.r][n.c].rail ? 0.4 : (t === 's' ? 1.2 : 1));
+      if (nd > 8 || nd >= (dist[nk] ?? Infinity)) continue;
+      dist[nk] = nd;
+      pq.push([nd, n.c, n.r]);
+    }
+  }
+  return false;
+}
+
+/** 回合结算：断粮掉血 10%、无法恢复；杂牌军断粮即起义 */
+function updateSupply() {
+  let cut = 0, revolted = 0;
+  for (const u of state.units.slice()) {
+    u.noSupply = !unitSupplied(u);
+    if (!u.noSupply) continue;
+    cut++;
+    const loss = Math.max(5, Math.round(u.maxhp * 0.10));
+    u.hp -= loss;
+    u.hitAt = performance.now();
+    addFloater(u.c, u.r, '断粮 -' + loss, '#e8a45c');
+    if (u.hp <= 0) {
+      if (u.side === 'blue') state.kills++;
+      removeUnit(u);
+      continue;
+    }
+    if (u.side === 'blue') {
+      const fac = FACTIONS[u.faction] || FACTIONS.misc;
+      if (fac.revolt > 0 && (u.faction === 'misc' || Math.random() < fac.revolt * 2)) {
+        const c = u.c, r = u.r;
+        removeUnit(u);
+        const spot = (unitAt(c, r) || cityAt(c, r)) ? freeSpot(c, r) : { c, r };
+        if (spot) {
+          const nu = spawn('militia', 'red', spot.c, spot.r);
+          if (nu) { nu.hp = Math.max(30, Math.round(nu.maxhp * 0.6)); nu.moveLeft = 0; nu.attacked = true; }
+        }
+        addFloater(c, r, '起义！', '#9fe08a');
+        addLog(`断粮的${fac.name}部队阵前起义，改编为解放战士`, 'good');
+        revolted++;
+      }
+    }
+  }
+  if (cut) addLog(`${cut} 支部队补给线被切断，每回合损失 10% 兵力且无法恢复`, 'bad');
+  if (revolted) toast(`${revolted} 支敌军断粮起义`);
+}
+
+/* ---------- 敌军 AI ---------- */
+function dijkstra(u) {
+  const dist = {};
+  const start = key(u.c, u.r);
+  dist[start] = 0;
+  const pq = [[0, u.c, u.r]];
+  while (pq.length) {
+    pq.sort((a, b) => a[0] - b[0]);
+    const [d, c, r] = pq.shift();
+    if (d > (dist[key(c, r)] ?? Infinity)) continue;
+    for (const n of neighbors(c, r)) {
+      if (!canEnter(u, n.c, n.r)) continue;
+      if (!zocAllows(u, c, r, n.c, n.r)) continue;
+      const nd = d + stepCost(u, n.c, n.r);
+      const k = key(n.c, n.r);
+      if (nd < (dist[k] ?? Infinity)) {
+        dist[k] = nd;
+        pq.push([nd, n.c, n.r]);
+      }
+    }
+  }
+  return dist;
+}
+
+function adjacentTarget(u) {
+  let best = null;
+  for (const t of state.units) {
+    if (t.side === 'red' && hexDist(u.c, u.r, t.c, t.r) <= 1) {
+      if (!best || t.hp < best.hp) best = t;
+    }
+  }
+  if (best) return best;
+  for (const city of state.cities) {
+    if (city.owner === 'red' && hexDist(u.c, u.r, city.c, city.r) <= 1) return city;
+  }
+  return null;
+}
+
+/** 找一座急需解围的友军城市（忠诚动摇且被我军贴住） */
+function besiegedAllyCity(u) {
+  let best = null, bd = Infinity;
+  for (const c of state.cities) {
+    if (c.owner !== 'blue' || c.taiwan) continue;
+    if (c.loyalty > 65 || !isBesieged(c)) continue;
+    const d = hexDist(u.c, u.r, c.c, c.r);
+    if (d > 7) continue;
+    const score = d + c.loyalty * 0.06;
+    if (score < bd) { bd = score; best = c; }
+  }
+  return best;
+}
+
+function aiAct(u) {
+  if (unitDef(u).hold) return;
+  const adj = adjacentTarget(u);
+  if (adj && hexDist(u.c, u.r, adj.c, adj.r) <= 1) {
+    doAttack(u, adj.c, adj.r);
+    return;
+  }
+
+  // 方面军集结：按既定目标推进，途中不接解围任务
+  if (u.offTarget && u.offUntil >= state.turn) {
+    const tgt = state.cities.find(c => key(c.c, c.r) === u.offTarget);
+    if (tgt && tgt.owner === 'red') {
+      if (canAttack(u, tgt.c, tgt.r)) { doAttack(u, tgt.c, tgt.r); return; }
+      const dist2 = dijkstra(u);
+      let bc2 = null, bs2 = Infinity;
+      for (const k in dist2) {
+        const d = dist2[k];
+        if (d > u.moveLeft) continue;
+        const parts = k.split(',');
+        const c = Number(parts[0]), r = Number(parts[1]);
+        if (c === u.c && r === u.r) continue;
+        const score = hexDist(c, r, tgt.c, tgt.r) + d * 0.1;
+        if (score < bs2) { bs2 = score; bc2 = { c, r, d }; }
+      }
+      if (bc2) {
+        u.c = bc2.c; u.r = bc2.r; u.moveLeft -= bc2.d; u.moved = true;
+        checkVillage(u);
+      }
+      if (canAttack(u, tgt.c, tgt.r)) doAttack(u, tgt.c, tgt.r);
+      return;
+    }
+    u.offTarget = null;
+  }
+
+  // 解围：先打散贴城的我军，救下快要起义的城市
+  const relief = besiegedAllyCity(u);
+  if (relief) {
+    let foe = null, fh = Infinity;
+    for (const v of state.units) {
+      if (v.side !== 'red' || hexDist(v.c, v.r, relief.c, relief.r) > 1) continue;
+      if (v.hp < fh) { fh = v.hp; foe = v; }
+    }
+    if (foe) {
+      const dist = dijkstra(u);
+      let bc = null, bs = Infinity;
+      for (const k in dist) {
+        const d = dist[k];
+        if (d > u.moveLeft) continue;
+        const parts = k.split(',');
+        const c = Number(parts[0]), r = Number(parts[1]);
+        if (c === u.c && r === u.r) continue;
+        const score = hexDist(c, r, foe.c, foe.r) * 2 + d * 0.1;
+        if (score < bs) { bs = score; bc = { c, r, d }; }
+      }
+      if (bc) {
+        u.c = bc.c; u.r = bc.r; u.moveLeft -= bc.d; u.moved = true;
+        checkVillage(u);
+      }
+      if (hexDist(u.c, u.r, foe.c, foe.r) === 1 && canAttack(u, foe.c, foe.r)) doAttack(u, foe.c, foe.r);
+      return;
+    }
+  }
+
+  let best = null, bd = 999;
+  for (const t of state.units) {
+    if (t.side !== 'red') continue;
+    const d = hexDist(u.c, u.r, t.c, t.r);
+    if (d < bd) { bd = d; best = t; }
+  }
+  for (const city of state.cities) {
+    if (city.owner !== 'red') continue;
+    const d = hexDist(u.c, u.r, city.c, city.r) + 0.6;
+    if (d < bd) { bd = d; best = city; }
+  }
+  if (!best) return;
+
+  const dist = dijkstra(u);
+  let bc = null, bs = Infinity;
+  for (const k in dist) {
+    const d = dist[k];
+    if (d > u.moveLeft) continue;
+    const parts = k.split(',');
+    const c = Number(parts[0]), r = Number(parts[1]);
+    if (c === u.c && r === u.r) continue;
+    const hd = hexDist(c, r, best.c, best.r);
+    const score = hd + d * 0.12;
+    if (score < bs) { bs = score; bc = { c, r, d }; }
+  }
+  if (bc) {
+    u.c = bc.c; u.r = bc.r;
+    u.moveLeft -= bc.d;
+    u.moved = true;
+    checkVillage(u);
+  }
+  const adj2 = adjacentTarget(u);
+  if (adj2 && hexDist(u.c, u.r, adj2.c, adj2.r) <= 1) doAttack(u, adj2.c, adj2.r);
+}
+
+/** 国军方面军集结：随机 4–7 回合一次，三成概率同时开两路 */
+function planOffensive() {
+  if (state.taiwanActive) return;
+  for (const u of state.units) {
+    if (u.offUntil && state.turn > u.offUntil) { u.offTarget = null; u.offUntil = 0; }
+  }
+  if (state.turn < (state.offensiveNextTurn || 4)) return;
+
+  const cands = state.cities.filter(c => c.owner === 'red' && !c.taiwan);
+  const pool = state.units.filter(u => u.side === 'blue' && !u.hold);
+  const reschedule = () => { state.offensiveNextTurn = state.turn + 4 + Math.floor(Math.random() * 4); };
+  if (!cands.length || pool.length < 3) { reschedule(); return; }
+
+  const scored = [];
+  for (const c of cands) {
+    const ds = pool.map(u => hexDist(u.c, u.r, c.c, c.r)).sort((a, b) => a - b).slice(0, 4);
+    const avg = ds.reduce((a, b) => a + b, 0) / ds.length;
+    if (avg > 7) continue;
+    const obj = OBJECTIVES.includes(c.name) ? 2.5 : 0;
+    const weak = (1 - c.hp / c.maxhp) * 3;
+    scored.push({ c, score: obj + weak - avg * 0.8 });
+  }
+  if (!scored.length) { reschedule(); return; }
+  scored.sort((a, b) => b.score - a.score);
+
+  const twin = scored.length >= 2 && pool.length >= 6 && Math.random() < 0.3;
+  const targets = twin ? [scored[0].c, scored[1].c] : [scored[0].c];
+  const per = twin ? 3 : 4;
+  const used = new Set();
+  const launched = [];
+
+  for (const tgt of targets) {
+    const chosen = pool
+      .filter(u => !used.has(u))
+      .map(u => ({ u, d: hexDist(u.c, u.r, tgt.c, tgt.r) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, per);
+    if (chosen.length < 2) continue;
+    for (const { u } of chosen) {
+      used.add(u);
+      u.offTarget = key(tgt.c, tgt.r);
+      u.offUntil = state.turn + 4;
+    }
+    launched.push({ city: tgt, n: chosen.length });
+  }
+
+  if (!launched.length) { reschedule(); return; }
+
+  state.offensive = { keys: launched.map(o => key(o.city.c, o.city.r)), until: state.turn + 4 };
+  const names = launched.map(o => o.city.name).join('、');
+  if (launched.length >= 2) {
+    addLog(`国军两路并进，${launched[0].n}+${launched[1].n} 支部队直指${names}`, 'bad');
+    toast(`⚠ 国军两路并进，直指${names}`);
+  } else {
+    const total = launched.reduce((a, o) => a + o.n, 0);
+    addLog(`国军方面军集结 ${total} 支部队，直指${names}`, 'bad');
+    toast(`⚠ 国军重兵集结，直指${names}`);
+  }
+  reschedule();
+}
+
+function aiTurn() {
+  for (const city of state.cities) {
+    if (city.owner !== 'blue') continue;
+    if (city.hp <= 0) city.hp = 20;
+  }
+  planOffensive();
+  const acts = state.units.filter(u => u.side === 'blue' && !u.hold).slice();
+  for (const u of acts) {
+    if (!state.units.includes(u)) continue;
+    if (state.gameOver) break;
+    aiAct(u);
+  }
+}
+
+/* ---------- 战局判定 ---------- */
+function checkStatus() {
+  if (state.gameOver) return;
+  const red = redCities().length;
+  // 隐藏结局阶段：只认台湾与民心/存亡，不再按建国条件结算
+  if (state.taiwanActive) {
+    const tw = cityByName('台湾');
+    if (tw && tw.owner === 'red') return endGame('taiwan');
+    if (red === 0) return endGame('lostAll');
+    if (state.morale <= 10) return endGame('lostHeart');
+    if (state.turn - (state.taiwanStartTurn || 0) > TAIWAN_LIMIT) return endGame('taiwanFail');
+    return;
+  }
+  const done = OBJECTIVES.filter(n => cityByName(n).owner === 'red').length;
+  if (red === 0) return endGame('lostAll');
+  if (state.morale <= 10) return endGame('lostHeart');
+  if (done === OBJECTIVES.length) return endGame('military');
+  // 时刻线优先：拖到 1949 年 10 月的，按开国（≥18 城）或未竟结算
+  if (state.turn >= MAX_TURNS) {
+    if (red >= 18) return endGame('founding');
+    return endGame('unfinished');
+  }
+  // 众望所归：民心极高且控制三分之二城池（比统战线更硬，优先判定）
+  if (state.morale >= 95 && red >= Math.ceil(state.cities.length * 2 / 3)) return endGame('hearts');
+  if ((state.peaceCount || 0) >= 10) return endGame('peace');
+}
+
+function endGame(key) {
+  if (state.gameOver) return;
+  const e = ENDINGS[key] || ENDINGS.unfinished;
+  state.gameOver = true;
+  const isTw = key === 'taiwan';
+  // 结算曲：胜利 / 失败，1 秒淡出后接入；台湾战役沿用「九州同」
+  Music.fadeTo(isTw ? 'taiwan' : (e.win ? 'victory' : 'defeat'), 1000);
+  state.peakMorale = Math.max(state.peakMorale || 0, state.morale);
+  const red = redCities().length;
+  const months = isTw
+    ? Math.max(1, state.turn - (state.taiwanStartTurn || 0) + 1)
+    : Math.min(state.turn + 1, MAX_TURNS);
+  const html = `<div class="end-desc">${e.desc}</div>
+    <div class="end-stats">
+      <div><span>${isTw ? '跨海用时' : '征战岁月'}</span><b>${months} 个月</b></div>
+      <div><span>歼敌建制</span><b>${state.kills} 个</b></div>
+      <div><span>赤化城池</span><b>${red} 座</b></div>
+      <div><span>民心所向</span><b>${Math.round(state.peakMorale)}%</b></div>
+    </div>`;
+  // 胜利之后还有隐藏结局：继续游戏 → 台湾出现在地图东南海域
+  const actions = [];
+  if (e.win && !isTw) actions.push({ label: '继 续 游 戏', onclick: 'startTaiwan()' });
+  actions.push({ label: '再打一局', onclick: 'restart()' });
+  showModal(e.title, html, actions, e.kicker);
+}
+
+/* ---------- 隐藏结局：海岛奇兵（胜利后继续进军台湾） ---------- */
+/** 升起台湾岛：海域变陆地、台湾城加入战局、守军登岛布防 */
+function buildTaiwan() {
+  for (const [c, r, t] of TAIWAN_CELLS) {
+    if (!inBounds(c, r)) continue;
+    MAP[r][c].terrain = t;
+    MAP[r][c].rail = false;
+  }
+  const { name, c, r, prod } = TAIWAN_CITY;
+  MAP[r][c].terrain = 'p';
+  const maxhp = 260;
+  const city = {
+    name, c, r, prod, owner: 'blue', faction: 'central', hp: maxhp, maxhp,
+    queue: null, progress: 0, capital: true, wasAttacked: false, encircled: false,
+    loyalty: 100, besieged: false, isolated: false, lastLoyaltyDelta: 0, taiwan: true
+  };
+  state.cities.push(city);
+  state.cityMap[key(c, r)] = city;
+  // 环岛守备：集中兵力守岛东与城北，西岸留出滩头（否则 ZOC 会堵死登陆）
+  spawn('twArmor', 'blue', 26, 13);
+  spawn('twGarrison', 'blue', 26, 14);
+  spawn('twGarrison', 'blue', 25, 12);
+}
+/** 胜利结算里点「继续游戏」：开启台湾战役 */
+function startTaiwan() {
+  if (!state || state.gameOver === false || state.taiwanActive) { closeModal(); refresh(); return; }
+  closeModal();
+  state.gameOver = false;
+  state.taiwanActive = true;
+  state.taiwanStartTurn = state.turn;
+  state.taiwanDeadline = state.turn + TAIWAN_LIMIT;
+  buildTaiwan();
+  // 渡海兵团在东南沿海集结（陆上空位）
+  const beach = [
+    { t: 'column', c: 21, r: 12 }, { t: 'column', c: 20, r: 13 },
+    { t: 'artillery', c: 21, r: 14 }, { t: 'artillery', c: 20, r: 15 },
+    { t: 'infantry', c: 19, r: 13 }, { t: 'infantry', c: 19, r: 14 }
+  ];
+  for (const b of beach) {
+    if (canPlace(b.c, b.r)) spawn(b.t, 'red', b.c, b.r);
+    else {
+      const spot = freeSpot(b.c, b.r);
+      if (spot) spawn(b.t, 'red', spot.c, spot.r);
+    }
+  }
+  // 大陆战事收束：其余国军城市和平移交，成建制国军撤编，只留台湾守军
+  for (const city of state.cities) {
+    if (city.owner === 'blue' && !city.taiwan) {
+      city.owner = 'red';
+      city.loyalty = 100;
+      city.queue = null;
+      city.progress = 0;
+      city.hp = Math.max(city.hp, Math.round(city.maxhp * 0.6));
+    }
+  }
+  for (const u of state.units.slice()) {
+    if (u.side === 'blue' && !isTaiwanCell(u.c, u.r)) removeUnit(u);
+  }
+  state.selected = null;
+  state.selectedCity = null;
+  state.reach = new Map();
+  state.endWarnAt = 0;
+  Music.fadeTo('taiwan', 2500);
+  // 镜头推到东南海域，让岛屿一目了然（全图视角下台湾太小）
+  VIEW.scale = Math.min(MAX_SCALE, Math.max(FIT * 2.0, 1.2));
+  focusOn(TAIWAN_CITY.c, TAIWAN_CITY.r);
+  // 右侧详情面板会盖住画布，把镜头向右让出一点，岛才不会藏在面板下
+  VIEW.x -= 170 / VIEW.scale;
+  clampView();
+  updateZoomLabel();
+  addLog('台湾战役开始：限 10 个月内渡海强攻，逾期则功亏一篑。', 'bad');
+  toast('台湾出现在东南海域');
+  showModal('海 岛 奇 兵', `
+    <p>大陆战事已定，台湾仍孤悬海外。第三野战军渡海兵团在东南沿海集结，木帆船已备，只待号令。</p>
+    <div class="end-stats" style="grid-template-columns:repeat(2,1fr)">
+      <div><span>作战期限</span><b>${TAIWAN_LIMIT} 回合</b></div>
+      <div><span>台湾城防</span><b>260 · 极强</b></div>
+      <div><span>守军战力</span><b>攻防 +50%</b></div>
+      <div><span>政治攻势</span><b>无效</b></div>
+    </div>
+    <ul class="modal-list">
+      <li>台湾守军 <b>忠诚锁死 100</b>，拒绝起义、拒绝策反：只能武力攻取。</li>
+      <li>台湾海峡已开放渡海：我军在沿海格 <b>点击绿格</b> 即可跨海，每格消耗 1 点行动力。</li>
+      <li>限期内攻下台湾 → <b>两岸统一</b>；逾期 → 功亏一篑。</li>
+    </ul>`,
+    [{ label: '渡 海 出 征', onclick: 'closeModal()' }], '隐藏结局 · 1949');
+  refresh();
+}
+
+/* ---------- 绘制 ---------- */
+function drawSea() {
+  const g = ctx.createLinearGradient(0, 0, CW * .6, CH);
+  g.addColorStop(0, '#3f7089');
+  g.addColorStop(.45, '#4d8499');
+  g.addColorStop(1, '#315d76');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, CW, CH);
+  ctx.strokeStyle = 'rgba(226,242,246,.07)';
+  ctx.lineWidth = 1;
+  for (let x = PAD; x < CW - PAD; x += HEX * SQRT3) {
+    ctx.beginPath(); ctx.moveTo(x, PAD * .4); ctx.lineTo(x, CH - PAD * .4); ctx.stroke();
+  }
+  for (let y = PAD; y < CH - PAD; y += HEX * 1.5) {
+    ctx.beginPath(); ctx.moveTo(PAD * .4, y); ctx.lineTo(CW - PAD * .4, y); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(232,206,140,.5)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(14, 14, CW - 28, CH - 28);
+  ctx.strokeStyle = 'rgba(232,206,140,.2)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(19, 19, CW - 38, CH - 38);
+  ctx.fillStyle = 'rgba(232,206,140,.65)';
+  for (const [cx, cy] of [[14, 14], [CW - 14, 14], [14, CH - 14], [CW - 14, CH - 14]]) {
+    ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(232,220,185,.34)';
+  ctx.font = '700 12px "Noto Serif SC",serif';
+  ctx.fillText('解 放 战 争 战 局 图', CW / 2, CH - 26);
+  ctx.restore();
+}
+
+function drawDetail(c, r, x, y, t) {
+  if (t === 'm') {
+    // 山体投影
+    ctx.fillStyle = 'rgba(48,40,30,.28)';
+    tri(x - 15, y + 9, x - 4, y - 6, x + 5, y + 9);
+    tri(x + 2, y + 11, x + 11, y - 3, x + 17, y + 11);
+    // 阴面（深）
+    ctx.fillStyle = 'rgba(92,80,64,.82)';
+    tri(x - 13, y + 7, x - 5, y - 11, x + 1, y + 7);
+    tri(x + 2, y + 8, x + 10, y - 8, x + 15, y + 8);
+    // 阳面（亮）
+    ctx.fillStyle = 'rgba(176,160,132,.9)';
+    tri(x - 5, y - 11, x + 1, y + 7, x - 1, y + 7);
+    tri(x + 10, y - 8, x + 15, y + 8, x + 12, y + 8);
+    // 雪顶（提亮）
+    ctx.fillStyle = 'rgba(252,248,236,.95)';
+    tri(x - 8, y - 8, x - 5, y - 11, x - 3, y - 8);
+    tri(x + 7, y - 5, x + 10, y - 8, x + 12, y - 5);
+    ctx.strokeStyle = 'rgba(60,48,34,.38)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x - 15, y + 9); ctx.lineTo(x + 17, y + 9); ctx.stroke();
+  } else if (t === 'd') {
+    // 荒漠：沙丘波纹 + 点缀
+    ctx.strokeStyle = 'rgba(150,120,64,.42)'; ctx.lineWidth = 1.3;
+    wave(x - 13, y - 2, 26, 3.5);
+    wave(x - 11, y + 6, 22, -3);
+    ctx.fillStyle = 'rgba(120,96,52,.4)';
+    for (const [dx, dy] of [[-9, 3], [7, -3], [11, 5]]) {
+      ctx.beginPath(); ctx.arc(x + dx, y + dy, 1, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (t === 'g') {
+    // 草原：草簇
+    ctx.strokeStyle = 'rgba(96,118,58,.55)'; ctx.lineWidth = 1.2;
+    for (const [dx, dy] of [[-9, 4], [0, -2], [9, 4], [5, 8]]) {
+      ctx.beginPath();
+      ctx.moveTo(x + dx - 2, y + dy + 3); ctx.lineTo(x + dx, y + dy - 3);
+      ctx.lineTo(x + dx + 2, y + dy + 3); ctx.stroke();
+    }
+  } else if (t === 'f') {
+    for (const [dx, dy, sc] of [[-9, 5, 1], [0, -2, 1.2], [9, 5, .95]]) {
+      ctx.fillStyle = 'rgba(56,72,44,.5)';
+      ctx.fillRect(x + dx - 1, y + dy + 3, 2, 6);
+      ctx.fillStyle = 'rgba(52,84,48,.6)';
+      tri(x + dx - 6 * sc, y + dy + 5, x + dx, y + dy - 9 * sc, x + dx + 6 * sc, y + dy + 5);
+      ctx.fillStyle = 'rgba(96,132,72,.6)';
+      tri(x + dx - 4 * sc, y + dy + 1, x + dx, y + dy - 9 * sc, x + dx + 4 * sc, y + dy + 1);
+    }
+  } else if (t === 'h') {
+    ctx.strokeStyle = 'rgba(132,102,60,.42)'; ctx.lineWidth = 1.3;
+    for (const dy of [-3, 2, 7]) {
+      ctx.beginPath();
+      ctx.moveTo(x - 12, y + dy + 3);
+      ctx.quadraticCurveTo(x, y + dy - 5, x + 12, y + dy + 3);
+      ctx.stroke();
+    }
+  } else if (t === 'w') {
+    ctx.fillStyle = 'rgba(126,178,196,.28)';
+    ctx.fillRect(x - 15, y - 11, 30, 22);
+    ctx.strokeStyle = 'rgba(40,100,124,.6)'; ctx.lineWidth = 1.8;
+    wave(x - 13, y - 5, 26, 4);
+    ctx.strokeStyle = 'rgba(40,100,124,.42)'; ctx.lineWidth = 1.4;
+    wave(x - 15, y + 2, 30, -4);
+    wave(x - 12, y + 9, 24, 3);
+  } else if (t === 's') {
+    ctx.strokeStyle = 'rgba(226,244,248,.3)'; ctx.lineWidth = 1.4;
+    wave(x - 14, y - 3, 28, 3);
+    wave(x - 12, y + 6, 24, -3);
+  }
+}
+
+function drawVillage(c, r) {
+  const { x, y } = center(c, r);
+  ctx.save();
+  ctx.translate(x, y - 2);
+  // 柔和金色光晕
+  ctx.fillStyle = 'rgba(232,193,116,.16)';
+  ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+  // 屋身
+  ctx.fillStyle = '#6e4f31'; ctx.fillRect(-7, -1, 14, 9);
+  ctx.fillStyle = '#a97d4b'; ctx.fillRect(-5, 1, 4, 7); ctx.fillRect(1, 1, 4, 7);
+  // 屋顶
+  ctx.fillStyle = '#e0c084'; tri(-10, -1, 0, -11, 10, -1);
+  ctx.fillStyle = '#8c5f38'; tri(-10, -1, 0, -11, 0, -1);
+  // 门
+  ctx.fillStyle = '#3a2a1b'; ctx.fillRect(-2, 4, 4, 6);
+  ctx.restore();
+}
+
+function drawCity(city) {
+  const { x, y } = center(city.c, city.r);
+  const isRed = city.owner === 'red';
+  const keyCity = OBJECTIVES.includes(city.name);
+  ctx.save();
+
+  // 战略目标：金色双环
+  if (keyCity && !isRed) {
+    ctx.beginPath(); ctx.arc(x, y - 9, 17, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(240,214,158,.7)'; ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(x, y - 9, 13.5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(240,214,158,.3)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+
+  // 旗帜
+  if (city.capital || keyCity) {
+    const fx = x + 12, fy = y - 17;
+    ctx.strokeStyle = 'rgba(64,48,30,.85)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - 15); ctx.stroke();
+    ctx.fillStyle = isRed ? '#c8402f' : '#33577c';
+    ctx.beginPath(); ctx.moveTo(fx, fy - 15); ctx.lineTo(fx + 12, fy - 11.5); ctx.lineTo(fx, fy - 8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f2dc9e';
+    ctx.beginPath(); ctx.arc(fx + 3, fy - 11.5, 1.4, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 圆形城徽
+  const cy = y - 9, rad = 9.5;
+  ctx.shadowColor = 'rgba(16,12,8,.55)'; ctx.shadowBlur = 7; ctx.shadowOffsetY = 3;
+  ctx.beginPath(); ctx.arc(x, cy, rad, 0, Math.PI * 2);
+  ctx.fillStyle = isRed ? '#a83228' : '#33577c'; ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.lineWidth = 2; ctx.strokeStyle = isRed ? '#f2dc9e' : '#c2d9ec'; ctx.stroke();
+  ctx.fillStyle = '#fff4dc';
+  ctx.fillRect(x - 5.5, cy + .5, 2.6, 4.5);
+  ctx.fillRect(x - 1.3, cy - 1.5, 2.6, 6.5);
+  ctx.fillRect(x + 2.9, cy + .5, 2.6, 4.5);
+  ctx.fillRect(x - 6, cy + 4.5, 12, 1.4);
+
+  // 忠诚环：敌城外圈进度
+  if (!isRed) {
+    const p = Math.max(0, city.loyalty / 100);
+    ctx.beginPath();
+    ctx.arc(x, cy, rad + 3.2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.015, p));
+    ctx.strokeStyle = p > .6 ? '#f0d68f' : (p > .3 ? '#e8a45c' : '#e8604a');
+    ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
+  }
+
+  // 城名
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '700 10.5px "Noto Serif SC",serif';
+  ctx.lineWidth = 3.4; ctx.strokeStyle = 'rgba(250,242,225,.92)';
+  ctx.strokeText(city.name, x, y - 23);
+  ctx.fillStyle = isRed ? '#8f2a22' : '#24405c';
+  ctx.fillText(city.name, x, y - 23);
+
+  // 城防条
+  if (city.hp < city.maxhp) {
+    const pct = Math.max(0, city.hp / city.maxhp);
+    ctx.fillStyle = 'rgba(16,12,8,.62)';
+    roundRectPath(x - 15, y + 1, 30, 3.6, 1.8); ctx.fill();
+    ctx.fillStyle = isRed ? '#e8c174' : '#9ec5e0';
+    roundRectPath(x - 14.6, y + 1.4, 29.2 * pct, 2.8, 1.4); ctx.fill();
+  }
+
+  // 围 / 断 / 合 圆章
+  if (!isRed) {
+    ctx.font = '700 9px "Noto Serif SC",serif';
+    if (city.besieged) {
+      ctx.fillStyle = '#c8402f';
+      ctx.beginPath(); ctx.arc(x - 19, cy, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff4dc'; ctx.fillText('围', x - 19, cy + .5);
+    }
+    if (city.isolated) {
+      ctx.fillStyle = '#a8762c';
+      ctx.beginPath(); ctx.arc(x + 19, cy, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff4dc'; ctx.fillText('断', x + 19, cy + .5);
+    }
+    if (city.encircled) {
+      ctx.fillStyle = '#8a241e';
+      ctx.beginPath(); ctx.arc(x + 19, cy + 12, 6.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffe9c0'; ctx.fillText('合', x + 19, cy + 12.5);
+    }
+    // 派系色点
+    const fac = FACTIONS[city.faction] || FACTIONS.misc;
+    ctx.fillStyle = { central: '#9ec5e0', gui: '#a8c48f', jin: '#d8b878', misc: '#b8b0a2' }[fac.cls] || '#b8b0a2';
+    ctx.beginPath(); ctx.arc(x + 16, y - 23, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawUnit(u) {
+  const { x, y } = center(u.c, u.r);
+  const def = unitDef(u);
+  const isRed = u.side === 'red';
+  const hasCity = !!cityAt(u.c, u.r);
+  const cy = y + (hasCity ? 15 : 3);
+  const rad = 11.5;
+  const pct = Math.max(0, u.hp / u.maxhp);
+  const exhausted = isRed && u.moveLeft === 0;   // 行动力耗尽
+  ctx.save();
+  // 受击抖动
+  if (u.hitAt) {
+    const k = 1 - (performance.now() - u.hitAt) / 320;
+    if (k > 0) ctx.translate(Math.sin((performance.now() - u.hitAt) / 15) * 3.4 * k, 0);
+  }
+
+  // 受伤缺口环：血量不满时，外圈按缺失比例绘制红色缺口弧
+  if (pct < 0.995) {
+    const ringR = rad + 3.2;
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = 'rgba(30,16,12,.55)';
+    ctx.beginPath(); ctx.arc(x, cy, ringR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = pct > 0.5 ? '#e8604a' : '#b32218';
+    ctx.beginPath();
+    // 从顶部顺时针画剩余血量的弧
+    ctx.arc(x, cy, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct);
+    ctx.stroke();
+  }
+
+  // 行动力耗尽：整体去色变暗（灰度化用灰蓝/灰红替代渐变）
+  ctx.shadowColor = 'rgba(8,6,4,.6)'; ctx.shadowBlur = exhausted ? 3 : 7; ctx.shadowOffsetY = 3;
+  ctx.beginPath(); ctx.arc(x, cy, rad, 0, Math.PI * 2);
+  ctx.fillStyle = exhausted ? '#4a4640' : (isRed ? '#8f2a22' : '#2b4a68'); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+  const g = ctx.createRadialGradient(x - 3, cy - 4, 2, x, cy, rad);
+  if (exhausted) { g.addColorStop(0, '#8a857a'); g.addColorStop(1, '#4a4640'); }
+  else if (isRed) { g.addColorStop(0, '#d85644'); g.addColorStop(1, '#8f2a22'); }
+  else { g.addColorStop(0, '#5280a8'); g.addColorStop(1, '#2b4a68'); }
+  ctx.beginPath(); ctx.arc(x, cy, rad - 1, 0, Math.PI * 2);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 1.9;
+  ctx.strokeStyle = exhausted ? 'rgba(200,190,170,.5)' : (isRed ? '#f2dc9e' : '#c2d9ec');
+  ctx.stroke();
+
+  // 兵棋字：耗尽时降低对比
+  ctx.fillStyle = exhausted ? 'rgba(240,232,214,.62)' : '#fff6e2';
+  ctx.font = '700 13px "Noto Serif SC",serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(def.sym, x, cy + .5);
+  if (exhausted) {
+    // 耗尽标记：右下角小灰点
+    ctx.fillStyle = 'rgba(20,16,12,.7)';
+    ctx.beginPath(); ctx.arc(x + rad - 2, cy + rad - 2, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#cfc6b0'; ctx.font = '700 7px sans-serif';
+    ctx.fillText('z', x + rad - 2, cy + rad - 2);
+  }
+
+  // 极细血条（文明6式）：底部一条 2px 细线
+  ctx.fillStyle = 'rgba(0,0,0,.7)';
+  roundRectPath(x - 10, cy + rad - 1.5, 20, 2.2, 1); ctx.fill();
+  if (pct > 0) {
+    const hpColor = exhausted ? '#9a917e' : (pct > 0.5 ? (isRed ? '#f0d68f' : '#9ec5e0') : '#e8604a');
+    ctx.fillStyle = hpColor;
+    roundRectPath(x - 9.8, cy + rad - 1.35, 19.6 * pct, 1.5, .7); ctx.fill();
+  }
+  // 被合围的国军：左上角红章
+  if (!isRed && u.encircled) {
+    ctx.fillStyle = '#c8402f';
+    ctx.beginPath(); ctx.arc(x - rad + 1, cy - rad + 1, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,240,210,.8)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#fff4dc'; ctx.font = '700 8px "Noto Serif SC",serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('围', x - rad + 1, cy - rad + 1.5);
+  }
+  // 委任名将：右上角金色姓氏章（如「彭」）
+  if (u.general) {
+    const g = GENERALS.find(x => x.id === u.general);
+    if (g) {
+      ctx.fillStyle = '#b8913e';
+      ctx.beginPath(); ctx.arc(x + rad - 1, cy - rad + 1, 6.4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,240,210,.9)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#fff4dc'; ctx.font = '700 9px "Noto Serif SC",serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(g.glyph, x + rad - 1, cy - rad + 1.5);
+    }
+  }
+  // 断粮：左下角橙色章
+  if (u.noSupply) {
+    ctx.fillStyle = '#a8762c';
+    ctx.beginPath(); ctx.arc(x - rad + 1, cy + rad - 1, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,240,210,.8)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#fff4dc'; ctx.font = '700 8px "Noto Serif SC",serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('粮', x - rad + 1, cy + rad - .5);
+  }
+  ctx.restore();
+}
+
+function draw() {
+  if (!MAP.length || !state) return;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, CW, CH);
+  drawSea();
+  // 应用视图变换（缩放 + 平移），后续所有绘制自动适配
+  const s = VIEW.scale * DPR;
+  ctx.setTransform(s, 0, 0, s, VIEW.x * VIEW.scale * DPR, VIEW.y * VIEW.scale * DPR);
+
+  const attackSet = new Set();
+  if (state.selected && !state.selected.attacked) {
+    const sel = state.selected;
+    for (const t of state.units) if (t.side === 'blue' && canAttack(sel, t.c, t.r)) attackSet.add(key(t.c, t.r));
+    for (const city of state.cities) if (city.owner === 'blue' && canAttack(sel, city.c, city.r)) attackSet.add(key(city.c, city.r));
+  }
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const cell = MAP[r][c];
+      const { x, y } = center(c, r);
+      hexPath(x, y, HEX - 0.8);
+      ctx.fillStyle = TERRAIN[cell.terrain].color;
+      ctx.fill();
+      ctx.save(); ctx.clip();
+      const g = ctx.createLinearGradient(x, y - HEX, x, y + HEX);
+      g.addColorStop(0, 'rgba(255,255,240,.18)');
+      g.addColorStop(.55, 'rgba(255,255,240,0)');
+      g.addColorStop(1, 'rgba(30,40,30,.12)');
+      ctx.fillStyle = g; ctx.fillRect(x - HEX, y - HEX, HEX * 2, HEX * 2);
+      ctx.restore();
+      if (state.reach && state.reach.has(key(c, r))) {
+        ctx.fillStyle = 'rgba(95,158,99,.3)'; ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,240,.85)';
+        ctx.beginPath(); ctx.arc(x, y - 8, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+      if (attackSet.has(key(c, r))) {
+        ctx.save(); ctx.clip();
+        ctx.strokeStyle = 'rgba(200,64,47,.4)'; ctx.lineWidth = 2;
+        for (let k = -HEX * 2; k < HEX * 2; k += 7) {
+          ctx.beginPath(); ctx.moveTo(x + k, y - HEX); ctx.lineTo(x + k + HEX * 2, y + HEX); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.fillStyle = 'rgba(200,64,47,.28)'; ctx.fill();
+      }
+      if (state.hover && state.hover.c === c && state.hover.r === r) {
+        ctx.fillStyle = 'rgba(255,240,190,.26)'; ctx.fill();
+      }
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(60,70,50,.22)';
+      ctx.stroke();
+    }
+  }
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const { x, y } = center(c, r);
+      drawDetail(c, r, x, y, MAP[r][c].terrain);
+    }
+  }
+
+  // 敌方 ZOC（区域控制）：平时淡显，选中部队时增强，便于规划路线
+  const foeZOC = zocSet('blue');
+  const zocFocus = !!state.selected;
+  for (const k of foeZOC) {
+    const [zc, zr] = k.split(',').map(Number);
+    const { x: zx, y: zy } = center(zc, zr);
+    hexPath(zx, zy, HEX - 3);
+    ctx.fillStyle = zocFocus ? 'rgba(200,64,47,.16)' : 'rgba(200,64,47,.06)';
+    ctx.fill();
+    ctx.strokeStyle = zocFocus ? 'rgba(200,64,47,.8)' : 'rgba(200,64,47,.32)';
+    ctx.lineWidth = zocFocus ? 1.4 : 1;
+    ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // 铁路：枕木 + 双线
+  for (const k of railSet) {
+    const [c, r] = k.split(',').map(Number);
+    const a = center(c, r);
+    for (const n of neighbors(c, r)) {
+      if (!railSet.has(key(n.c, n.r))) continue;
+      if (n.c < c || (n.c === c && n.r < r)) continue;
+      const b = center(n.c, n.r);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      ctx.strokeStyle = 'rgba(92,68,40,.5)'; ctx.lineWidth = 1.6;
+      for (const t of [-.22, 0, .22]) {
+        const px = mx + dx * t, py = my + dy * t;
+        ctx.beginPath();
+        ctx.moveTo(px - nx * 4, py - ny * 4);
+        ctx.lineTo(px + nx * 4, py + ny * 4);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(70,48,26,.62)'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226,198,142,.8)'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
+
+  // 村庄（一次性补给点）
+  for (const k of villageSet) {
+    const [vc, vr] = k.split(',').map(Number);
+    drawVillage(vc, vr);
+  }
+
+  for (const city of state.cities) drawCity(city);
+
+  if (state.selected) {
+    const u = state.selected;
+    const { x, y } = center(u.c, u.r);
+    hexPath(x, y, HEX - 2);
+    ctx.strokeStyle = 'rgba(224,178,90,.35)'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = '#e8c174'; ctx.lineWidth = 2.2;
+    ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (state.selectedCity) {
+    const { x, y } = center(state.selectedCity.c, state.selectedCity.r);
+    hexPath(x, y, HEX - 3);
+    ctx.strokeStyle = 'rgba(224,178,90,.3)'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = '#e8c174'; ctx.lineWidth = 2;
+    ctx.setLineDash([4, 5]); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  for (const u of state.units) drawUnit(u);
+
+  // 伤害/回血飘字
+  if (floaters.length) {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 15px "Noto Serif SC",serif';
+    for (const f of floaters) {
+      const a = Math.max(0, Math.min(1, f.life));
+      ctx.globalAlpha = a;
+      ctx.lineWidth = 3.4;
+      ctx.strokeStyle = 'rgba(18,10,6,.82)';
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+
+/* ---------- 界面渲染 ---------- */
+function dateLabel(t) {
+  let m = 6 + t, y = 1946;
+  y += Math.floor((m - 1) / 12);
+  m = ((m - 1) % 12) + 1;
+  return `${y}年${m}月`;
+}
+
+function addLog(text, cls) {
+  if (!state) return;
+  state.log.unshift({ text, cls: cls || '' });
+  if (state.log.length > 60) state.log.pop();
+}
+
+function renderObjectives() {
+  let html = OBJECTIVES.map((n, i) => {
+    const city = cityByName(n);
+    const done = city.owner === 'red';
+    const st = done ? '已解放' : `忠诚${Math.round(city.loyalty)}${city.besieged ? '·围' : ''}${city.isolated ? '·断' : ''}`;
+    return `<div class="obj ${done ? 'done' : ''}">
+      <span class="obj-idx">${i + 1}</span>
+      <span class="obj-name">${n}</span>
+      <span class="obj-state">${st}</span>
+    </div>`;
+  }).join('');
+  // 隐藏结局：台湾战役的目标栏
+  if (state && state.taiwanActive) {
+    const tw = cityByName('台湾');
+    const left = taiwanLeft();
+    const done = !!tw && tw.owner === 'red';
+    html += `<div class="obj ${done ? 'done' : ''}" style="border-color:rgba(200,90,64,.55)">
+      <span class="obj-idx">★</span>
+      <span class="obj-name">台 湾</span>
+      <span class="obj-state">${done ? '两岸统一' : (tw ? `城防${Math.max(0, Math.round(tw.hp))} · 剩${left}回合` : '')}</span>
+    </div>`;
+  }
+  const el = document.getElementById('objectives');
+  if (el) el.innerHTML = html;
+}
+
+function renderTechs() {
+  const glyph = { land:'田', industry:'工', artillery:'炮', support:'民', politics:'政', bigunit:'军' };
+  document.getElementById('techs').innerHTML = TECHS.map(t => {
+    const done = hasTech(t.id);
+    const prog = state.techProgress[t.id] || 0;
+    const pct = Math.min(100, prog / t.cost * 100);
+    const active = state.researchTech === t.id && !done;
+    return `<div class="tech ${done ? 'done' : ''} ${active ? 'active' : ''}" ${done ? '' : `onclick="selectTech('${t.id}')"`}>
+      <div class="tech-orb">${glyph[t.id] || '✦'}</div>
+      <div class="tech-info">
+        <div class="tech-top"><span>${t.name}</span><span class="tech-cost">${done ? '已完成' : (active ? `${Math.floor(prog)}/${t.cost}` : `需 ${t.cost} 点`)}</span></div>
+        <div class="tech-desc">${t.desc}</div>
+        <div class="bar"><i style="width:${done ? 100 : pct}%"></i></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderDoctrines() {
+  const era = currentEra();
+  document.getElementById('doctrines').innerHTML =
+    `<div class="era-card">
+      <div class="era-year">${era.year} · ${era.name}</div>
+      <b>${era.card}</b>
+      <span class="era-name">时代国策 · 自动生效</span>
+      <p>${era.desc}</p>
+    </div>` +
+    `<div class="doc-grid">` + DOCTRINES.map(d =>
+    `<div class="doc ${state.doctrine === d.id ? 'on' : ''}" onclick="setDoctrine('${d.id}')">
+      <b>${d.name}</b><span>${d.desc}</span>
+    </div>`).join('') + `</div>`;
+}
+
+function renderGenerals() {
+  const el = document.getElementById('general-list');
+  if (!el || !state) return;
+  const tab = document.getElementById('tabGen');
+  if (tab) tab.textContent = `名将 ${state.generals.size}/${GENERALS.length}`;
+  const mine = state.units.filter(u => u.side === 'red');
+  el.innerHTML = GENERALS.map(g => {
+    const got = hasGeneral(g.id);
+    const lost = state.lostGenerals.has(g.id);
+    const hint = lost ? '已阵亡 · 永久失去' : (g.unlock.city ? `解放 ${g.unlock.city} 后加入` : `研究「${TECHS.find(t => t.id === g.unlock.tech).name}」后加入`);
+    if (!got) return `<div class="gen locked">
+      <div class="gen-orb">${g.glyph}</div>
+      <div class="gen-body">
+        <div class="gen-name">${g.name}<em>${g.army} · ${lost ? '阵亡' : '未至'}</em></div>
+        <div class="gen-eff">${hint}</div>
+      </div>
+    </div>`;
+    const host = mine.find(u => u.general === g.id);
+    const usedThisTurn = state.generalAssignedTurn[g.id] === state.turn;
+    const pending = state.pendingGeneral === g.id;
+    return `<div class="gen">
+      <div class="gen-orb">${g.glyph}</div>
+      <div class="gen-body">
+        <div class="gen-name">${g.name}<em>${g.army}</em></div>
+        <div class="gen-eff">${g.eff}</div>
+        ${host ? `<div class="gen-assigned">已委任：${unitDef(host).name}（${host.c},${host.r}）</div>` : ''}
+        <div class="gen-ctrl">
+          <button class="gen-btn" onclick="askAssignGeneral('${g.id}')" ${usedThisTurn || !mine.length ? 'disabled' : ''}>${pending ? '选择部队中…' : (usedThisTurn ? '本回合已委任' : '委任')}</button>
+          ${host ? `<button class="gen-btn" onclick="unassignGeneral('${g.id}')">召回</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function askAssignGeneral(gid) {
+  if (!state || !state.generals.has(gid) || state.gameOver || state.busy) return;
+  if (state.generalAssignedTurn[gid] === state.turn) { toast('该将领本回合已委任过'); return; }
+  state.pendingGeneral = gid;
+  state.pendingUnit = null;
+  const g = GENERALS.find(x => x.id === gid);
+  toast(`请点击要委任${g.name}的我军部队`);
+  refresh();
+}
+function confirmAssignGeneral() {
+  const gid = state.pendingGeneral, u = state.pendingUnit;
+  state.pendingGeneral = null; state.pendingUnit = null;
+  closeModal();
+  if (gid && u && state.units.includes(u)) assignGeneral(gid, u.id);
+  else refresh();
+}
+function cancelAssignGeneral() {
+  state.pendingGeneral = null; state.pendingUnit = null;
+  closeModal();
+  toast('已取消委任');
+  refresh();
+}
+function assignGeneral(gid, uid) {
+  if (!state || !state.generals.has(gid)) return;
+  if (state.generalAssignedTurn[gid] === state.turn) { toast('该将领本回合已委任过'); return; }
+  const u = state.units.find(x => x.id === Number(uid) && x.side === 'red');
+  if (!u) return;
+  for (const v of state.units) if (v.general === gid) v.general = null;
+  u.general = gid;
+  state.generalAssignedTurn[gid] = state.turn;
+  const g = GENERALS.find(x => x.id === gid);
+  addLog(`${g.name} 委任至${unitDef(u).name}`, 'good');
+  toast(`${g.name} 已委任`);
+  refresh();
+}
+function unassignGeneral(gid) {
+  if (!state) return;
+  for (const v of state.units) if (v.general === gid) v.general = null;
+  state.generalAssignedTurn[gid] = state.turn;
+  const g = GENERALS.find(x => x.id === gid);
+  addLog(`${g.name} 返回指挥部待命`, '');
+  refresh();
+}
+
+function renderSelection() {
+  const el = document.getElementById('selection');
+  if (state.selected) {
+    const u = state.selected;
+    const def = unitDef(u);
+    const moved = u.attacked ? '本回合已行动' : `剩余移动力 ${u.moveLeft} / ${maxMove(u)}`;
+    const cityHere = cityAt(u.c, u.r);
+    el.innerHTML = `<div class="card-head"><span class="side-dot red"></span><b>${def.name}</b><span class="tag">兵力 ${Math.max(0, Math.round(u.hp))}</span></div>
+      <div class="unit-summary">
+        <div class="unit-portrait">${def.sym}</div>
+        <div class="unit-info">
+          <div class="unit-name">${def.name}<span class="unit-hp">${Math.max(0, Math.round(u.hp))}/${u.maxhp}</span></div>
+          <div class="unit-stats"><span>${moved}</span>${unitDef(u).ranged ? '<span>射程 2 格</span>' : ''}</div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><em>攻击</em><b>${Math.round(attackPower(u))}</b></div>
+        <div class="stat"><em>防御</em><b>${def.def}</b></div>
+        <div class="stat"><em>移动</em><b>${u.moveLeft}/${maxMove(u)}</b></div>
+      </div>
+      <div class="muted">${def.desc}</div>
+      <div class="muted" style="margin-top:4px">${counterHint(u)}</div>
+      ${u.noSupply ? '<div class="muted" style="margin-top:4px;color:#e8a45c">断粮：补给线被切断，每回合 -10% 兵力且无法恢复。</div>' : ''}
+      ${u.general ? `<div class="muted" style="margin-top:4px">随军名将：<b>${GENERALS.find(g => g.id === u.general)?.name || ''}</b></div>` : ''}
+      ${(() => {
+        const foe = adjacentFoe(u);
+        let h = '';
+        if (u.side === 'red' && u.type === 'cavalry') h += `<div class="act-row"><button class="act-btn" onclick="cavalryCharge()" ${skillReady(u) ? '' : 'disabled'}>
+          <span>突击</span><span class="ac">本回合攻 +50% / 防 -50%</span></button></div>`;
+        if (u.side === 'red' && u.type === 'artillery') h += `<div class="act-row"><button class="act-btn" onclick="artilleryBarrage()" ${skillReady(u) ? '' : 'disabled'}>
+          <span>炮火覆盖</span><span class="ac">3×3 敌军下回合移 -2 / 防 -20%</span></button></div>`;
+        if (u.side === 'red' && u.type === 'infantry') h += `<div class="act-row"><button class="act-btn" onclick="infantryEntrench()" ${skillReady(u) ? '' : 'disabled'}>
+          <span>挖战壕 · 死守</span><span class="ac">受伤 -40% / 下回合 +15 兵力</span></button></div>`;
+        if (u.side === 'red' && u.type === 'militia') {
+          if (adjacentRailCell(u)) h += `<div class="act-row"><button class="act-btn" onclick="militiaSabotage('rail')" ${skillReady(u) ? '' : 'disabled'}>
+            <span>破袭 · 毁铁路</span><span class="ac">拆除相邻铁路</span></button></div>`;
+          if (adjacentEnemyCity(u)) h += `<div class="act-row"><button class="act-btn" onclick="militiaSabotage('city')" ${skillReady(u) ? '' : 'disabled'}>
+            <span>破袭 · 夜袭城防</span><span class="ac">敌城城防 -10 / 忠诚 -3</span></button></div>`;
+        }
+        if (foe) h += `<div class="act-row"><button class="act-btn purge" onclick="politicalOffensive('morale')">
+          <span>政治攻势 · 20 民心</span><span class="ac">约 ${Math.round(purgeChance(foe) * 100)}%</span></button>
+          <button class="act-btn purge" onclick="politicalOffensive('hp')" ${u.hp > 30 ? '' : 'disabled'}>
+          <span>政治攻势 · 30 兵力</span><span class="ac">约 ${Math.round(purgeChance(foe) * 100)}%</span></button></div>`;
+        const softCity = adjacentLowLoyaltyCity(u);
+        if (softCity) h += `<div class="act-row"><button class="act-btn purge" onclick="politicalOffensive('morale')">
+          <span>政治攻势 · ${softCity.name}</span><span class="ac">忠诚 ${Math.round(softCity.loyalty)} / 直接和平解放</span></button></div>`;
+        if (crossReadyNow(u)) h += `<div class="act-row"><button class="act-btn" disabled>
+          <span>渡江准备就绪</span><span class="ac">水域消耗 1</span></button></div>`;
+        else if (nearWater(u)) h += `<div class="act-row"><button class="act-btn" onclick="prepareCrossing()">
+          <span>渡江准备</span><span class="ac">次回合无惩罚渡江</span></button></div>`;
+        return h;
+      })()}
+      ${cityHere && cityHere.owner === 'red' ? `<button class="btn" style="margin-top:8px;width:100%" onclick="manageCityHere()">管理 ${cityHere.name}</button>` : ''}`;
+    return;
+  }
+  if (state.selectedCity) {
+    const city = state.selectedCity;
+    const isRed = city.owner === 'red';
+    let html = `<div class="card-head"><span class="side-dot ${isRed ? 'red' : 'blue'}"></span><b>${city.name}</b>${isRed ? '' : `<span class="fac ${(FACTIONS[city.faction] || FACTIONS.misc).cls}">${(FACTIONS[city.faction] || FACTIONS.misc).name}</span>`}<span class="tag">${isRed ? '解放区' : '国统区'}</span></div>
+      <div class="hp-row"><span>城防</span><div class="bar"><i style="width:${Math.max(0, Math.min(100, city.hp / city.maxhp * 100))}%"></i></div><b>${Math.max(0, Math.round(city.hp))}</b></div>
+      <div class="muted">工业 ${city.prod}${hasTech('industry') && isRed ? ' +1' : ''} · 每回合生产点${city.capital ? ' · 重镇' : ''}</div>`;
+    if (!isRed) {
+      const lp = Math.max(0, Math.round(city.loyalty));
+      const d = city.lastLoyaltyDelta;
+      const fac = FACTIONS[city.faction] || FACTIONS.misc;
+      html += `<div class="ptitle" style="margin-top:12px">城市忠诚度</div>
+        <div class="morale-row"><span class="morale-val" style="font-size:17px">${lp}</span>
+          <div class="bar" style="flex:1"><i style="width:${lp}%"></i></div></div>
+        <div class="muted">
+          ${city.besieged ? '<b style="color:var(--red-l)">被围困</b>：相邻格有我军部队' : '未围困：城外通路畅通'}<br>
+          ${city.isolated ? '<b style="color:var(--red-l)">已断援</b>：与其它敌城的陆路联系被切断' : '仍与其它敌城保持联系'}<br>
+          ${city.encircled ? '<b style="color:var(--red-l)">已合围</b>：四周 4 格以上被封死，忠诚每回合额外 -10<br>' : ''}
+          本回合变化：<b style="color:${d < 0 ? 'var(--red-l)' : 'var(--green)'}">${d > 0 ? '+' : ''}${d}</b>${d < 0 ? ' / 回合' : ''}
+        </div>
+        <div class="muted" style="margin-top:6px"><b>${fac.name}</b>：${fac.desc}${fac.revolt ? `（忠诚 &lt; 50 时每回合 ${Math.round(fac.revolt * 100)}% 起义）` : ''}</div>
+        <div class="muted" style="margin-top:6px">合围并切断援军可加速民心瓦解；忠诚度归零后守军起义，<b>和平解放</b>（北平方式）。</div>`;
+    } else if (city.queue) {
+      const label = city.queue === 'repair' ? '城防修复' : city.queue === 'rail' ? '铁路工程' : UNIT_TYPES[city.queue].name;
+      const cost = city.queue === 'repair' ? 18 : city.queue === 'rail' ? RAIL_COST : unitCost(city, city.queue);
+      html += `<div class="queue">正在进行：<b>${label}</b> ${Math.floor(city.progress)}/${cost}
+        <button class="linkbtn" onclick="cancelQueue()">取消</button></div>`;
+    } else {
+      html += `<div class="muted" style="margin-top:8px">选择生产项目：</div><div class="build-list">`;
+      for (const id of ['militia', 'infantry', 'cavalry', 'artillery', 'column']) {
+        const d = UNIT_TYPES[id];
+        const locked = d.tech && !hasTech(d.tech);
+        html += `<button class="build" ${locked ? 'disabled' : ''} onclick="buildAt('${id}')" title="${d.desc}">
+          <span>${d.name}</span><span class="bc">${locked ? '需' + TECHS.find(t => t.id === d.tech).name : unitCost(city, id)}</span>
+        </button>`;
+      }
+      html += `<button class="build" onclick="repairCity()"><span>修城防</span><span class="bc">18</span></button>
+        <button class="build" onclick="buildRail()" title="在城市周边铺设铁路，大幅提升大兵团调动速度"><span>铺铁路</span><span class="bc">${RAIL_COST}</span></button></div>`;
+    }
+    el.innerHTML = html;
+    return;
+  }
+  el.innerHTML = `<div class="empty">
+    点击地图上的<b style="color:var(--gold-l)">部队</b>或<b style="color:var(--gold-l)">城市</b>查看详情。
+    <div style="margin:7px 0 3px">
+      <span class="legend-tag green"><i></i>可移动</span>
+      <span class="legend-tag red"><i></i>可攻击</span>
+      <span class="legend-tag reddash"><i></i>敌方ZOC</span>
+      <span class="legend-tag gold"><i></i>战略目标</span>
+    </div>
+    选中部队后点击红色目标攻击；炮兵可隔一格开火。滚轮缩放，拖拽平移。
+  </div>`;
+}
+
+function renderLog() {
+  document.getElementById('log').innerHTML = state.log.map(l =>
+    `<div class="log-item ${l.cls}">${l.text}</div>`).join('');
+}
+
+function renderChips() {
+  if (state.taiwanActive) {
+    document.getElementById('chip-date').textContent = '台湾战役';
+    document.getElementById('chip-round').textContent = `${taiwanLeft()} / ${TAIWAN_LIMIT}`;
+  } else {
+    document.getElementById('chip-date').textContent = dateLabel(state.turn);
+    document.getElementById('chip-round').textContent = `${Math.min(state.turn + 1, MAX_TURNS)} / ${MAX_TURNS}`;
+  }
+  document.getElementById('chip-morale').textContent = Math.round(state.morale);
+  document.getElementById('chip-research').textContent = `+${redCities().length * 2}`;
+  document.getElementById('chip-cities').textContent = `${redCities().length} / ${state.cities.length}`;
+  const objDone = OBJECTIVES.filter(n => cityByName(n).owner === 'red').length;
+  const objEl = document.getElementById('chip-obj');
+  if (objEl) {
+    objEl.textContent = `${objDone} / ${OBJECTIVES.length}`;
+    objEl.parentElement.parentElement.title = OBJECTIVES.map(n => {
+      const c = cityByName(n);
+      return `${n}：${c.owner === 'red' ? '已解放' : '敌占 · 忠诚' + Math.round(c.loyalty)}`;
+    }).join('\n');
+  }
+  document.getElementById('morale-num').textContent = Math.round(state.morale);
+  document.getElementById('morale-bar').style.width = Math.round(state.morale) + '%';
+  const h = document.getElementById('hintline');
+  if (state.pendingGeneral) {
+    const g = GENERALS.find(x => x.id === state.pendingGeneral);
+    h.textContent = `请点击我军部队，委任 ${g ? g.name : '名将'}`;
+  } else if (state.selected) {
+    const u = state.selected;
+    const extra = adjacentFoe(u) ? ' · 可发动政治攻势' : '';
+    h.textContent = `${unitDef(u).name}：绿格移动，红晕攻击${extra}`;
+  } else if (state.selectedCity && state.selectedCity.owner === 'red') {
+    h.textContent = `${state.selectedCity.name}：下方可选择生产`;
+  } else {
+    h.textContent = '点击部队选中 · 空格跳待命部队 · 滚轮缩放';
+  }
+  if (state.taiwanActive) h.textContent = '渡海攻台 · 沿海格可跨海 · ' + h.textContent;
+  if (state.cheatTroops || state.cheatMove || state.cheatInvincible) h.textContent = '⚙ 密令生效 · ' + h.textContent;
+  // 全员无行动力：结束回合按钮急促闪烁提示
+  const myUnits = state.units.filter(u => u.side === 'red');
+  const allDone = myUnits.length > 0 && myUnits.every(u => u.moveLeft === 0 || u.attacked);
+  const btn = document.getElementById('endturn');
+  if (btn) btn.classList.toggle('urgent', !!allDone && !state.busy && !state.gameOver);
+}
+
+function toggleSection(id, titleEl) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('hidden-sec');
+  if (titleEl) titleEl.classList.toggle('closed');
+}
+
+function switchTab(which) {
+  const panes = { sel: 'selection', log: 'log', gen: 'generals' };
+  const btns = { sel: 'tabSel', log: 'tabLog', gen: 'tabGen' };
+  for (const k in panes) {
+    const p = document.getElementById(panes[k]);
+    const b = document.getElementById(btns[k]);
+    if (p) p.classList.toggle('hidden-sec', k !== which);
+    if (b) b.classList.toggle('active', k === which);
+  }
+}
+
+function drawMinimap() {
+  const mc = document.getElementById('minimap');
+  if (!mc || !MAP.length) return;
+  const mctx = mc.getContext('2d');
+  const w = mc.width || 236, h = mc.height || 124;
+  const cw = w / COLS, ch = h / ROWS;
+  mctx.clearRect(0, 0, w, h);
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      mctx.fillStyle = TERRAIN[MAP[r][c].terrain].color;
+      mctx.fillRect(c * cw, r * ch, cw + .6, ch + .6);
+    }
+  }
+  for (const city of state.cities) {
+    const px = (city.c + .5) * cw, py = (city.r + .5) * ch;
+    mctx.fillStyle = city.owner === 'red' ? '#e8604a' : '#8fb8cf';
+    mctx.beginPath(); mctx.arc(px, py, 2.4, 0, Math.PI * 2); mctx.fill();
+    if (OBJECTIVES.includes(city.name)) {
+      mctx.strokeStyle = '#f0d68f'; mctx.lineWidth = 1;
+      mctx.beginPath(); mctx.arc(px, py, 3.6, 0, Math.PI * 2); mctx.stroke();
+    }
+  }
+  for (const u of state.units) {
+    mctx.fillStyle = u.side === 'red' ? '#ff9a80' : '#4f7ba3';
+    mctx.fillRect((u.c + .25) * cw, (u.r + .25) * ch, Math.max(1.6, cw * .5), Math.max(1.6, ch * .5));
+  }
+}
+
+function renderUI() {
+  renderChips();
+  renderTechs();
+  renderDoctrines();
+  renderGenerals();
+  renderSelection();
+  renderLog();
+}
+
+function refresh() {
+  if (state) state.peakMorale = Math.max(state.peakMorale || 0, state.morale);
+  draw();
+  renderUI();
+  Music.syncPhase();
+}
+
+/* ---------- 交互 ---------- */
+function selectUnit(u) {
+  state.selected = u;
+  state.selectedCity = null;
+  state.reach = canStillMove(u) ? reachable(u) : new Map();
+  switchTab('sel');
+  refresh();
+}
+
+function selectCity(city) {
+  state.selected = null;
+  state.reach = new Map();
+  state.selectedCity = city;
+  switchTab('sel');
+  refresh();
+}
+
+let suppressClick = false;
+function onMapClick(e) {
+  if (suppressClick) return;
+  if (!state || state.gameOver) return;
+  if (!document.getElementById('modal').classList.contains('hidden')) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const h = pickHex(x, y);
+  if (!inBounds(h.c, h.r)) return;
+
+  const u = unitAt(h.c, h.r);
+  const city = cityAt(h.c, h.r);
+  const sel = state.selected;
+
+  // 委任模式：点击我方部队后弹窗确认
+  if (state.pendingGeneral) {
+    if (u && u.side === 'red') {
+      state.pendingUnit = u;
+      const g = GENERALS.find(x => x.id === state.pendingGeneral);
+      showModal('委任名将',
+        `<p>是否将 <b>${g.name}</b> 委任至 <b>${unitDef(u).name}</b>（${u.c}, ${u.r}）？</p>
+         <p class="muted">${g.eff}。该将领本回合只能委任一次；部队阵亡则名将永久失去。</p>`,
+        [{ label: '确认委任', onclick: 'confirmAssignGeneral()' },
+         { label: '取消', onclick: 'cancelAssignGeneral()' }]);
+    } else {
+      state.pendingGeneral = null; state.pendingUnit = null;
+      toast('已取消委任');
+      refresh();
+    }
+    return;
+  }
+
+  if (u && u.side === 'red') { selectUnit(u); return; }
+
+  if (sel) {
+    if (u && u.side === 'blue' && canAttack(sel, h.c, h.r)) { doAttack(sel, h.c, h.r); return; }
+    if (city && city.owner === 'blue' && canAttack(sel, h.c, h.r)) { doAttack(sel, h.c, h.r); return; }
+    if (state.reach && state.reach.has(key(h.c, h.r))) {
+      const cost = state.reach.get(key(h.c, h.r));
+      sel.c = h.c; sel.r = h.r;
+      sel.moveLeft -= cost;
+      sel.moved = true;
+      // 渡过江河后，渡江准备消耗掉
+      if (MAP[h.r][h.c].terrain === 'w') sel.crossReady = 0;
+      checkVillage(sel);
+      state.reach = canStillMove(sel) ? reachable(sel) : new Map();
+      refresh();
+      return;
+    }
+  }
+
+  if (city) { selectCity(city); return; }
+  state.selected = null;
+  state.selectedCity = null;
+  state.reach = new Map();
+  refresh();
+}
+
+function onMapMove(e) {
+  if (!state) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const h = pickHex(x, y);
+  const tip = document.getElementById('tip');
+  if (!inBounds(h.c, h.r)) {
+    if (state.hover) { state.hover = null; draw(); }
+    tip.style.display = 'none';
+    return;
+  }
+  const prev = state.hover;
+  if (!prev || prev.c !== h.c || prev.r !== h.r) {
+    state.hover = h;
+    draw();
+  }
+  tip.innerHTML = tipContent(h.c, h.r);
+  tip.style.display = 'block';
+  const tw = 250;
+  let left = e.clientX + 16;
+  if (left + tw > window.innerWidth) left = e.clientX - tw - 12;
+  let top = e.clientY + 16;
+  if (top + 140 > window.innerHeight) top = e.clientY - 140;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+}
+
+function tipContent(c, r) {
+  const t = TERRAIN[MAP[r][c].terrain];
+  let s = `<b>${t.name}</b>｜防御 +${Math.round(t.def * 100)}%｜移动 ${t.cost === 99 ? '不可通行' : t.cost}`;
+  if (MAP[r][c].rail) s += '｜铁路';
+  if (villageSet.has(key(c, r))) s += '<br><span style="color:#e8c174">村庄：我军进入休整 +40 兵力；敌军进入则村庄消失、民心 +1</span>';
+  if (inZOC(c, r, 'blue')) s += `<br><span style="color:#d98678">敌方 ZOC：进入 +${ZOC_EXTRA_COST} 移动力，离开即停止</span>`;
+  const city = cityAt(c, r);
+  if (city) {
+    s += `<br>${city.name}（${city.owner === 'red' ? '解放区' : '国统区'}）城防 ${Math.max(0, Math.round(city.hp))}/${city.maxhp}`;
+    if (city.owner === 'blue') {
+      const fac = FACTIONS[city.faction] || FACTIONS.misc;
+      s += `<br>${fac.name} · 忠诚度 <b style="color:#e0b25a">${Math.round(city.loyalty)}</b>/100（${city.lastLoyaltyDelta > 0 ? '+' : ''}${city.lastLoyaltyDelta}/回合）`;
+      if (city.besieged) s += ' · 被围';
+      if (city.isolated) s += ' · 断援';
+      if (city.encircled) s += ' · <b style="color:#ff8d74">合围</b>';
+    }
+    if (city.queue) {
+      const name = city.queue === 'repair' ? '城防修复' : (city.owner === 'red' ? UNIT_TYPES[city.queue].name : ENEMY_TYPES[city.queue].name);
+      s += `<br>生产：${name} ${Math.floor(city.progress)}`;
+    }
+  }
+  const u = unitAt(c, r);
+  if (u) {
+    s += `<br>${sideName(u)}${unitDef(u).name}｜兵力 ${Math.max(0, Math.round(u.hp))}/${u.maxhp}`;
+    if (u.side === 'blue' && u.encircled) s += `<br><b style="color:#ff8d74">已被合围</b>：每回合 -15% 兵力，无法休整`;
+    if (u.noSupply) s += '<br><b style="color:#e8a45c">断粮</b>：每回合 -10% 兵力，无法恢复';
+    if (u.side === 'red' && crossReadyNow(u)) s += '<br><span style="color:#9fe08a">渡江准备就绪</span>';
+  }
+
+  const sel = state.selected;
+  if (sel && u && u.side === 'blue' && canAttack(sel, c, r)) {
+    const est = estimateUnit(sel, u);
+    s += `<br><span style="color:#e0a45c">预计：敌 -${est[0][0]}~${est[0][1]}，我 -${est[1][0]}~${est[1][1]}，胜率 ${Math.round(est[2] * 100)}%</span>`;
+    const cm = counterAtkMul(sel, u, c, r);
+    if (cm > 1.05) s += `<br><span style="color:#9fe08a">兵种克制：伤害 +${Math.round((cm - 1) * 100)}%</span>`;
+    else if (cm < 0.95) s += `<br><span style="color:#d98678">对方据险：伤害 -${Math.round((1 - cm) * 100)}%</span>`;
+  }
+  if (sel && city && city.owner === 'blue' && canAttack(sel, c, r)) {
+    const e = estimateCity(sel, city);
+    s += `<br><span style="color:#e0a45c">预计：城防 -${e[0]}~${e[1]}</span>`;
+  }
+  return s;
+}
+
+/** 战斗预测：返回 [[我方最小,最大伤害],[反击最小,最大],胜率] */
+function estimateUnit(a, d) {
+  const terr = TERRAIN[MAP[d.r][d.c].terrain].def;
+  const city = cityAt(d.c, d.r);
+  const bonus = (city && city.owner === d.side) ? 0.25 : 0;
+  const A = attackPower(a, d, d.c, d.r), D = defensePower(d, terr, bonus);
+  const ratio = A / (A + D);
+  const base = 14 + 52 * ratio;
+  const dmgDef = [Math.round(base * 0.9), Math.round(base * 1.1)];
+  const attBase = unitDef(a).ranged ? 0 : (100 - base) * 0.37;
+  const dmgAtt = [Math.round(attBase * 0.85), Math.round(attBase * 1.15)];
+  let win;
+  if (unitDef(a).ranged) {
+    win = Math.min(0.97, Math.max(0.3, dmgDef[1] * 3 / Math.max(1, d.hp)));
+  } else {
+    const midDef = Math.max(1, (dmgDef[0] + dmgDef[1]) / 2);
+    const midAtt = Math.max(1, (dmgAtt[0] + dmgAtt[1]) / 2);
+    const defHits = Math.ceil(d.hp / midDef);
+    const attHits = Math.ceil(a.hp / midAtt);
+    win = defHits <= attHits ? 0.95 : Math.max(0.05, Math.min(0.9, attHits / defHits * 0.9));
+  }
+  return [dmgDef, dmgAtt, win];
+}
+function estimateCity(a, city) {
+  let A = attackPower(a);
+  if (genOn(a, 'lin')) A *= 1.3;
+  const D = city.owner === 'blue' ? (36 + (city.capital ? 12 : 0)) : 32;
+  const base = 7 + 34 * (A / (A + D));
+  const mul = eraAtLeast(1948) ? 1.15 : 1;
+  return [Math.round(base * 0.9 * mul), Math.round(base * 1.1 * mul)];
+}
+
+/* ---------- 按钮动作 ---------- */
+function buildAt(id) {
+  const city = state.selectedCity;
+  if (!city || city.owner !== 'red' || city.queue) return;
+  const def = UNIT_TYPES[id];
+  if (def.tech && !hasTech(def.tech)) return;
+  // 密令 350234：无限兵力，招募立即到手（不占用队列）
+  if (state.cheatTroops) {
+    spawnAtCity(city, id, 'red');
+    addLog(`${city.name} 紧急动员 ${def.name}（无限兵力）`, 'good');
+    refresh();
+    draw();
+    return;
+  }
+  city.queue = id;
+  city.progress = 0;
+  addLog(`${city.name} 开始组建${def.name}`, '');
+  refresh();
+}
+function repairCity() {
+  const city = state.selectedCity;
+  if (!city || city.owner !== 'red' || city.queue) return;
+  city.queue = 'repair';
+  city.progress = 0;
+  refresh();
+}
+function buildRail() {
+  const city = state.selectedCity;
+  if (!city || city.owner !== 'red' || city.queue) return;
+  city.queue = 'rail';
+  city.progress = 0;
+  addLog(`${city.name} 开工修筑铁路`, '');
+  refresh();
+}
+function cancelQueue() {
+  const city = state.selectedCity;
+  if (!city) return;
+  city.queue = null;
+  city.progress = 0;
+  refresh();
+}
+function manageCityHere() {
+  if (!state.selected) return;
+  const city = cityAt(state.selected.c, state.selected.r);
+  if (city) selectCity(city);
+}
+function selectTech(id) {
+  if (hasTech(id)) return;
+  state.researchTech = id;
+  addLog(`研究方向：${TECHS.find(t => t.id === id).name}`, '');
+  refresh();
+}
+function setDoctrine(id) {
+  state.doctrine = (state.doctrine === id) ? null : id;
+  addLog(`政纲调整：${state.doctrine ? DOCTRINES.find(d => d.id === id).name : '无'}`, '');
+  refresh();
+}
+
+/* ---------- 弹窗 ---------- */
+function showModal(title, bodyHtml, actions, kicker) {
+  document.getElementById('modal-kicker').textContent = kicker || '1946—1949';
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHtml;
+  document.getElementById('modal-actions').innerHTML = actions.map(a =>
+    `<button class="btn primary" onclick="${a.onclick}">${a.label}</button>`).join('');
+  document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('modal').classList.add('hidden');
+}
+// 点击「开始作战」：关闭开场界面，文明6 主题淡出 2.5 秒后接入早期段（bgm-early）
+/** 右侧「作战手册」抽屉 */
+function toggleTips(force) {
+  const panel = document.getElementById('tipsPanel');
+  const tab = document.getElementById('tipsTab');
+  if (!panel) return;
+  const open = (force === undefined) ? !panel.classList.contains('open') : !!force;
+  panel.classList.toggle('open', open);
+  const scrim = document.getElementById('tipsScrim');
+  if (scrim) scrim.classList.toggle('on', open);
+  if (tab) { tab.style.opacity = open ? '0' : '1'; tab.style.pointerEvents = open ? 'none' : 'auto'; }
+}
+
+function startGame() {
+  closeModal();
+  toggleTips(false);
+  const ts = document.getElementById('titleScreen');
+  if (ts) ts.classList.add('hidden');
+  state.started = true;
+  Music.fadeTo('early', 2500);
+  toast('进入战局');
+}
+function showEventModal(ev) {
+  if (state && state.gameOver) return;   // 已决出结局时，不让历史事件盖掉结算面板
+  showModal(ev.title,
+    `${ev.year ? `<p class="event-kicker">${ev.year}</p>` : ''}
+     <p>${ev.body}</p><p style="color:#8a241e">${ev.eff || ''}</p>`,
+    [{ label: '继续', onclick: 'closeModal()' }]);
+}
+function restart() {
+  location.reload();
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function endTurn() {
+  if (!state || state.busy || state.gameOver) return;
+  if (!document.getElementById('modal').classList.contains('hidden')) return;
+  // 尚有部队未行动：第一次提示，4 秒内再按一次才结束回合
+  const idle = idleUnits();
+  if (idle.length && Date.now() - (state.endWarnAt || 0) > 4000) {
+    state.endWarnAt = Date.now();
+    toast(`还有 ${idle.length} 支部队未行动 · 空格键跳转，再按一次结束回合`);
+    return;
+  }
+  state.endWarnAt = 0;
+  state.busy = true;
+  state.selected = null;
+  state.selectedCity = null;
+  state.reach = new Map();
+  const btn = document.getElementById('endturn');
+  btn.disabled = true;
+  refresh();
+  toast('敌军行动中…');
+  await sleep(450);
+  aiTurn();
+  await sleep(220);
+  newTurn();
+  state.busy = false;
+  btn.disabled = false;
+  refresh();
+}
+
+/* ============================================================
+   背景音乐
+   优先播放 audio/ 目录下的本地音乐文件（bgm.mp3 / bgm.wav / bgm.ogg）；
+   若无文件，则用 Web Audio 合成一段庄重的历史感五声音阶旋律作为兜底。
+   浏览器要求首次用户交互后才能发声，故在首次点击/按键时启动。
+   ============================================================ */
+const Music = {
+  ctx: null, master: null, playing: false, started: false,
+  audioEl: null, usingFile: false, synthTimer: null, step: 0, nextTime: 0,
+  /*
+    配乐分组（按城市数自动切换，文件名自动识别）：
+    · title   打开文件即播：bgm.mp3（文明6 主题）
+    · early   开始作战～7 城：bgm-early.mp3（长征），旧曲 2.5 秒淡出后接入
+    · mid     8～13 城：bgm-mid.ogg（长征第二乐章·红军，各族人民的亲人）
+    · mid2    14～19 城：bgm-mid2.ogg（长征第三乐章·飞夺泸定桥）
+    · late    20～23 城：bgm-late.ogg（长征第五乐章·胜利会师）
+    · victory 胜利结算：bgm-victory.ogg（China - The Industrial Era）
+    · defeat  失败结算：bgm-defeat.ogg（二泉映月）
+    · taiwan  隐藏结局·海岛奇兵：bgm-taiwan.mp3（关大洲 - 九州同，跨海登岛与两岸统一共用）
+  */
+  // 只探测实际存在的文件，避免控制台 404；换曲直接替换同名文件即可
+  civTracks: ['audio/bgm.mp3'],
+  marchTracks: ['audio/bgm-early.mp3'],
+  midTracks: ['audio/bgm-mid.ogg'],
+  mid2Tracks: ['audio/bgm-mid2.ogg'],
+  lateTracks: ['audio/bgm-late.ogg'],
+  victoryTracks: ['audio/bgm-victory.ogg'],
+  defeatTracks: ['audio/bgm-defeat.ogg'],
+  taiwanTracks: ['audio/bgm-taiwan.mp3'],
+  phase: 'title',
+  lists: { title: [], early: [], mid: [], mid2: [], late: [], victory: [], defeat: [], taiwan: [] },
+  track: 0,
+  ready: false,       // 曲目探测是否完成
+  _pending: null,     // 探测未完成时暂存的切歌请求
+  _fading: false,     // 是否正在淡出切歌
+  _pendingPhase: null,// 淡出期间新的目标阶段，完成后补切
+  volume: 0.35,
+
+  get phases() {
+    return {
+      title: this.civTracks, early: this.marchTracks, mid: this.midTracks,
+      mid2: this.mid2Tracks, late: this.lateTracks,
+      victory: this.victoryTracks, defeat: this.defeatTracks,
+      taiwan: this.taiwanTracks
+    };
+  },
+  get playlist() { return this.lists[this.phase] || []; },
+
+  // 阶段切换：列表内容相同则不重播，避免同一首被硬切重头放
+  setPhase(p) {
+    if (p === this.phase) return;
+    const next = this.lists[p] || [];
+    const cur = this.lists[this.phase] || [];
+    const same = next.length === cur.length && next.every((v, i) => v === cur[i]);
+    this.phase = p;
+    if (same) { this.updateBtn(); return; }
+    this.track = 0;
+    if (this.usingFile) this.playTrack(0);
+    else this.updateBtn();
+  },
+
+  // 按我军控制城市数切换阶段：≤7 early / 8-13 mid / 14-19 mid2 / 20-23 late
+  syncPhase() {
+    if (!state || !state.started || state.gameOver) return;
+    // 台湾战役：固定「九州同」，不再按城市数切段
+    if (state.taiwanActive) {
+      if (this.phase !== 'taiwan' && !this._fading) this.fadeTo('taiwan', 1500);
+      return;
+    }
+    if (this.phase === 'title' || this.phase === 'victory' || this.phase === 'defeat') return;
+    const n = redCities().length;
+    let p = 'early';
+    if (n >= 20) p = 'late';
+    else if (n >= 14) p = 'mid2';
+    else if (n >= 8) p = 'mid';
+    if (p === this.phase) return;
+    if (this._fading) { this._pendingPhase = p; return; }
+    this.fadeTo(p, 1200);
+  },
+
+  // 淡出当前曲目再切到另一组（dur 毫秒）；目标组无文件时保持原样
+  fadeTo(p, dur) {
+    const next = this.lists[p] || [];
+    if (!this.ready) { this._pending = { p, dur }; return; }
+    if (!next.length) return;                       // 没有该组音乐就不打断当前曲目
+    const cur = this.lists[this.phase] || [];
+    const same = p === this.phase || (next.length === cur.length && next.every((v, i) => v === cur[i]));
+    if (same) return;
+    this.phase = p;
+    this.track = 0;
+    const el = this.audioEl;
+    const finish = () => {
+      this._fading = false;
+      if (!this.playing) this.updateBtn();
+      else this.playTrack(0);
+      // 淡出期间若又跨过城市阶段，补做最后一次切换
+      const next = this._pendingPhase;
+      this._pendingPhase = null;
+      if (next && next !== this.phase) this.fadeTo(next, 1200);
+    };
+    if (!el || !this.usingFile || el.paused) { finish(); return; }
+    this._fading = true;
+    const from = Math.max(0, Math.min(1, el.volume));
+    const t0 = performance.now();
+    const step = () => {
+      if (!this.playing || this.audioEl !== el) { this._fading = false; el.volume = from; return; }
+      // 用 performance.now 而非 rAF 时间戳：首帧时间戳可能早于 t0，算出 >1 的音量
+      const k = Math.max(0, Math.min(1, (performance.now() - t0) / dur));
+      el.volume = Math.max(0, Math.min(1, from * (1 - k)));
+      if (k < 1) requestAnimationFrame(step);
+      else { el.pause(); el.volume = from; finish(); }
+    };
+    requestAnimationFrame(step);
+  },
+
+  ensureCtx() {
+    if (this.ctx) return this.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = this.volume;
+    this.master.connect(this.ctx.destination);
+    return this.ctx;
+  },
+
+  // 探测 audio/ 中曲目，按组装入 lists
+  detectFiles() {
+    const groups = this.phases;
+    const all = [];
+    const seen = new Set();
+    for (const src of Object.values(groups).flat()) {
+      if (!seen.has(src)) { seen.add(src); all.push(src); }
+    }
+    const found = {};
+    let done = 0;
+    const finishOne = () => {
+      if (++done < all.length) return;
+      for (const k in groups) this.lists[k] = groups[k].filter(s => found[s]);
+      // 开场组缺文件时用早期组兜底，避免完全无声
+      if (!this.lists.title.length) this.lists.title = this.lists.early.slice();
+      this.ready = true;
+      this.usingFile = this.playlist.length > 0;
+      if (this.usingFile) { this.stopSynth(); this.playTrack(0); }
+      else this.startSynth();
+      if (this._pending) {
+        const { p, dur } = this._pending;
+        this._pending = null;
+        this.fadeTo(p, dur);
+      }
+    };
+    all.forEach((src) => {
+      const a = new Audio();
+      const ok = () => { found[src] = true; finishOne(); };
+      const bad = () => { finishOne(); };
+      a.addEventListener('loadedmetadata', ok, { once: true });
+      a.addEventListener('error', bad, { once: true });
+      a.src = src;
+      a.load();
+    });
+  },
+
+  // 播放第 idx 首；结束后自动切下一首（循环）
+  playTrack(idx) {
+    if (!this.playlist.length) return;
+    this.track = idx % this.playlist.length;
+    if (this.audioEl) { this.audioEl.pause(); this.audioEl = null; }
+    const a = new Audio(this.playlist[this.track]);
+    // 单曲组直接循环，避免播完后重新加载出现空档；多曲组按列表轮播
+    a.loop = this.playlist.length === 1;
+    a.volume = this.volume;          // 之前写成 1，等于满音量播放，压过淡出与游戏音量
+    a.addEventListener('ended', () => {
+      if (this.playing && !this._fading && this.playlist.length > 1) this.playTrack(this.track + 1);
+    });
+    this.audioEl = a;
+    this.usingFile = true;
+    this.updateBtn();
+    if (this.playing) a.play().catch(() => {});
+  },
+
+  nextTrack() {
+    if (this.playlist.length > 1) this.playTrack(this.track + 1);
+  },
+
+  note(freq, when, dur, vol, type) {
+    const ctx = this.ctx;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, when);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    osc.connect(g); g.connect(this.master);
+    osc.start(when); osc.stop(when + dur + 0.02);
+  },
+
+  startSynth() {
+    if (this.synthTimer || this.usingFile || !this.ensureCtx()) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    // C 宫五声音阶：C D E G A（Hz），跨两个八度
+    const N = { C3:130.81, D3:146.83, E3:164.81, G3:196.00, A3:220.00,
+      C4:261.63, D4:293.66, E4:329.63, G4:392.00, A4:440.00,
+      C5:523.25, D5:587.33, E5:659.25, G5:783.99 };
+    // 旋律乐句：每项 [音, 时值(拍)]，庄重舒缓，4/4
+    const bar = (...items) => items;
+    const PHRASE = [
+      ...bar(['E4',1],['G4',1],['A4',2],['G4',1],['E4',1],['D4',2]),
+      ...bar(['C4',1],['D4',1],['E4',2],['G4',1],['E4',1],['D4',2]),
+      ...bar(['E4',1],['G4',1],['A4',1],['C5',1],['A4',2],['G4',2]),
+      ...bar(['E4',1],['D4',1],['C4',2],['D4',1],['E4',1],['G4',2])
+    ];
+    const BASS = { C4:'C3', D4:'D3', E4:'E3', G4:'G3', A4:'A3', C5:'C3' };
+    const BEAT = 0.52; // 每拍秒数
+    this.step = 0;
+    this.nextTime = this.ctx.currentTime + 0.08;
+    const schedule = () => {
+      if (!this.playing || this.usingFile) return;
+      while (this.nextTime < this.ctx.currentTime + 0.35) {
+        const [nm, beats] = PHRASE[this.step % PHRASE.length];
+        const dur = beats * BEAT;
+        this.note(N[nm], this.nextTime, dur * 0.92, 0.16, 'triangle');
+        if (this.step % 2 === 0) this.note(N[BASS[nm]] || N.C3, this.nextTime, dur * 1.6, 0.07, 'sine');
+        this.nextTime += dur;
+        this.step++;
+      }
+      this.synthTimer = setTimeout(schedule, 90);
+    };
+    schedule();
+  },
+
+  stopSynth() {
+    if (this.synthTimer) { clearTimeout(this.synthTimer); this.synthTimer = null; }
+  },
+
+  start() {
+    if (this.playing) return;
+    this.playing = true;
+    this.updateBtn();
+    if (!this.started) {
+      this.started = true;
+      this.detectFiles(); // 探测本地音乐文件，失败自动落到合成旋律
+    } else if (this.usingFile && this.audioEl) {
+      this.audioEl.play().catch(() => {});
+    } else {
+      this.startSynth();
+    }
+  },
+
+  stop() {
+    this.playing = false;
+    this.updateBtn();
+    this.stopSynth();
+    if (this.audioEl) this.audioEl.pause();
+    if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
+  },
+
+  toggle() { this.playing ? this.stop() : this.start(); },
+
+  // 交互唤醒：若已标记播放但被浏览器挂起，则真正恢复发声
+  wake() {
+    if (!this.playing) { this.start(); return; }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    if (this.usingFile && this.audioEl) this.audioEl.play().catch(() => {});
+  },
+
+  updateBtn() {
+    const b = document.getElementById('musicBtn');
+    if (b) {
+      const label = this.playing && this.usingFile && this.playlist.length > 1
+        ? `♫ ${this.track + 1}/${this.playlist.length}`
+        : (this.playing ? '♫ 音乐' : '♪ 音乐');
+      b.textContent = label;
+      b.classList.toggle('on', this.playing);
+    }
+    const n = document.getElementById('nextBtn');
+    if (n) n.style.display = this.playing && this.usingFile && this.playlist.length > 1 ? '' : 'none';
+  }
+};
+
+function toggleMusic() { Music.toggle(); }
+function nextMusic() { Music.nextTrack(); Music.updateBtn(); }
+
+// 新解放 1 座敌城（武力或和平）时调用；配乐分块触发点预留在 state.captured
+function notifyCityLiberated() {
+  if (!state || state.gameOver) return;
+  state.captured = (state.captured || 0) + 1;
+}
+
+// 打开文件即播放（开场＝文明6 主题）；被浏览器自动播放策略拦截时，首次交互立即补播
+function armMusic() {
+  Music.start();
+  const retry = () => {
+    if (!Music.playing) Music.start();
+    else Music.wake();
+  };
+  window.addEventListener('load', retry);
+  window.addEventListener('focus', retry);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) retry(); });
+  // 自动播放若被拦，前几秒内多次重试（部分浏览器在媒体参与度达标后放行）
+  let tries = 0;
+  const timer = setInterval(() => {
+    if (Music.audioEl && !Music.audioEl.paused) { clearInterval(timer); return; }
+    retry();
+    if (++tries >= 8) clearInterval(timer);
+  }, 700);
+  const go = () => { retry(); cleanup(); };
+  const cleanup = () => {
+    for (const t of ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousedown']) {
+      document.removeEventListener(t, go, true);
+    }
+  };
+  for (const t of ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousedown']) {
+    document.addEventListener(t, go, true);
+  }
+}
+
+/* ---------- 地图缩放与平移 ---------- */
+function updateZoomLabel() {
+  const el = document.getElementById('zoom-label');
+  if (el) el.textContent = Math.round(VIEW.scale / FIT * 100) + '%';
+}
+// 以画布中心（或指定锚点）缩放；缩放后立即做边界收敛
+function zoomBy(factor, anchorX, anchorY) {
+  const ax = anchorX == null ? CW / 2 : anchorX;
+  const ay = anchorY == null ? CH / 2 : anchorY;
+  const before = toWorld(ax, ay);
+  VIEW.scale = Math.max(FIT, Math.min(MAX_SCALE, VIEW.scale * factor));
+  VIEW.x = ax / VIEW.scale - before.x;
+  VIEW.y = ay / VIEW.scale - before.y;
+  clampView();
+  updateZoomLabel();
+  draw();
+}
+// 复位：整幅地图居中铺满
+function resetView() {
+  VIEW.scale = FIT; VIEW.x = 0; VIEW.y = 0;
+  clampView();
+  updateZoomLabel();
+  draw();
+}
+// 收起 / 展开侧边浮层（Tab），便于纵览全图
+function toggleHud(force) {
+  const st = document.querySelector('.stage');
+  if (!st) return;
+  const off = force == null ? !st.classList.contains('hud-off') : !!force;
+  st.classList.toggle('hud-off', off);
+  const b = document.getElementById('hudToggle');
+  if (b) b.classList.toggle('off', off);
+}
+// 视口变化：保持当前视野中心与相对缩放
+function relayoutViewport() {
+  const cx = toWorld(CW / 2, CH / 2);
+  const ratio = FIT > 0 ? VIEW.scale / FIT : 1;
+  measureViewport();
+  computeFit();
+  VIEW.scale = Math.max(FIT, Math.min(MAX_SCALE, FIT * ratio));
+  VIEW.x = CW / 2 / VIEW.scale - cx.x;
+  VIEW.y = CH / 2 / VIEW.scale - cx.y;
+  clampView();
+  updateZoomLabel();
+  draw();
+}
+function setupViewport() {
+  updateZoomLabel();
+  // 滚轮缩放：以光标位置为锚点
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12, sx, sy);
+  }, { passive: false });
+  // 拖拽平移：按住左键拖动超过阈值才视为平移，否则保留点击选格
+  let drag = null;
+  canvas.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    drag = { sx: e.clientX, sy: e.clientY, x: VIEW.x, y: VIEW.y, moved: false };
+  });
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.sx) / VIEW.scale;
+    const dy = (e.clientY - drag.sy) / VIEW.scale;
+    if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    if (drag.moved) {
+      VIEW.x = drag.x + dx; VIEW.y = drag.y + dy;
+      clampView(); draw();
+    }
+  });
+  window.addEventListener('mouseup', () => {
+    if (drag && drag.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+    drag = null;
+  });
+  // 双击复位
+  canvas.addEventListener('dblclick', () => resetView());
+  // 视口尺寸变化（窗口缩放 / 字体加载 / 分辨率切换）自动重排
+  let rzRaf = null;
+  const onResize = () => {
+    if (rzRaf) cancelAnimationFrame(rzRaf);
+    rzRaf = requestAnimationFrame(() => { rzRaf = null; relayoutViewport(); });
+  };
+  window.addEventListener('resize', onResize);
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(canvas.parentElement);
+}
+
+/* ---------- 初始化 ---------- */
+function init() {
+  buildMap();
+  measureViewport();
+  computeFit();
+  VIEW.scale = FIT; VIEW.x = 0; VIEW.y = 0;
+  clampView();
+
+  state = {
+    turn: 0, morale: 50, peakMorale: 50, kills: 0, captured: 0, peaceCount: 0,
+    tech: new Set(), techProgress: {}, researchTech: 'land',
+    doctrine: 'land', generals: new Set(), lostGenerals: new Set(), idleIdx: -1,
+    generalAssignedTurn: {}, pendingGeneral: null, pendingUnit: null,
+    cheatTroops: false, cheatMove: false, cheatInvincible: false,
+    units: [], cities: [], cityMap: {},
+    selected: null, selectedCity: null, reach: new Map(),
+    hover: null, log: [], gameOver: false, busy: false, started: false,
+    taiwanActive: false, taiwanStartTurn: 0, taiwanDeadline: 0, offensive: null, offensiveNextTurn: 4
+  };
+
+  for (const [name, c, r, prod, owner] of CITY_DEFS) {
+    const capital = (name === '南京' || name === '延安');
+    const faction = CITY_FACTION[name] || 'misc';
+    const fac = FACTIONS[faction];
+    const maxhp = Math.round(((owner === 'red' ? 150 : 110) + (capital ? 20 : 0)) * fac.hp);
+    const city = { name, c, r, prod, owner, faction, hp: maxhp, maxhp, queue: null, progress: 0,
+      capital, wasAttacked: false, encircled: false,
+      loyalty: owner === 'blue' ? (LOYALTY_INIT[name] ?? LOYALTY_DEFAULT) : 100,
+      besieged: false, isolated: false, lastLoyaltyDelta: 0 };
+    state.cities.push(city);
+    state.cityMap[key(c, r)] = city;
+  }
+
+  for (const s of START_UNITS) spawn(s.t, 'red', s.c, s.r);
+  for (const s of START_ENEMY) spawn(s.t, 'blue', s.c, s.r);
+
+  addLog('1946年6月：全面内战爆发，国民党军进攻中原解放区。', 'bad');
+  addLog('目标：1949年10月前解放 沈阳、北平、武汉、南京、上海。', '');
+  checkGenerals();
+
+  canvas.addEventListener('click', onMapClick);
+  canvas.addEventListener('mousemove', onMapMove);
+  setupViewport();
+  canvas.addEventListener('mouseleave', () => {
+    state.hover = null;
+    document.getElementById('tip').style.display = 'none';
+    draw();
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (document.activeElement && document.activeElement.id === 'cheat-input') return;
+    const tsEl = document.getElementById('titleScreen');
+    if (tsEl && !tsEl.classList.contains('hidden')) { e.preventDefault(); startGame(); return; }
+    if (!state || state.busy || state.gameOver) return;
+    if (!document.getElementById('modal').classList.contains('hidden')) return;
+    endTurn();
+  });
+  // Tab：收起/展开侧边浮层，纵览全图；空格：跳到下一支待命部队
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { toggleTips(false); return; }
+    if (e.key === 'Tab') { e.preventDefault(); toggleHud(); return; }
+    if (e.key === ' ' || e.code === 'Space') {
+      e.preventDefault();
+      if (!state || state.busy || state.gameOver) return;
+      if (!document.getElementById('modal').classList.contains('hidden')) return;
+      nextIdleUnit();
+    }
+  });
+  // 密令面板：按 · 打开 / 关闭；在输入框回车执行密令
+  window.addEventListener('keydown', e => {
+    if (e.key === '·' || e.key === '`' || e.key === '~' || e.code === 'Backquote') {
+      e.preventDefault();
+      toggleCheatBox();
+      return;
+    }
+    if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'cheat-input') {
+      e.preventDefault();
+      submitCheat();
+    }
+  });
+
+  armMusic(); // 打开文件即播开场曲；若被自动播放策略拦截，首次交互立即补播
+
+  refresh();
+
+}
+
+init();
+</script>
+</body>
+</html>
